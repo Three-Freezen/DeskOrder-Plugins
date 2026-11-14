@@ -1,0 +1,386 @@
+# DeskOrder 插件规范（v1）
+
+本文是**作者向**说明。宿主侧设计见主仓库的《插件市场-初步方案.md》，这里只写“怎么做一个能装上的包”。
+
+- 插件全部由社区制作，官方**不做代码审核**。
+- 类型五种：`widget`（桌面组件，P0）、`appearance`（外观包，P1）、`language`（语言包，P1）、`tool`（工具，P2）、`integration`（数据源，P2）。
+- 当前应用版本只加载 **`widget`**；其余类型可以按规范打包，后续版本启用。
+
+---
+
+## 1. 包结构
+
+`.dopkg` 就是一个 zip（扩展名不同），根目录必须有 `plugin.json`。
+
+代码类（`widget` / `tool` / `integration`）：
+
+```
+weather-1.2.0.dopkg
+├─ plugin.json
+├─ icon.png                256×256，透明底，≤256 KB
+├─ preview-1.png           16:10，≤1.5 MB，最多 4 张（可选）
+├─ README.md               （可选）
+├─ LICENSE                 （可选）
+├─ i18n/zh.json, en.json   （可选，插件自己的词条）
+└─ lib/Weather.dll         入口 + 自带托管依赖
+```
+
+声明式（`appearance` / `language`）见第 7 节。
+
+**允许的扩展名**：`.dll` `.png` `.jpg` `.jpeg` `.json` `.md` `.txt` `.ico`，以及无扩展名的 `LICENSE`。
+**不允许**：`.exe` `.msi` `.bat` `.ps1` `.lnk`、原生 DLL。
+**限制**：压缩包 ≤ 50 MB；解压后 ≤ 200 MB；条目 ≤ 512；单文件 ≤ 100 MB；压缩比 ≤ 200；路径不允许 `..`、绝对路径、盘符。
+
+---
+
+## 2. `plugin.json`
+
+```json
+{
+  "schemaVersion": 1,
+  "id": "three-freezen.weather",
+  "name": { "zh": "天气挂件", "en": "Weather" },
+  "summary": { "zh": "桌面实时天气。", "en": "Live desktop weather." },
+  "description": { "zh": "更长的介绍，最多 4000 字。", "en": "Longer description." },
+  "version": "1.2.0",
+  "author": { "name": "Three-Freezen", "github": "Three-Freezen" },
+  "repo": "Three-Freezen/DeskOrder-Plugin-Weather",
+  "license": "Apache-2.0",
+  "homepage": "https://github.com/Three-Freezen/DeskOrder-Plugin-Weather",
+  "kind": "widget",
+  "apiVersion": 1,
+  "minAppVersion": "1.0.25",
+  "entry": { "assembly": "lib/Weather.dll", "type": "Weather.WeatherPlugin" },
+  "widgets": [
+    {
+      "id": "weather",
+      "name": { "zh": "天气挂件", "en": "Weather" },
+      "defaultWidth": 320,
+      "defaultHeight": 180
+    }
+  ],
+  "permissions": ["network"],
+  "icon": "icon.png",
+  "previews": ["preview-1.png"]
+}
+```
+
+| 字段 | 必填 | 说明 |
+|---|---|---|
+| `schemaVersion` | ✅ | 固定 `1` |
+| `id` | ✅ | `^[a-z0-9][a-z0-9.-]{2,63}$`，建议 `作者.功能` |
+| `name` / `summary` | ✅ | 至少一种语言；summary ≤ 80 字 |
+| `version` | ✅ | SemVer，与 git tag 一致 |
+| `author.github` | ✅ | 官方标记据此判定（见第 6 节） |
+| `repo` | ✅ | `owner/name` |
+| `license` | ✅ | SPDX |
+| `kind` | ✅ | `widget` / `appearance` / `language` / `tool` / `integration` |
+| `apiVersion` | 代码类 ✅ | 当前只支持 `1`；声明式填 `0` |
+| `minAppVersion` | ✅ | 低于此版本的宿主拒绝安装 |
+| `entry` | 代码类 ✅ | 入口 DLL + 实现 `IDeskOrderPlugin` 的类型 |
+| `widgets` | `widget` ✅ | 1–8 项 |
+| `permissions` | ⬜ | `network` / `storage` / `notifications` |
+
+`permissions` **不是沙箱**：插件与宿主同进程、同用户权限。它只用于安装前告知。
+
+---
+
+## 3. 代码插件 SDK
+
+1. 引用 `DeskOrder.PluginApi.dll`（从插件模板或主仓库 Release 下载）；**不要**引用 `DeskOrder.dll`，安装时引用审计会拒绝。
+2. 目标框架：`net10.0-windows10.0.19041.0`，`UseWPF=true`。
+3. 实现 `IDeskOrderPlugin`：
+
+```csharp
+using DeskOrder.PluginApi;
+
+public sealed class WeatherPlugin : IDeskOrderPlugin
+{
+    public void Initialize(IPluginHost host)
+    {
+        host.Widgets.Register(new PluginWidgetDescriptor
+        {
+            Id = "weather",
+            DisplayName = "Weather",
+            DefaultSize = new System.Windows.Size(320, 180),
+            CreateContent = ctx =>
+            {
+                var text = new System.Windows.Controls.TextBlock
+                {
+                    Text = ctx.Settings.Get("city", "Shanghai"),
+                    Foreground = ctx.Foreground
+                };
+                return text;
+            }
+        });
+    }
+
+    public void Shutdown() { }
+}
+```
+
+### 契约
+
+- `Initialize` 在 UI 线程调用；抛异常 = 加载失败（宿主记录并禁用）。
+- 不要创建 `Window`；只返回内容元素，窗口/拖动/圆角由宿主负责。
+- 所有回调都在 UI 线程；自己的后台线程请回到 `Application.Current.Dispatcher`。
+- 每个组件实例有独立的 `ctx.Settings`（键值字符串），持久化到 `SettingsJson`。
+- `ctx.SaveSettings()` 立即落盘（宿主有 300ms 防抖）。
+- `ctx.Notify(title, body)` 走托盘气泡，标题会自动带插件名。
+- `Shutdown` 可能会在禁用/退出时调用；不要做 UI。
+
+### 崩溃兜底
+
+- 加载前宿主写 `.loading` 标记，成功才删除。
+- 标记残留 → 记一次崩溃，下次启动不加载；连续两次自动禁用。
+- `--safe-mode` / `--no-plugins` 本次不加载任何插件。
+
+---
+
+## 3.1 分区坞（`zonebar`，API v2）
+
+`kind: "zonebar"` 的代码插件注册一条贴边分区坞。宿主负责坞窗口、四边吸附、自动隐藏、展开/收起、拖入吸收和分区安全；插件只画芯片条（宿主下发的 42 DIP 命中区 + 30 DIP 图标 + 12 DIP 长边内边距，与原生快捷栏同一把尺子）。
+
+```jsonc
+{
+  "kind": "zonebar",
+  "apiVersion": 2,
+  "minAppVersion": "1.0.27",
+  "entry": { "assembly": "lib/ZoneBay.dll", "type": "Vendor.ZoneBay.Plugin" },
+  "zoneBar": { "id": "default", "name": { "zh": "分区坞", "en": "Zone Bay" }, "icon": "icon.png" },
+  "permissions": ["zones.read", "zones.control"]
+}
+```
+
+- 入口类型实现 `IDeskOrderPlugin`；`Initialize` 里调 `host.ZoneBays.Register(...)`。
+- `CreateContent` 返回芯片条（可空，宿主有兜底）；`PluginZoneBayContext.Zones` 提供 `Chips/Toggle/Expand/Collapse/HoverEnter/HoverLeave/OpenMenu/BeginChipDrag/EndChipDrag`。`Bar.Settings` 下发 `ChipSize/ChipGap/IconSize/ChipFill/ChipHoverFill/ChipBorder/ChipCornerRadius`，插件不要写死 36×36。
+- **芯片居中**：芯片条按内容在坞里居中（宿主兜底条也是居中），不要左对齐。
+- **右键分工**：芯片右键 → 该分区的原生菜单（`Zones.OpenMenu`）；坞主体右键 → 坞菜单。插件不要自己伪造坞菜单。
+- **拖动**：芯片按下后移动超过阈值时调 `Zones.BeginChipDrag(zoneId, chip)`，松开调 `Zones.EndChipDrag()`。宿主接管跟随影子，并按落点决定「坞内换位」还是「拖出变回桌面 36×36 恢复按钮」，插件不用自己算坐标。
+- 只能读取分区列表/状态、请求展开/收起；**不能**修改分区内容、读写文件或建自己的桌面窗口。
+- 插件被禁用/卸载时宿主会把坞内分区放回桌面（36×36 恢复按钮），不会丢分区。
+- 四边（上/下/左/右）、组合分区标签栏、多显示器（每屏 DPI）、同边多坞叠放都由宿主处理；插件按 `Bar.IsVertical` 切换横/纵排布即可。示例见 `samples/zone-bay/`。
+
+## 4. 外观包（P1）
+
+```
+material3-1.0.0.dopkg
+├─ plugin.json
+├─ icon.png
+├─ preview-1.png
+├─ presets/zone-dark.json
+├─ presets/panel-glass.json
+└─ materials/material3.json
+```
+
+```json
+"kind": "appearance",
+"apiVersion": 0,
+"payload": {
+  "materials": ["materials/material3.json"],
+  "presets": [
+    { "kind": "zone", "file": "presets/zone-dark.json" },
+    { "kind": "panel", "file": "presets/panel-glass.json" }
+  ]
+}
+```
+
+预设 JSON 必须是**纯数据**；不允许脚本/公式。
+
+材质文件（数组，或 `{ "materials": [ ... ] }`）：
+
+```json
+{ "materials": [
+  {
+    "id": "aurora.sky",
+    "name": { "zh": "极光·天青", "en": "Aurora Sky" },
+    "backdrop": "acrylic",
+    "blur": 26,
+    "grain": 0.06,
+    "tint": 52,
+    "luminosity": 112
+  }
+] }
+```
+
+规则：
+
+- `id` 小写字母/数字/`.`/`-`，2–32 字符，包内唯一；安装后 key 为 `pack:<插件 id>:<材质 id>`。
+- `backdrop`：`acrylic`（DWM 亚克力 + 经典模糊）或 `blur`（平滑模糊）。
+- `blur` 0–60、`tint` 0–100、`luminosity` 0–150、`grain` 0–0.3；越界直接拒装。
+- 一个包最多 32 套材质、32 张预设，单个 JSON ≤ 2 MB。
+- 预设的 `kind` 支持 `zone` / `panel` / `sticky` / `clock` / `calendar` / `dock` / `media`；文件里的 `Kind` 必须与声明一致（`media` 接受律动条/唱片机两种）。
+- 安装后材质出现在「外观 → 材质」下拉框，预设复制进 `Presets\<kind>\` 并出现在对应「加载预设」列表；**不会自动改现有分区/组件**。
+- 停用外观包 = 材质与预设一起从列表消失；重新启用会重新导入。卸载会按 `SourcePackId` 清掉导入的预设。
+- 材质与内置材质一样只在「壁纸采样」渲染方案下生效；DWM 方案下沿用模型里保存的滑块参数。
+- 示例：`samples/appearance-aurora`（3 材质 + 2 预设）、`samples/appearance-bad`（参数越界/预设类型不符，应被拒）。
+
+---
+
+## 5. 语言包（P1）
+
+```
+ja-1.0.0.dopkg
+├─ plugin.json
+├─ icon.png
+├─ preview-1.png        （可选）
+├─ README.md            （可选）
+└─ i18n/ja.json         扁平 { "Key": "译文" }
+```
+
+```json
+"kind": "language",
+"apiVersion": 0,
+"language": { "code": "ja", "nativeName": "日本語", "base": "en", "coverage": 0.92 },
+"payload": { "file": "i18n/ja.json" }
+```
+
+规则：
+
+- key 必须在宿主的 i18n 词条里（`tools/host-keys.json` 快照）；未知 key 直接拒绝。
+- 允许只翻一部分；缺的词条回退 `base → en → zh → key`。
+- **占位符集合必须与源词条一致**（如 `{0}`）。不一致拒绝安装。
+- 值 ≤ 4000 字；**空串 = 未翻译**（允许，不计入覆盖率）。
+- 覆盖率 = 非空译文 key 数 / 宿主 key 总数；用下面的命令算，manifest 里的 `coverage` 与实际值相差 > 2% 会在 CI 报错：
+
+  ```powershell
+  # 开发工作区（有 DeskOrder 源码）
+  powershell -NoProfile -ExecutionPolicy Bypass -File tools\coverage.ps1 `
+      -Translation samples\lang-ja\i18n\ja.json `
+      -Manifest samples\lang-ja\manifest\plugin.json
+
+  # 只有社区仓库时，用 host-keys.json 快照
+  python tools/validate_language.py samples\lang-ja\i18n\ja.json --keys tools/host-keys.json
+  ```
+
+- 宿主每次启动按实际 key 重算覆盖率（不信任 manifest），并以「上次选择 → 官方 → 版本高 → 安装早」处理同 code 多包。
+- P1 不支持 RTL 与复数规则；阿拉伯语/希伯来语请等 P2。
+- 示例：`samples/lang-ja`（可安装）、`samples/lang-bad-placeholder`（占位符错误）、`samples/lang-unknown-key`（未知 key）。
+
+---
+
+## 6. 官方标记与签名
+
+`author.github` 与 `repo` 的 owner 都是 `Three-Freezen` 时显示「官方」。
+
+**官方代码插件（`widget` / `zonebar` / `tool` / `integration`）必须带 minisign 签名**，否则应用直接拒装：
+
+```
+# 签名（上游 minisign 或 tools/minisign_lite.py，格式相同）
+minisign -S -s official.key -m hello-widget-1.0.0.dopkg
+#   → hello-widget-1.0.0.dopkg.minisig
+```
+
+把 `.minisig` 作为 Release 资产上传，然后在 registry 条目里二选一：
+
+```json
+"signatureUrl": "https://github.com/Three-Freezen/<repo>/releases/download/v1.0.0/hello-widget-1.0.0.dopkg.minisig"
+```
+
+```json
+"signature": "untrusted comment: signature from minisign secret key\nRWT...\ntrusted comment: timestamp:...\tfile:...\nRW..."
+```
+
+规则：
+
+- 官方公钥硬编码在应用里（与 `tools/official.pub` 一致），签名对不上 = 拒装；
+- 声明式包（外观 / 语言）**可以不签**，但一旦带了签名就必须验得过；
+- 社区代码插件不强制签名，签了也只当「未签名」处理（应用不认识作者的钥匙）；
+- 本地导入的包若带官方签名的 `.minisig`，会被认作官方包（签名比 registry 更可信）；否则 `Source=local`，永不显示官方标记。
+
+**签名证明的是「谁发的、有没有被改」**，不是「安全」。官方一样可能写出 bug。
+
+---
+
+## 6.1 紧急禁用名单
+
+registry 顶层可以带 `blocked`，命中的版本会被**强制停用**（开关置灰、不能重新启用），用户只能卸载或等作者发修复版：
+
+```json
+{
+  "schemaVersion": 1,
+  "blocked": [
+    {
+      "id": "some.widget",
+      "version": "1.2.0",
+      "reason": { "zh": "该版本会上传剪贴板内容", "en": "Uploads clipboard contents" },
+      "since": "2026-11-20T00:00:00Z"
+    }
+  ],
+  "plugins": []
+}
+```
+
+- `version` 省略 = 禁用该插件的**所有版本**；
+- 只在正在造成伤害时使用，流程见 `TERMS.md` §5.1；
+- 应用每次联网刷新 registry 都会把名单写到本地 `Plugins\.state\blocked.json`，断网也按最后一次同步的结果执行。
+
+下架（条目从 `plugins[]` 消失）比禁用温和：已装的继续可用，只是不再展示、不再更新。
+
+---
+
+## 6.2 `changelog` 与更新确认
+
+registry 条目可以带 `changelog`（`{zh,en}`），更新弹窗会显示它，并**逐条对比新旧权限**：
+
+- 新增 `network` → 用户必须重新勾选同意才能更新；
+- 其它新增权限 → 红色提示；
+- 移除的权限 → 灰色提示。
+
+```json
+"changelog": { "zh": "新增天气概览，需要联网。", "en": "Adds a weather summary that needs network access." }
+```
+
+`minAppVersion` 高于宿主版本时，市场不会让用户下载（按钮直接禁用并提示）。
+
+---
+
+## 6.3 开发者模式（`--plugin-dev=<dir>`）
+
+调试代码插件不必每次打包：
+
+```powershell
+DeskOrder.exe --plugin-dev="D:\code\HelloWidget\bin\Debug\net10.0-windows"
+```
+
+- 目录下每个含 `plugin.json` 的子目录算一个插件，直接以「已启用」状态加载；
+- 不写 `plugins.json`、不校验 SHA、不需要 `install.json`，退出即消失；
+- 崩溃不计数、不自动禁用（否则改崩两次就得删状态文件）；
+- 只在 Debug 构建里生效，Release 会忽略并写一行日志。
+
+---
+
+## 7. 本地自测 / 打包
+
+```powershell
+# 1. 构建（示例工程写法参考 samples/hello-widget）
+dotnet build .\HelloWidget.csproj -c Release
+
+# 2. 组装目录：plugin.json / icon.png / lib/HelloWidget.dll
+# 3. 打包（zip 改扩展名；根目录必须是 plugin.json）
+Compress-Archive -Path .\stage\* -DestinationPath .\hello.zip
+Move-Item .\hello.zip .\hello-widget-1.0.0.dopkg
+
+# 4. 应用内「插件市场 → 从本地导入…」验证安装、启用、重启、卸载
+```
+
+示例：`samples/hello-widget`（可运行）、`samples/zone-bay`（分区坞）、`samples/crash-widget`（崩溃兜底）、`samples/bad-ref`（引用审计）、`samples/lang-ja`（语言包）、`samples/appearance-aurora`（外观包）。
+
+---
+
+## 8. 上架
+
+1. 把包发到自己的 GitHub Release（tag `v<version>`，资产 `<id>-<version>.dopkg`）；
+2. 在 `registry.json` 的 `plugins[]` 加一条（字段见 `schema/registry.schema.json`）；
+3. 提 PR。CI 做结构校验 + 授权检查（schema、id 唯一、版本递增、sha256 与资产一致、资产可达），**没有人审**；
+4. 合入即上架。下架 = 从 `registry.json` 移除；禁用 = 加进 `blocked[]`。
+
+---
+
+## 9. 不能做的事
+
+- 引用 `DeskOrder.dll` 或其它插件的 DLL；
+- 附带或释放 `.exe` / `.bat` / `.ps1` / 原生 DLL；
+- 自开窗口、注入进程、改分区/面板/播放器；
+- 静默联网（必须在 `permissions` 里声明 `network`，安装前会显示）；
+- 用插件名/图标冒充官方。

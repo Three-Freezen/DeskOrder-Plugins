@@ -1,0 +1,32 @@
+{
+  "schemaVersion": 1,
+  "id": "three-freezen.zone-bay",
+  "name": { "zh": "分区坞", "en": "Zone Bay" },
+  "summary": {
+    "zh": "把最小化的分区收进一条贴边坞，点一下展开。",
+    "en": "Collect minimized zones into an edge dock and expand them on click."
+  },
+  "description": {
+    "zh": "分区坞把最小化的分区恢复按钮收进一条可以贴在屏幕上/下/左/右的坞里。点击或悬停芯片展开分区；长条展开是一格高、无标题的快捷栏样式，原始展开保留原分区样式。插件只负责芯片条，坞窗口、吸附、自动隐藏、展开和分区安全由宿主掌握。",
+    "en": "Zone Bay collects minimized zone restore buttons into an edge dock. Click or hover a chip to expand the zone: strip mode is one cell high with no title, original mode keeps the zone's own style. The plugin only draws the chip strip; the host owns the window, docking, auto-hide, expansion and zone safety."
+  },
+  "version": "1.0.0",
+  "author": { "name": "Three-Freezen", "github": "Three-Freezen" },
+  "repo": "Three-Freezen/DeskOrder-ZoneBay",
+  "license": "Apache-2.0",
+  "kind": "zonebar",
+  "apiVersion": 2,
+  "minAppVersion": "1.0.27",
+  "permissions": ["zones.read", "zones.control"],
+  "entry": {
+    "assembly": "lib/ZoneBay.dll",
+    "type": "ThreeFreezen.ZoneBay.ZoneBayPlugin"
+  },
+  "zoneBar": {
+    "id": "default",
+    "name": { "zh": "分区坞", "en": "Zone Bay" },
+    "icon": "icon.png"
+  },
+  "icon": "icon.png",
+  "previews": []
+}

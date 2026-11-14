@@ -1,0 +1,18 @@
+{
+  "schemaVersion": 1,
+  "id": "lab.bad-appearance",
+  "name": { "zh": "外观包错误（自测）", "en": "Broken appearance pack (lab)" },
+  "summary": { "zh": "材质参数越界 + 预设类型不符，应被拒装。", "en": "Out-of-range material and wrong preset kind; must be rejected." },
+  "version": "1.0.0",
+  "author": { "name": "lab", "github": "three-freezen-lab" },
+  "repo": "three-freezen-lab/DeskOrder-BadAppearance",
+  "license": "MIT",
+  "kind": "appearance",
+  "apiVersion": 0,
+  "minAppVersion": "1.0.20",
+  "payload": {
+    "materials": ["materials/bad.json"],
+    "presets": [{ "kind": "zone", "file": "presets/panel.json" }]
+  },
+  "icon": "icon.png"
+}

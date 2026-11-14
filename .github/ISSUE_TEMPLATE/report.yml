@@ -1,0 +1,68 @@
+name: Report a plugin
+description: 举报恶意、冒充、侵权或失效的插件 / Report a malicious, impersonating, infringing or broken plugin
+title: "[report] "
+labels: ["report"]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        举报用于**社区治理**，不是客服。
+
+        - 恶意行为（窃取文件、上传数据、挖矿、勒索）→ 会立刻进紧急禁用名单
+        - 冒充官方（作者不是 `Three-Freezen` 却挂着官方标记）→ 会立刻禁用并要求改回
+        - 侵权（盗用他人主题 / 翻译 / 代码）→ 会先下架、再等双方举证
+        - 功能失效、文案错误 → 会转给作者，不算安全问题
+
+        **不要在这里贴别人的隐私信息。** 处理结果会以 comment 形式公开。
+
+  - type: input
+    id: plugin
+    attributes:
+      label: 插件 id / Plugin id
+      description: 市场卡片或「已安装」里显示的那串小写 id，例如 `weather.widget`
+      placeholder: three-freezen.hello-widget
+    validations:
+      required: true
+
+  - type: input
+    id: version
+    attributes:
+      label: 版本 / Version
+      description: 出问题的版本号；不确定就填你装的那个
+      placeholder: 1.2.0
+    validations:
+      required: true
+
+  - type: dropdown
+    id: category
+    attributes:
+      label: 类型 / Category
+      options:
+        - 恶意行为 / Malicious behaviour
+        - 冒充官方 / Impersonating the official publisher
+        - 侵权 / Copyright or license violation
+        - 功能失效 / Broken or unusable
+        - 描述不符 / Description does not match
+        - 其他 / Other
+    validations:
+      required: true
+
+  - type: textarea
+    id: details
+    attributes:
+      label: 发生了什么 / What happened
+      description: 复现步骤、观察到什么、期望什么。涉及网络的请说明连了哪个域名。
+      placeholder: |
+        1. 安装 xxx
+        2. 打开 ...
+        3. 看到 ...
+    validations:
+      required: true
+
+  - type: checkboxes
+    id: confirm
+    attributes:
+      label: 确认 / Confirmation
+      options:
+        - label: 我确认以上描述属实，并理解恶意举报会被拒绝处理。
+          required: true

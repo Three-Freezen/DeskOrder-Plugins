@@ -1,0 +1,33 @@
+{
+  "schemaVersion": 1,
+  "id": "three-freezen.hello-widget",
+  "name": { "zh": "你好挂件", "en": "Hello widget" },
+  "summary": {
+    "zh": "最小示例：时间 + 点击计数，演示每实例设置与主题色。",
+    "en": "Minimal sample: clock plus click counter, showing per-instance settings."
+  },
+  "description": {
+    "zh": "这是 DeskOrder 插件规范的最小可运行示例。它注册一个桌面组件，显示当前时间、日期与一个点击计数；计数保存在组件自己的设置里，重启后仍在。你可以把它当作自己插件的起点。",
+    "en": "The smallest runnable example of the DeskOrder plugin spec. It registers one desktop widget that shows the time, date and a click counter; the counter is stored in the widget's own settings and survives restarts. Use it as a starting point."
+  },
+  "version": "1.0.0",
+  "author": { "name": "Three-Freezen", "github": "Three-Freezen", "url": "https://github.com/Three-Freezen" },
+  "repo": "Three-Freezen/DeskOrder-Plugin-Hello",
+  "license": "Apache-2.0",
+  "homepage": "https://github.com/Three-Freezen/DeskOrder-Plugin-Hello",
+  "kind": "widget",
+  "apiVersion": 1,
+  "minAppVersion": "1.0.25",
+  "entry": { "assembly": "lib/HelloWidget.dll", "type": "HelloWidget.HelloPlugin" },
+  "widgets": [
+    {
+      "id": "hello",
+      "name": { "zh": "你好挂件", "en": "Hello widget" },
+      "defaultWidth": 300,
+      "defaultHeight": 160
+    }
+  ],
+  "permissions": [],
+  "icon": "icon.png",
+  "previews": []
+}

@@ -1,0 +1,13 @@
+{
+  "materials": [
+    {
+      "id": "bad.grain",
+      "name": { "zh": "颗粒越界", "en": "Grain out of range" },
+      "backdrop": "acrylic",
+      "blur": 20,
+      "grain": 0.9,
+      "tint": 40,
+      "luminosity": 100
+    }
+  ]
+}

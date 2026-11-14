@@ -1,0 +1,17 @@
+{
+  "Id": "00000000-0000-0000-0000-00000000a001",
+  "Name": "Aurora Zone",
+  "Kind": 0,
+  "Zone": {
+    "Name": "Aurora",
+    "Width": 420,
+    "Height": 300,
+    "GlassMaterial": "pack:lab.aurora:aurora.sky",
+    "GlassBlurAmount": 26,
+    "GlassTintOpacity": 52,
+    "GlassTintLuminosity": 112,
+    "CornerRadius": 14,
+    "BorderColor": "#55A6E3FF",
+    "FillColor": "#180A1A2A"
+  }
+}

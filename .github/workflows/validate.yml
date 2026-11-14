@@ -1,0 +1,60 @@
+name: validate
+
+on:
+  pull_request:
+    paths:
+      - "registry.json"
+      - "schema/**"
+      - "samples/lang-*/**"
+      - "samples/appearance-*/**"
+      - "tools/validate_registry.py"
+      - "tools/minisign_lite.py"
+      - "tools/official.pub"
+      - "tools/validate_language.py"
+      - "tools/validate_appearance.py"
+      - "tools/host-keys.json"
+  push:
+    branches: [main]
+    paths:
+      - "registry.json"
+
+permissions:
+  contents: read
+
+jobs:
+  registry:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Validate structure
+        run: python tools/validate_registry.py registry.json
+      - name: Validate example (structure only)
+        run: python tools/validate_registry.py registry.example.json
+      - name: Install schema validator
+        run: python -m pip install jsonschema
+      - name: Validate JSON Schemas
+        run: python tools/validate_schema.py
+      - name: Validate language pack samples
+        run: |
+          python tools/validate_language.py samples/lang-ja/i18n/ja.json \
+            --keys tools/host-keys.json --manifest samples/lang-ja/manifest/plugin.json
+          python tools/validate_language.py samples/lang-bad-placeholder/i18n/de.json \
+            --keys tools/host-keys.json || test $? -eq 1
+          python tools/validate_language.py samples/lang-unknown-key/i18n/fr.json \
+            --keys tools/host-keys.json || test $? -eq 1
+      - name: Validate appearance pack samples
+        run: |
+          python tools/validate_appearance.py samples/appearance-aurora/manifest/plugin.json
+          python tools/validate_appearance.py samples/appearance-bad/manifest/plugin.json || test $? -eq 1
+      - name: Validate downloadable assets (sha256 + size)
+        run: python tools/validate_registry.py --check-assets registry.json
+      - name: Verify minisign signatures
+        run: python tools/validate_registry.py --check-signatures registry.json
+      - name: Self-test the signing tool
+        run: |
+          python tools/minisign_lite.py sign --key tools/lab-key/lab.key.json --file tools/lab-key/lab.pub
+          python tools/minisign_lite.py verify --pub tools/lab-key/lab.pub --file tools/lab-key/lab.pub --sig tools/lab-key/lab.pub.minisig
+          rm -f tools/lab-key/lab.pub.minisig

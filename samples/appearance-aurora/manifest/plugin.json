@@ -1,0 +1,24 @@
+{
+  "schemaVersion": 1,
+  "id": "lab.aurora",
+  "name": { "zh": "极光外观包（示例）", "en": "Aurora appearance pack (sample)" },
+  "summary": {
+    "zh": "3 套材质 + 2 张预设，演示外观包的材质与预设导入。",
+    "en": "Three materials and two presets, showing how appearance packs are imported."
+  },
+  "version": "1.0.0",
+  "author": { "name": "lab", "github": "three-freezen-lab" },
+  "repo": "three-freezen-lab/DeskOrder-Aurora",
+  "license": "MIT",
+  "kind": "appearance",
+  "apiVersion": 0,
+  "minAppVersion": "1.0.20",
+  "payload": {
+    "materials": ["materials/aurora.json"],
+    "presets": [
+      { "kind": "zone", "file": "presets/zone-aurora.json" },
+      { "kind": "panel", "file": "presets/panel-aurora.json" }
+    ]
+  },
+  "icon": "icon.png"
+}

@@ -1,0 +1,58 @@
+{
+  "schemaVersion": 1,
+  "updatedAt": "2026-11-14T09:48:02Z",
+  "blocked": [],
+  "plugins": [
+    {
+      "id": "three-freezen.ja",
+      "kind": "language",
+      "name": {
+        "zh": "日语（全量翻译）",
+        "en": "Japanese (full translation)"
+      },
+      "summary": {
+        "zh": "DeskOrder 界面的日语全量翻译：967 条词条全部译出，不依赖英文回退。",
+        "en": "Complete Japanese translation of the DeskOrder UI — all 967 strings, no English fallback."
+      },
+      "changelog": {
+        "zh": "首个版本：967 条词条的日语全量翻译。",
+        "en": "First release: full Japanese translation of all 967 strings."
+      },
+      "author": {
+        "name": "Three-Freezen",
+        "github": "Three-Freezen"
+      },
+      "repo": "Three-Freezen/DeskOrder-Plugin-Japanese",
+      "version": "1.0.0",
+      "apiVersion": 0,
+      "minAppVersion": "1.0.27",
+      "license": "Apache-2.0",
+      "tags": [
+        "language",
+        "ja",
+        "japanese",
+        "日本語"
+      ],
+      "language": {
+        "code": "ja",
+        "nativeName": "日本語",
+        "base": "en",
+        "coverage": 1.0
+      },
+      "iconUrl": "https://raw.githubusercontent.com/Three-Freezen/DeskOrder-Plugin-Japanese/main/icon.png",
+      "previewUrls": [
+        "https://raw.githubusercontent.com/Three-Freezen/DeskOrder-Plugin-Japanese/main/screenshots/main.png",
+        "https://raw.githubusercontent.com/Three-Freezen/DeskOrder-Plugin-Japanese/main/screenshots/settings.png",
+        "https://raw.githubusercontent.com/Three-Freezen/DeskOrder-Plugin-Japanese/main/screenshots/property-panel.png",
+        "https://raw.githubusercontent.com/Three-Freezen/DeskOrder-Plugin-Japanese/main/screenshots/marketplace.png"
+      ],
+      "downloadUrl": "https://github.com/Three-Freezen/DeskOrder-Plugin-Japanese/releases/download/v1.0.0/lang-ja-full-1.0.0.dopkg",
+      "signatureUrl": "https://github.com/Three-Freezen/DeskOrder-Plugin-Japanese/releases/download/v1.0.0/lang-ja-full-1.0.0.dopkg.minisig",
+      "size": 42698,
+      "sha256": "175b8d431dfc062a5c850e73d591607c71dcbdc2ab1ced7d860c42a3a0bdbd5f",
+      "downloads": 0,
+      "publishedAt": "2026-11-14T09:48:02Z",
+      "permissions": []
+    }
+  ]
+}

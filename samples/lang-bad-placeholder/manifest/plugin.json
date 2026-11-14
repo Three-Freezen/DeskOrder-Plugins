@@ -1,0 +1,16 @@
+{
+  "schemaVersion": 1,
+  "id": "lab.bad-placeholder",
+  "name": { "zh": "占位符错误（自测）", "en": "Broken placeholders (lab)" },
+  "summary": { "zh": "占位符与源词条不一致，应被拒装。", "en": "Placeholder mismatch; must be rejected." },
+  "version": "1.0.0",
+  "author": { "name": "lab", "github": "three-freezen-lab" },
+  "repo": "three-freezen-lab/DeskOrder-BadPlaceholder",
+  "license": "MIT",
+  "kind": "language",
+  "apiVersion": 0,
+  "minAppVersion": "1.0.20",
+  "language": { "code": "de", "nativeName": "Deutsch", "base": "en", "coverage": 0.01 },
+  "payload": { "file": "i18n/de.json" },
+  "icon": "icon.png"
+}

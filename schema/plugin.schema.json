@@ -1,0 +1,163 @@
+{
+  "$schema": "http://json-schema.org/draft-07/schema#",
+  "$id": "https://github.com/Three-Freezen/DeskOrder-Plugins/schema/plugin.schema.json",
+  "title": "DeskOrder plugin manifest / registry entry",
+  "type": "object",
+  "definitions": {
+    "localized": {
+      "type": "object",
+      "properties": {
+        "zh": { "type": "string" },
+        "en": { "type": "string" }
+      },
+      "minProperties": 1,
+      "additionalProperties": false
+    },
+    "author": {
+      "type": "object",
+      "required": ["name", "github"],
+      "properties": {
+        "name": { "type": "string", "minLength": 1 },
+        "github": { "type": "string", "minLength": 1 },
+        "url": { "type": "string", "format": "uri" }
+      },
+      "additionalProperties": false
+    },
+    "entry": {
+      "type": "object",
+      "required": ["assembly", "type"],
+      "properties": {
+        "assembly": { "type": "string", "pattern": "^[^/\\\\][^:]*\\.dll$" },
+        "type": { "type": "string", "minLength": 1 }
+      },
+      "additionalProperties": false
+    },
+    "widget": {
+      "type": "object",
+      "required": ["id", "name"],
+      "properties": {
+        "id": { "type": "string", "pattern": "^[a-z0-9][a-z0-9.-]{0,63}$" },
+        "name": { "$ref": "#/definitions/localized" },
+        "defaultWidth": { "type": "number", "minimum": 80 },
+        "defaultHeight": { "type": "number", "minimum": 40 },
+        "icon": { "type": "string" }
+      },
+      "additionalProperties": false
+    },
+    "zoneBar": {
+      "type": "object",
+      "required": ["id", "name"],
+      "properties": {
+        "id": { "type": "string", "pattern": "^[a-z0-9][a-z0-9.-]{0,63}$" },
+        "name": { "$ref": "#/definitions/localized" },
+        "icon": { "type": "string" }
+      },
+      "additionalProperties": false
+    },
+    "language": {
+      "type": "object",
+      "required": ["code", "nativeName"],
+      "properties": {
+        "code": { "type": "string", "pattern": "^[a-z]{2,3}(-[A-Za-z0-9]{2,8})*$" },
+        "nativeName": { "type": "string", "minLength": 1 },
+        "base": { "type": "string", "default": "en" },
+        "coverage": { "type": "number", "minimum": 0, "maximum": 1 }
+      },
+      "additionalProperties": false
+    },
+    "preset": {
+      "type": "object",
+      "required": ["kind", "file"],
+      "properties": {
+        "kind": { "enum": ["zone", "panel", "sticky", "clock", "calendar", "dock", "media"] },
+        "file": { "type": "string" }
+      },
+      "additionalProperties": false
+    },
+    "payload": {
+      "type": "object",
+      "properties": {
+        "materials": { "type": "array", "items": { "type": "string" } },
+        "presets": { "type": "array", "items": { "$ref": "#/definitions/preset" } },
+        "file": { "type": "string" }
+      },
+      "additionalProperties": false
+    }
+  },
+  "required": [
+    "schemaVersion", "id", "name", "summary", "version", "author",
+    "repo", "license", "kind", "minAppVersion", "icon"
+  ],
+  "properties": {
+    "schemaVersion": { "const": 1 },
+    "id": { "type": "string", "pattern": "^[a-z0-9][a-z0-9.-]{2,63}$" },
+    "name": { "$ref": "#/definitions/localized" },
+    "summary": { "$ref": "#/definitions/localized" },
+    "description": { "$ref": "#/definitions/localized" },
+    "version": { "type": "string", "pattern": "^\\d+\\.\\d+\\.\\d+([-+][0-9A-Za-z.-]+)?$" },
+    "author": { "$ref": "#/definitions/author" },
+    "repo": { "type": "string", "pattern": "^[A-Za-z0-9][A-Za-z0-9-]*/[A-Za-z0-9._-]+$" },
+    "license": { "type": "string", "minLength": 1 },
+    "homepage": { "type": "string", "format": "uri" },
+    "kind": { "enum": ["widget", "zonebar", "appearance", "language", "tool", "integration"] },
+    "apiVersion": { "type": "integer", "minimum": 0 },
+    "minAppVersion": { "type": "string", "pattern": "^\\d+\\.\\d+\\.\\d+$" },
+    "entry": { "$ref": "#/definitions/entry" },
+    "widgets": { "type": "array", "minItems": 1, "maxItems": 8, "items": { "$ref": "#/definitions/widget" } },
+    "zoneBar": { "$ref": "#/definitions/zoneBar" },
+    "language": { "$ref": "#/definitions/language" },
+    "payload": { "$ref": "#/definitions/payload" },
+    "permissions": {
+      "type": "array",
+      "items": { "enum": ["network", "storage", "notifications", "hotkey", "files", "zones.read", "zones.control"] },
+      "uniqueItems": true
+    },
+    "icon": { "type": "string" },
+    "previews": { "type": "array", "maxItems": 4, "items": { "type": "string" } },
+    "changelog": { "$ref": "#/definitions/localized" },
+
+    "downloadUrl": { "type": "string", "format": "uri", "pattern": "^https://" },
+    "iconUrl": { "type": "string", "format": "uri", "pattern": "^https://" },
+    "previewUrls": { "type": "array", "maxItems": 4, "items": { "type": "string", "format": "uri" } },
+    "size": { "type": "integer", "minimum": 0, "maximum": 52428800 },
+    "sha256": { "type": "string", "pattern": "^[0-9a-f]{64}$" },
+    "downloads": { "type": "integer", "minimum": 0 },
+    "publishedAt": { "type": "string", "format": "date-time" },
+    "tags": { "type": "array", "items": { "type": "string" } }
+  },
+  "additionalProperties": false,
+  "allOf": [
+    {
+      "if": { "properties": { "kind": { "enum": ["widget", "tool", "integration"] } } },
+      "then": {
+        "required": ["entry", "apiVersion"],
+        "properties": { "apiVersion": { "const": 1 } }
+      }
+    },
+    {
+      "if": { "properties": { "kind": { "const": "zonebar" } } },
+      "then": {
+        "required": ["entry", "apiVersion", "zoneBar"],
+        "properties": { "apiVersion": { "const": 2 } }
+      }
+    },
+    {
+      "if": { "properties": { "kind": { "const": "widget" } } },
+      "then": { "required": ["widgets"] }
+    },
+    {
+      "if": { "properties": { "kind": { "enum": ["appearance", "language"] } } },
+      "then": {
+        "required": ["payload"],
+        "properties": { "apiVersion": { "const": 0 } }
+      }
+    },
+    {
+      "if": { "properties": { "kind": { "const": "language" } } },
+      "then": {
+        "required": ["language"],
+        "properties": { "payload": { "required": ["file"] } }
+      }
+    }
+  ]
+}

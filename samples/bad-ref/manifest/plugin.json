@@ -1,0 +1,17 @@
+{
+  "schemaVersion": 1,
+  "id": "three-freezen.bad-ref",
+  "name": { "zh": "非法引用测试", "en": "Bad reference test" },
+  "summary": { "zh": "自测台用，引用宿主程序集。", "en": "Lab only: references the host assembly." },
+  "version": "1.0.0",
+  "author": { "name": "Three-Freezen", "github": "Three-Freezen" },
+  "repo": "Three-Freezen/DeskOrder-Plugin-BadRef",
+  "license": "Apache-2.0",
+  "kind": "widget",
+  "apiVersion": 1,
+  "minAppVersion": "1.0.25",
+  "entry": { "assembly": "lib/BadRefWidget.dll", "type": "BadRefWidget.BadRefPlugin" },
+  "widgets": [{ "id": "bad", "name": { "zh": "非法引用", "en": "Bad reference" } }],
+  "permissions": [],
+  "icon": "icon.png"
+}

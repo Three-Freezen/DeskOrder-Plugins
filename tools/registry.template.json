@@ -1,0 +1,159 @@
+{
+  "schemaVersion": 1,
+  "updatedAt": "2026-11-07T00:00:00Z",
+  "blocked": [],
+  "plugins": [
+    {
+      "id": "three-freezen.hello-widget",
+      "kind": "widget",
+      "name": {
+        "zh": "你好挂件",
+        "en": "Hello widget"
+      },
+      "summary": {
+        "zh": "最小示例：时间 + 点击计数，演示每实例设置与主题色。",
+        "en": "Minimal sample: clock plus click counter, showing per-instance settings."
+      },
+      "changelog": {
+        "zh": "首个版本。",
+        "en": "First release."
+      },
+      "author": {
+        "name": "Three-Freezen",
+        "github": "Three-Freezen"
+      },
+      "repo": "Three-Freezen/DeskOrder-Plugin-Hello",
+      "version": "1.0.0",
+      "apiVersion": 1,
+      "minAppVersion": "1.0.25",
+      "license": "Apache-2.0",
+      "tags": [
+        "sample",
+        "clock"
+      ],
+      "iconUrl": "https://raw.githubusercontent.com/Three-Freezen/DeskOrder-Plugin-Hello/v1.0.0/icon.png",
+      "previewUrls": [],
+      "downloadUrl": "https://github.com/Three-Freezen/DeskOrder-Plugin-Hello/releases/download/v1.0.0/hello-widget-1.0.0.dopkg",
+      "signatureUrl": "https://github.com/Three-Freezen/DeskOrder-Plugin-Hello/releases/download/v1.0.0/hello-widget-1.0.0.dopkg.minisig",
+      "size": __SIZE__,
+      "sha256": "__SHA__",
+      "downloads": 0,
+      "publishedAt": "2026-11-07T00:00:00Z",
+      "permissions": []
+    },
+    {
+      "id": "community.ja",
+      "kind": "language",
+      "name": {
+        "zh": "日语语言包",
+        "en": "Japanese language pack"
+      },
+      "summary": {
+        "zh": "界面日语翻译示例：只翻了一部分，缺的词条回退英文。",
+        "en": "Sample Japanese UI translation; missing entries fall back to English."
+      },
+      "author": {
+        "name": "haru",
+        "github": "haru-dev"
+      },
+      "repo": "haru-dev/DeskOrder-ja",
+      "version": "1.0.0",
+      "apiVersion": 0,
+      "minAppVersion": "1.0.25",
+      "license": "CC-BY-4.0",
+      "tags": [
+        "language",
+        "ja"
+      ],
+      "language": {
+        "code": "ja",
+        "nativeName": "日本語",
+        "base": "en",
+        "coverage": __JA_COVERAGE__
+      },
+      "iconUrl": "https://raw.githubusercontent.com/haru-dev/DeskOrder-ja/v1.0.0/icon.png",
+      "previewUrls": [],
+      "downloadUrl": "https://github.com/haru-dev/DeskOrder-ja/releases/download/v1.0.0/ja-1.0.0.dopkg",
+      "size": __JA_SIZE__,
+      "sha256": "__JA_SHA__",
+      "downloads": 860,
+      "publishedAt": "2026-11-06T00:00:00Z",
+      "permissions": []
+    },
+    {
+      "id": "lab.aurora",
+      "kind": "appearance",
+      "name": {
+        "zh": "极光外观包（示例）",
+        "en": "Aurora appearance pack (sample)"
+      },
+      "summary": {
+        "zh": "3 套材质 + 2 张预设，演示外观包的材质与预设导入。",
+        "en": "Three materials and two presets, showing how appearance packs are imported."
+      },
+      "author": {
+        "name": "lab",
+        "github": "three-freezen-lab"
+      },
+      "repo": "three-freezen-lab/DeskOrder-Aurora",
+      "version": "1.0.0",
+      "apiVersion": 0,
+      "minAppVersion": "1.0.20",
+      "license": "MIT",
+      "tags": [
+        "appearance",
+        "sample"
+      ],
+      "iconUrl": "https://raw.githubusercontent.com/three-freezen-lab/DeskOrder-Aurora/v1.0.0/icon.png",
+      "previewUrls": [],
+      "downloadUrl": "https://github.com/three-freezen-lab/DeskOrder-Aurora/releases/download/v1.0.0/aurora-1.0.0.dopkg",
+      "size": __AP_SIZE__,
+      "sha256": "__AP_SHA__",
+      "downloads": 0,
+      "publishedAt": "2026-11-08T00:00:00Z",
+      "permissions": []
+    },
+    {
+      "id": "three-freezen.zone-bay",
+      "kind": "zonebar",
+      "name": {
+        "zh": "分区坞",
+        "en": "Zone Bay"
+      },
+      "summary": {
+        "zh": "把最小化的分区收进一条贴边坞，点一下展开。",
+        "en": "Collect minimized zones into an edge dock and expand them on click."
+      },
+      "changelog": {
+        "zh": "首个版本。",
+        "en": "First release."
+      },
+      "author": {
+        "name": "Three-Freezen",
+        "github": "Three-Freezen"
+      },
+      "repo": "Three-Freezen/DeskOrder-ZoneBay",
+      "version": "1.0.0",
+      "apiVersion": 2,
+      "minAppVersion": "1.0.27",
+      "license": "Apache-2.0",
+      "tags": [
+        "sample",
+        "zone",
+        "dock"
+      ],
+      "iconUrl": "https://raw.githubusercontent.com/Three-Freezen/DeskOrder-ZoneBay/v1.0.0/icon.png",
+      "previewUrls": [],
+      "downloadUrl": "https://github.com/Three-Freezen/DeskOrder-ZoneBay/releases/download/v1.0.0/zone-bay-1.0.0.dopkg",
+      "signatureUrl": "https://github.com/Three-Freezen/DeskOrder-ZoneBay/releases/download/v1.0.0/zone-bay-1.0.0.dopkg.minisig",
+      "size": 14465,
+      "sha256": "7e3c6b149866c1dcb905d655984b9aeb81499a78c9e0fc059464fbcf3d8ee118",
+      "downloads": 0,
+      "publishedAt": "2026-11-07T00:00:00Z",
+      "permissions": [
+        "zones.read",
+        "zones.control"
+      ]
+    }
+  ]
+}

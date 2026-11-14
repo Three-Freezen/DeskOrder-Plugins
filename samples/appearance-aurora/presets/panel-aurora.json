@@ -1,0 +1,11 @@
+{
+  "Id": "00000000-0000-0000-0000-00000000a002",
+  "Name": "Aurora Panel",
+  "Kind": 5,
+  "Config": {
+    "PanelGlassMaterial": "pack:lab.aurora:aurora.ice",
+    "PanelGlassBlurAmount": 16,
+    "PanelGlassTintOpacity": 22,
+    "PanelGlassTintLuminosity": 125
+  }
+}

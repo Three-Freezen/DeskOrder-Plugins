@@ -1,0 +1,17 @@
+{
+  "schemaVersion": 1,
+  "id": "three-freezen.crash-widget",
+  "name": { "zh": "崩溃测试插件", "en": "Crash test plugin" },
+  "summary": { "zh": "自测台用，Initialize 必抛异常。", "en": "Lab only: Initialize always throws." },
+  "version": "1.0.0",
+  "author": { "name": "Three-Freezen", "github": "Three-Freezen" },
+  "repo": "Three-Freezen/DeskOrder-Plugin-Crash",
+  "license": "Apache-2.0",
+  "kind": "widget",
+  "apiVersion": 1,
+  "minAppVersion": "1.0.25",
+  "entry": { "assembly": "lib/CrashWidget.dll", "type": "CrashWidget.CrashPlugin" },
+  "widgets": [{ "id": "crash", "name": { "zh": "崩溃测试", "en": "Crash test" } }],
+  "permissions": [],
+  "icon": "icon.png"
+}

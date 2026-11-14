@@ -1,0 +1,19 @@
+{
+  "schemaVersion": 1,
+  "id": "haru-dev.ja",
+  "name": { "zh": "日语语言包（示例）", "en": "Japanese language pack (sample)" },
+  "summary": {
+    "zh": "社区日语翻译示例：只翻了一部分，其余词条回退英文。",
+    "en": "Sample community Japanese translation; missing entries fall back to English."
+  },
+  "version": "1.0.0",
+  "author": { "name": "haru", "github": "haru-dev" },
+  "repo": "haru-dev/DeskOrder-ja",
+  "license": "CC-BY-4.0",
+  "kind": "language",
+  "apiVersion": 0,
+  "minAppVersion": "1.0.20",
+  "language": { "code": "ja", "nativeName": "日本語", "base": "en", "coverage": 0.05 },
+  "payload": { "file": "i18n/ja.json" },
+  "icon": "icon.png"
+}

@@ -1,0 +1,16 @@
+{
+  "schemaVersion": 1,
+  "id": "lab.unknown-key",
+  "name": { "zh": "未知词条（自测）", "en": "Unknown key (lab)" },
+  "summary": { "zh": "包含宿主不存在的 key，应被拒装。", "en": "Contains an unknown key; must be rejected." },
+  "version": "1.0.0",
+  "author": { "name": "lab", "github": "three-freezen-lab" },
+  "repo": "three-freezen-lab/DeskOrder-UnknownKey",
+  "license": "MIT",
+  "kind": "language",
+  "apiVersion": 0,
+  "minAppVersion": "1.0.20",
+  "language": { "code": "fr", "nativeName": "Français", "base": "en", "coverage": 0.01 },
+  "payload": { "file": "i18n/fr.json" },
+  "icon": "icon.png"
+}

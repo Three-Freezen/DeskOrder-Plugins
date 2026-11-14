@@ -1,0 +1,118 @@
+{
+  "$schema": "http://json-schema.org/draft-07/schema#",
+  "$id": "https://github.com/Three-Freezen/DeskOrder-Plugins/schema/registry.schema.json",
+  "title": "DeskOrder plugin registry",
+  "type": "object",
+  "required": ["schemaVersion", "plugins"],
+  "properties": {
+    "schemaVersion": { "const": 1 },
+    "updatedAt": { "type": "string", "format": "date-time" },
+    "blocked": {
+      "type": "array",
+      "description": "Emergency blocklist. Matching installs are force-disabled and cannot be re-enabled.",
+      "items": { "$ref": "#/definitions/blockedEntry" }
+    },
+    "plugins": {
+      "type": "array",
+      "items": { "$ref": "#/definitions/entry" }
+    }
+  },
+  "additionalProperties": false,
+  "definitions": {
+    "blockedEntry": {
+      "type": "object",
+      "required": ["id"],
+      "properties": {
+        "id": { "type": "string", "pattern": "^[a-z0-9][a-z0-9.-]{2,63}$" },
+        "version": {
+          "type": "string",
+          "description": "Omit to block every version of this plugin.",
+          "pattern": "^\\d+\\.\\d+\\.\\d+([-+][0-9A-Za-z.-]+)?$"
+        },
+        "reason": { "$ref": "#/definitions/localized" },
+        "since": { "type": "string", "format": "date-time" }
+      },
+      "additionalProperties": false
+    },
+    "localized": {
+      "type": "object",
+      "properties": {
+        "zh": { "type": "string" },
+        "en": { "type": "string" }
+      },
+      "minProperties": 1,
+      "additionalProperties": false
+    },
+    "author": {
+      "type": "object",
+      "required": ["name", "github"],
+      "properties": {
+        "name": { "type": "string", "minLength": 1 },
+        "github": { "type": "string", "minLength": 1 },
+        "url": { "type": "string", "format": "uri" }
+      },
+      "additionalProperties": false
+    },
+    "language": {
+      "type": "object",
+      "required": ["code", "nativeName"],
+      "properties": {
+        "code": { "type": "string", "pattern": "^[a-z]{2,3}(-[A-Za-z0-9]{2,8})*$" },
+        "nativeName": { "type": "string", "minLength": 1 },
+        "base": { "type": "string" },
+        "coverage": { "type": "number", "minimum": 0, "maximum": 1 }
+      },
+      "additionalProperties": false
+    },
+    "entry": {
+      "type": "object",
+      "required": [
+        "id", "kind", "name", "summary", "author", "repo", "version",
+        "minAppVersion", "license", "downloadUrl", "size", "sha256"
+      ],
+      "properties": {
+        "id": { "type": "string", "pattern": "^[a-z0-9][a-z0-9.-]{2,63}$" },
+        "kind": { "enum": ["widget", "zonebar", "appearance", "language", "tool", "integration"] },
+        "name": { "$ref": "#/definitions/localized" },
+        "summary": { "$ref": "#/definitions/localized" },
+        "description": { "$ref": "#/definitions/localized" },
+        "author": { "$ref": "#/definitions/author" },
+        "repo": { "type": "string", "pattern": "^[A-Za-z0-9][A-Za-z0-9-]*/[A-Za-z0-9._-]+$" },
+        "version": { "type": "string", "pattern": "^\\d+\\.\\d+\\.\\d+([-+][0-9A-Za-z.-]+)?$" },
+        "apiVersion": { "type": "integer", "minimum": 0 },
+        "minAppVersion": { "type": "string", "pattern": "^\\d+\\.\\d+\\.\\d+$" },
+        "license": { "type": "string", "minLength": 1 },
+        "tags": { "type": "array", "items": { "type": "string" } },
+        "iconUrl": { "type": "string", "format": "uri", "pattern": "^https://" },
+        "previewUrls": {
+          "type": "array",
+          "maxItems": 4,
+          "items": { "type": "string", "format": "uri" }
+        },
+        "downloadUrl": { "type": "string", "format": "uri", "pattern": "^https://" },
+        "size": { "type": "integer", "minimum": 0, "maximum": 52428800 },
+        "sha256": { "type": "string", "pattern": "^[0-9a-f]{64}$" },
+        "changelog": { "$ref": "#/definitions/localized" },
+        "signature": {
+          "type": "string",
+          "description": "Inline .minisig content. Required for official code plugins (or use signatureUrl)."
+        },
+        "signatureUrl": {
+          "type": "string",
+          "format": "uri",
+          "pattern": "^https://.*\\.minisig$",
+          "description": "URL of the .minisig release asset."
+        },
+        "downloads": { "type": "integer", "minimum": 0 },
+        "publishedAt": { "type": "string", "format": "date-time" },
+        "permissions": {
+          "type": "array",
+          "items": { "enum": ["network", "storage", "notifications", "hotkey", "files", "zones.read", "zones.control"] },
+          "uniqueItems": true
+        },
+        "language": { "$ref": "#/definitions/language" }
+      },
+      "additionalProperties": false
+    }
+  }
+}

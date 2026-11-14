@@ -1,0 +1,16 @@
+bin/
+obj/
+dist/
+*.zip
+*.dopkg
+
+# minisign 私钥 / 本地签名产物（lab-key 是测试密钥，单独放行）
+keys/
+*.key.json
+*.minisig
+!tools/lab-key/
+!tools/lab-key/lab.key.json
+
+# 工具缓存
+__pycache__/
+*.pyc

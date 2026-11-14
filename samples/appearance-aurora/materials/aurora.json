@@ -1,0 +1,31 @@
+{
+  "materials": [
+    {
+      "id": "aurora.sky",
+      "name": { "zh": "极光·天青", "en": "Aurora Sky" },
+      "backdrop": "acrylic",
+      "blur": 26,
+      "grain": 0.06,
+      "tint": 52,
+      "luminosity": 112
+    },
+    {
+      "id": "aurora.ice",
+      "name": { "zh": "极光·冰层", "en": "Aurora Ice" },
+      "backdrop": "blur",
+      "blur": 16,
+      "grain": 0.02,
+      "tint": 22,
+      "luminosity": 125
+    },
+    {
+      "id": "aurora.night",
+      "name": { "zh": "极光·夜幕", "en": "Aurora Night" },
+      "backdrop": "acrylic",
+      "blur": 38,
+      "grain": 0.05,
+      "tint": 72,
+      "luminosity": 86
+    }
+  ]
+}
