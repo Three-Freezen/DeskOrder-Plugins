@@ -74,8 +74,8 @@ weather-1.2.0.dopkg
 | `author.github` | ✅ | 官方标记据此判定（见第 6 节） |
 | `repo` | ✅ | `owner/name` |
 | `license` | ✅ | SPDX |
-| `kind` | ✅ | `widget` / `appearance` / `language` / `tool` / `integration` |
-| `apiVersion` | 代码类 ✅ | 当前只支持 `1`；声明式填 `0` |
+| `kind` | ✅ | `widget` / `zonebar` / `appearance` / `language` / `tool` / `integration` |
+| `apiVersion` | 代码类 ✅ | `widget` / `tool` / `integration` 填 `1`，`zonebar` 填 `2`；声明式填 `0` |
 | `minAppVersion` | ✅ | 低于此版本的宿主拒绝安装 |
 | `entry` | 代码类 ✅ | 入口 DLL + 实现 `IDeskOrderPlugin` 的类型 |
 | `widgets` | `widget` ✅ | 1–8 项 |
@@ -136,6 +136,30 @@ public sealed class WeatherPlugin : IDeskOrderPlugin
 - `--safe-mode` / `--no-plugins` 本次不加载任何插件。
 
 ---
+
+## 3.1 分区插件（`zonebar`，API v2）
+
+`kind: "zonebar"` 的分区插件给分区延伸能力：宿主负责坞窗口、四边吸附、自动隐藏、展开/收起、拖入吸收和分区安全；插件只画内容。当前实现的形态是「贴边分区坞」——插件只画芯片条（宿主下发的 42 DIP 命中区 + 30 DIP 图标 + 12 DIP 长边内边距，与原生快捷栏同一把尺子）。
+
+```jsonc
+{
+  "kind": "zonebar",
+  "apiVersion": 2,
+  "minAppVersion": "1.0.27",
+  "entry": { "assembly": "lib/ZoneBay.dll", "type": "Vendor.ZoneBay.Plugin" },
+  "zoneBar": { "id": "default", "name": { "zh": "分区坞", "en": "Zone Bay" }, "icon": "icon.png" },
+  "permissions": ["zones.read", "zones.control"]
+}
+```
+
+- 入口类型实现 `IDeskOrderPlugin`；`Initialize` 里调 `host.ZoneBays.Register(...)`。
+- `CreateContent` 返回芯片条（可空，宿主有兜底）；`PluginZoneBayContext.Zones` 提供 `Chips/Toggle/Expand/Collapse/HoverEnter/HoverLeave/OpenMenu/BeginChipDrag/EndChipDrag`。`Bar.Settings` 下发 `ChipSize/ChipGap/IconSize/ChipFill/ChipHoverFill/ChipBorder/ChipCornerRadius`，插件不要写死 36×36。
+- **芯片居中**：芯片条按内容在坞里居中（宿主兜底条也是居中），不要左对齐。
+- **右键分工**：芯片右键 → 该分区的原生菜单（`Zones.OpenMenu`）；坞主体右键 → 坞菜单。插件不要自己伪造坞菜单。
+- **拖动**：芯片按下后移动超过阈值时调 `Zones.BeginChipDrag(zoneId, chip)`，松开调 `Zones.EndChipDrag()`。宿主接管跟随影子，并按落点决定「坞内换位」还是「拖出变回桌面 36×36 恢复按钮」，插件不用自己算坐标。
+- 只能读取分区列表/状态、请求展开/收起；**不能**修改分区内容、读写文件或建自己的桌面窗口。
+- 插件被禁用/卸载时宿主会把坞内分区放回桌面（36×36 恢复按钮），不会丢分区。
+- 四边（上/下/左/右）、组合分区标签栏、多显示器（每屏 DPI）、同边多坞叠放都由宿主处理；插件按 `Bar.IsVertical` 切换横/纵排布即可。示例见 `samples/zone-bay/`。
 
 ## 4. 外观包（P1）
 
@@ -239,7 +263,7 @@ ja-1.0.0.dopkg
 
 `author.github` 与 `repo` 的 owner 都是 `Three-Freezen` 时显示「官方」。
 
-**官方代码插件（`widget` / `tool` / `integration`）必须带 minisign 签名**，否则应用直接拒装：
+**官方代码插件（`widget` / `zonebar` / `tool` / `integration`）必须带 minisign 签名**，否则应用直接拒装：
 
 ```
 # 签名（上游 minisign 或 tools/minisign_lite.py，格式相同）
@@ -340,7 +364,7 @@ Move-Item .\hello.zip .\hello-widget-1.0.0.dopkg
 # 4. 应用内「插件市场 → 从本地导入…」验证安装、启用、重启、卸载
 ```
 
-示例：`samples/hello-widget`（可运行）、`samples/crash-widget`（崩溃兜底）、`samples/bad-ref`（引用审计）、`samples/lang-ja`（语言包）、`samples/appearance-aurora`（外观包）。
+示例：`samples/hello-widget`（可运行）、`samples/zone-bay`（分区插件）、`samples/crash-widget`（崩溃兜底）、`samples/bad-ref`（引用审计）、`samples/lang-ja`（语言包）、`samples/appearance-aurora`（外观包）。
 
 ---
 

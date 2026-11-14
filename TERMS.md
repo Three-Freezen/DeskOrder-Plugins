@@ -79,7 +79,7 @@
 
 ## 6. 签名
 
-官方发布的代码类插件（`widget` / `tool` / `integration`）**必须**带 minisign 签名，应用的安装器会拒绝未签名的官方代码插件。签名只证明「这份字节确实由 Three-Freezen 发布、且没有被改过」，**不代表安全审核**。
+官方发布的代码类插件（`widget` / `zonebar` / `tool` / `integration`）**必须**带 minisign 签名，应用的安装器会拒绝未签名的官方代码插件。签名只证明「这份字节确实由 Three-Freezen 发布、且没有被改过」，**不代表安全审核**。
 
 作者可以用上游 `minisign` 或本仓库的 `tools/minisign_lite.py` 生成签名，把 `<包名>.minisig` 作为 Release 资产上传，并在 `registry.json` 条目里填 `signatureUrl`（或直接内联 `signature`）。
 
