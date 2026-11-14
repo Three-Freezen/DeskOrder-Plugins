@@ -31,7 +31,6 @@ tools/
   run-plugin-lab.ps1   ← 跑宿主自测台（安装/加载/重启/安全/语言包）
 samples/
   hello-widget/        ← 可运行示例
-  zone-bay/            ← 分区坞示例（zonebar / API v2）
   crash-widget/        ← 崩溃兜底测试
   bad-ref/             ← 引用宿主（应被拒）测试
   lang-ja/             ← 日语语言包（可安装，部分翻译）

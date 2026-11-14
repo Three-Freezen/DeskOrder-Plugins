@@ -19,7 +19,7 @@ CI 和本地发布用的脚本。除 `jsonschema`（仅 `validate_schema.py` 用
 
 ## 签名发版流程
 
-官方代码插件（`widget` / `zonebar` / `tool` / `integration`）**必须**签名，否则应用拒绝安装。
+官方代码插件（`widget` / `tool` / `integration`）**必须**签名，否则应用拒绝安装。
 **官方公钥**已经硬编码在应用里（`Helpers/PluginTrust.cs` 的 `OfficialPublicKey`），与 `official.pub` 一致。
 
 ```bash
