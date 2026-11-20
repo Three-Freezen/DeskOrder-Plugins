@@ -751,9 +751,22 @@
   "Plugin.WidgetCount": [
     0
   ],
+  "PluginWidget.Count": [
+    0
+  ],
+  "PluginWidget.CreateFailed": [
+    0
+  ],
+  "PluginWidget.Empty": [],
+  "PluginWidget.EmptyHint": [],
+  "PluginWidget.Nav": [],
+  "PluginWidget.NeedsRestart": [],
+  "PluginWidget.New": [],
+  "PluginWidget.NoPlugins": [],
   "PluginWidget.Prop.Hint": [],
   "PluginWidget.Prop.Opacity": [],
   "PluginWidget.Prop.Title": [],
+  "PluginWidget.Unavailable": [],
   "Preset.Apply": [],
   "Preset.Cancel": [],
   "Preset.DefaultNamePrefix": [],
