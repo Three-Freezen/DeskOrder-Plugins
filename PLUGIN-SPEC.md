@@ -3,8 +3,8 @@
 本文是**作者向**说明。宿主侧设计见主仓库的《插件市场-初步方案.md》，这里只写“怎么做一个能装上的包”。
 
 - 插件全部由社区制作，官方**不做代码审核**。
-- 类型五种：`widget`（桌面组件，P0）、`appearance`（外观包，P1）、`language`（语言包，P1）、`tool`（工具，P2）、`integration`（数据源，P2）。
-- 当前应用版本只加载 **`widget`**；其余类型可以按规范打包，后续版本启用。
+- 类型六种：`widget`（桌面组件）、`zonebar`（分区插件，API v2）、`appearance`（外观包）、`language`（语言包）、`tool`（工具）、`integration`（数据源）。
+- 当前版本加载 **`widget` / `zonebar`** 两类代码插件；`appearance` / `language` 是声明式包（即时生效，不加载代码）；`tool` / `integration` 尚未开放，安装会被拒绝。
 
 ---
 
@@ -12,7 +12,7 @@
 
 `.dopkg` 就是一个 zip（扩展名不同），根目录必须有 `plugin.json`。
 
-代码类（`widget` / `tool` / `integration`）：
+代码类（`widget` / `zonebar` / `tool` / `integration`）：
 
 ```
 weather-1.2.0.dopkg
@@ -160,6 +160,11 @@ public sealed class WeatherPlugin : IDeskOrderPlugin
 - 只能读取分区列表/状态、请求展开/收起；**不能**修改分区内容、读写文件或建自己的桌面窗口。
 - 插件被禁用/卸载时宿主会把坞内分区放回桌面（36×36 恢复按钮），不会丢分区。
 - 四边（上/下/左/右）、组合分区标签栏、多显示器（每屏 DPI）、同边多坞叠放都由宿主处理；插件按 `Bar.IsVertical` 切换横/纵排布即可。示例见 `samples/zone-bay/`。
+
+### 3.2 装好之后怎么用
+
+- `widget`：插件安装并在「插件市场 → 已安装」里启用后，到侧栏「组件 → 插件组件」点「新建组件」创建桌面组件；插件市场「已安装」行上的「新建组件」是同一入口。
+- `zonebar`：安装启用后，侧栏「分区」组出现「分区坞」入口，把最小化的分区恢复按钮收进贴边坞。
 
 ## 4. 外观包（P1）
 
