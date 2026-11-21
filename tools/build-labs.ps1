@@ -1,4 +1,5 @@
-﻿# 构建示例包（hello / crash / bad-ref / tool-demo / integration-demo 等）到 dist\，并把示例包的 size/sha 写回 registry.example.json。
+﻿# 构建示例包（hello / crash / bad-ref / tool-demo / integration-demo / lang-ja / lang-ar 等）到 dist\，
+# 并把进 registry 的示例包 size/sha 写回 registry.example.json。
 # 用法：
 #   powershell -NoProfile -ExecutionPolicy Bypass -File plugin-community\tools\build-labs.ps1
 #   powershell -NoProfile -ExecutionPolicy Bypass -File plugin-community\tools\build-labs.ps1 `
@@ -95,6 +96,8 @@ $integration = New-Dopkg -Sample 'integration-demo' -AssemblyName 'IntegrationDe
 
 # 声明式包（语言包）：不执行代码，payload 是 i18n\<code>.json。
 $ja = New-DeclarativeDopkg -Sample 'lang-ja' -PackageName 'lang-ja-1.0.0.dopkg'
+# lang-ar：RTL + `_plural` 示例，只用于本地导入 / 自测，不写 registry.example.json（那里没有它的条目）。
+$ar = New-DeclarativeDopkg -Sample 'lang-ar' -PackageName 'lang-ar-1.0.0.dopkg'
 $null = New-DeclarativeDopkg -Sample 'lang-bad-placeholder' -PackageName 'lang-bad-placeholder-1.0.0.dopkg'
 $null = New-DeclarativeDopkg -Sample 'lang-unknown-key' -PackageName 'lang-unknown-key-1.0.0.dopkg'
 
@@ -112,6 +115,7 @@ $integSha = (Get-FileHash $integration -Algorithm SHA256).Hash.ToLowerInvariant(
 $integSize = (Get-Item $integration).Length
 $jaSha = (Get-FileHash $ja -Algorithm SHA256).Hash.ToLowerInvariant()
 $jaSize = (Get-Item $ja).Length
+$arSize = (Get-Item $ar).Length
 $apSha = (Get-FileHash $aurora -Algorithm SHA256).Hash.ToLowerInvariant()
 $apSize = (Get-Item $aurora).Length
 
@@ -139,5 +143,6 @@ Write-Host "hello   : $hello ($size bytes, sha256 $sha)"
 Write-Host "tool    : $tool ($toolSize bytes, sha256 $toolSha)"
 Write-Host "integ   : $integration ($integSize bytes, sha256 $integSha)"
 Write-Host "ja      : $ja ($jaSize bytes, sha256 $jaSha, coverage $jaCount/$($hostKeys.Count) = $jaCoverage)"
+Write-Host "ar      : $ar ($arSize bytes, RTL + _plural; 不入 registry)"
 Write-Host "aurora  : $aurora ($apSize bytes, sha256 $apSha)"
 Write-Host "dist    : $dist"

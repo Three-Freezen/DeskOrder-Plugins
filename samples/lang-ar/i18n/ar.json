@@ -1,0 +1,50 @@
+{
+  "Manage.Zones": "المناطق",
+  "Manage.Clocks": "الساعات",
+  "Manage.Calendars": "التقاويم",
+  "Manage.Notes": "الملاحظات",
+  "Manage.DeleteBtn": "حذف",
+  "Manage.FullHideAll": "إخفاء الكل",
+  "Menu.Language": "اللغة",
+  "Menu.Chinese": "الصينية المبسطة",
+  "Menu.English": "الإنجليزية",
+  "Settings.Language": "اللغة",
+  "Settings.Language.Packs": "حزم اللغات",
+  "Settings.Plugins": "الإضافات",
+  "Plugin.Nav": "سوق الإضافات",
+  "Plugin.PageTitle": "سوق الإضافات",
+  "Plugin.Tab.Market": "السوق",
+  "Plugin.Install": "تثبيت",
+  "Plugin.Installed": "مثبتة",
+  "Plugin.Uninstall": "إلغاء التثبيت",
+  "Plugin.Enable": "تفعيل",
+  "Plugin.Disable": "تعطيل",
+  "Plugin.Search": "ابحث عن إضافة…",
+  "Plugin.Count": "{0} في المجتمع · {1} مثبتة",
+  "Plugin.Official": "رسمي",
+  "Plugin.Warning": "الإضافات من صنع المجتمع ولا تخضع لمراجعة رسمية. التثبيت يعني منح الإضافة نفس صلاحيات حسابك، فاحكم على المخاطر بنفسك.",
+  "Plugin.Filter.All": "الكل",
+  "Plugin.Type.Language": "حزمة لغة",
+  "Common.Copy": "نسخ",
+  "Common.Cancel": "إلغاء",
+  "Tray.Manage": "إدارة المناطق",
+  "App.TrayTooltip": "DeskOrder",
+  "_plural": {
+    "PluginWidget.Count": {
+      "zero": "{0} عناصر",
+      "one": "{0} عنصر واحد",
+      "two": "{0} عنصرين",
+      "few": "{0} عناصر",
+      "many": "{0} عنصرًا",
+      "other": "{0} عنصر"
+    },
+    "ZoneBay.Count": {
+      "zero": "{0} أرصفة مناطق",
+      "one": "{0} رصيف مناطق واحد",
+      "two": "{0} رصيفي مناطق",
+      "few": "{0} أرصفة مناطق",
+      "many": "{0} رصيف مناطق",
+      "other": "{0} رصيف مناطق"
+    }
+  }
+}

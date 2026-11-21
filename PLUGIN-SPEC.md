@@ -3,8 +3,8 @@
 本文是**作者向**说明。宿主侧设计见主仓库的《插件市场-初步方案.md》，这里只写“怎么做一个能装上的包”。
 
 - 插件全部由社区制作，官方**不做代码审核**。
-- 类型六种：`widget`（桌面组件）、`zonebar`（分区插件，API v2）、`appearance`（外观包）、`language`（语言包）、`tool`（工具插件，API v3）、`integration`（数据源，后续版本开放）。
-- 当前版本加载 **`widget` / `zonebar` / `tool`** 三类代码插件；`appearance` / `language` 是声明式包（即时生效，不加载代码）；`integration` 尚未开放，安装会被拒绝。
+- 类型六种：`widget`（桌面组件）、`zonebar`（分区插件，API v2）、`appearance`（外观包）、`language`（语言包）、`tool`（工具插件，API v3）、`integration`（数据源，API v4）。
+- 当前版本加载 **`widget` / `zonebar` / `tool` / `integration`** 四类代码插件；`appearance` / `language` 是声明式包（即时生效，不加载代码）。
 
 ---
 
@@ -74,8 +74,8 @@ weather-1.2.0.dopkg
 | `author.github` | ✅ | 官方标记据此判定（见第 6 节） |
 | `repo` | ✅ | `owner/name` |
 | `license` | ✅ | SPDX |
-| `kind` | ✅ | `widget` / `zonebar` / `appearance` / `language` / `tool` / `integration`；`zonebar` 需 `apiVersion: 2`，`tool` 需 `apiVersion: 3` |
-| `apiVersion` | 代码类 ✅ | 按类型固定：`widget` 填 `1`、`zonebar` 填 `2`、`tool` 填 `3`；`integration` 后续版本再定；声明式填 `0`。必须 ≤ 宿主当前版本（当前 3） |
+| `kind` | ✅ | `widget` / `zonebar` / `appearance` / `language` / `tool` / `integration`；`zonebar` 需 `apiVersion: 2`，`tool` 需 `3`，`integration` 需 `4` |
+| `apiVersion` | 代码类 ✅ | 按类型固定：`widget` 填 `1`、`zonebar` 填 `2`、`tool` 填 `3`、`integration` 填 `4`；声明式填 `0`。必须 ≤ 宿主当前版本（当前 4） |
 | `minAppVersion` | ✅ | 低于此版本的宿主拒绝安装 |
 | `entry` | 代码类 ✅ | 入口 DLL + 实现 `IDeskOrderPlugin` 的类型 |
 | `widgets` | `widget` ✅ | 1–8 项 |
@@ -166,6 +166,7 @@ public sealed class WeatherPlugin : IDeskOrderPlugin
 - `widget`：插件安装并在「插件市场 → 已安装」里启用后，到侧栏「组件 → 插件组件」点「新建组件」创建桌面组件；插件市场「已安装」行上的「新建组件」是同一入口。
 - `zonebar`：安装启用后，侧栏「分区」组出现「分区坞」入口，把最小化的分区恢复按钮收进贴边坞。
 - `tool`：安装启用并重启后，命令自动出现在托盘 / 面板 / 分区右键的「插件工具」子菜单；给命令配全局热键在侧栏「插件 → 插件工具」页（见 §3.3）。
+- `integration`：安装启用并重启后，媒体播放器（律动条 / 唱片机）属性面板 →「播放与显示」→「数据源」下拉里会出现该插件注册的媒体源，显示为「源名 · 插件名」；选中后播放器改用插件数据渲染，见 §3.4。
 
 ## 3.3 工具插件（`tool`，API v3）
 
@@ -273,6 +274,132 @@ public interface IPluginTools
 - 只做「命令入口」：不能常驻桌面 UI（要常驻用 `widget`），不能修改内置组件内部状态，不能改分区 / 面板 / 播放器数据；
 - `Execute` 在 UI 线程上执行，不要在里面同步阻塞；耗时任务请自己开后台线程，碰 UI 前先回到 UI 线程。
 
+## 3.4 数据源（`integration`，API v4）
+
+`kind: "integration"` 的数据源插件不画界面，只向宿主提供**数据**，由宿主已有的组件消费。v1.2 的首个契约是**媒体源**：把「当前正在播放」的内容接进媒体播放器（律动条 / 唱片机）。
+
+```jsonc
+{
+  "kind": "integration",
+  "apiVersion": 4,
+  "minAppVersion": "1.2.0",
+  "entry": { "assembly": "lib/NowPlaying.dll", "type": "Vendor.NowPlaying.Plugin" }
+}
+```
+
+入口类型实现 `IDeskOrderPlugin`；`Initialize` 里调 `host.Integrations.RegisterMediaSource(...)` 注册源。最小示例（注册一个源，`Poll` 返回演示快照）：
+
+```csharp
+using System;
+using DeskOrder.PluginApi;
+
+public sealed class NowPlayingPlugin : IDeskOrderPlugin
+{
+    static readonly TimeSpan TrackLength = TimeSpan.FromMinutes(3);
+    int _seconds;
+
+    public void Initialize(IPluginHost host)
+    {
+        host.Integrations.RegisterMediaSource(new PluginMediaSourceDescriptor
+        {
+            Id = "player",
+            DisplayName = "我的播放器",
+            Description = "来自插件当前正在播放的曲目",
+            Poll = Poll
+        });
+    }
+
+    // 宿主在后台线程约 1 秒轮询一次：快速返回、不要碰 WPF 对象/UI 线程。
+    PluginMediaSnapshot? Poll()
+    {
+        _seconds = (_seconds + 1) % (int)TrackLength.TotalSeconds;
+        return new PluginMediaSnapshot
+        {
+            Title = "Neon Skyline",
+            Artist = "DeskOrder Demo",
+            Album = "Demo Sessions",
+            SourceApp = "DeskOrder Demo",
+            IsPlaying = true,
+            Position = TimeSpan.FromSeconds(_seconds),
+            Duration = TrackLength,
+            Artwork = null          // 也可以返回 PNG / JPEG 字节
+        };
+    }
+
+    public void Shutdown() { }
+}
+```
+
+### 契约
+
+```csharp
+public interface IPluginHost
+{
+    IPluginIntegrations Integrations { get; }   // API v4 新增
+}
+
+public interface IPluginIntegrations
+{
+    void RegisterMediaSource(PluginMediaSourceDescriptor descriptor);   // Initialize 里调用；每插件最多 4 个源
+}
+
+public sealed class PluginMediaSourceDescriptor
+{
+    public required string Id { get; init; }            // 1..64 个 [a-z0-9._-]，插件内唯一
+    public required string DisplayName { get; init; }   // 「数据源」下拉里的显示名，宿主原样显示、不翻译
+    public string? Description { get; init; }           // 可选说明（暂未展示）
+    public required Func<PluginMediaSnapshot?> Poll { get; init; }
+}
+
+public sealed class PluginMediaSnapshot
+{
+    public string Title { get; init; } = "";
+    public string Artist { get; init; } = "";
+    public string Album { get; init; } = "";
+    public string SourceApp { get; init; } = "";        // 来源应用名，可空
+    public bool IsPlaying { get; init; }
+    public TimeSpan Position { get; init; }
+    public TimeSpan Duration { get; init; }
+    public byte[]? Artwork { get; init; }               // PNG / JPEG 字节，建议 ≤ 1.5 MB
+}
+```
+
+`PluginMediaSnapshot` 字段：
+
+| 字段 | 必填 | 说明 |
+|---|---|---|
+| `Title` / `Artist` / `Album` | ⬜ | 曲目信息，空串按无内容显示 |
+| `SourceApp` | ⬜ | 来源应用名，可空；播放器可以显示来源 |
+| `IsPlaying` | ⬜ | 播放 / 暂停状态 |
+| `Position` / `Duration` | ⬜ | 当前播放器只存契约、不渲染进度（播放器没有进度条），先给后续版本留位 |
+| `Artwork` | ⬜ | 封面字节：PNG / JPEG，建议 ≤ 1.5 MB；返回 `null` = 无封面 |
+
+### 规则
+
+- `Id` 为 1–64 个 `[a-z0-9._-]`，插件内唯一；最终键是 `<插件 id>/<源 id>`（写进播放器配置）。
+- 每插件最多 **4** 个源；非法 id / 空 `DisplayName` / 空 `Poll` / 重名 / 超量时 `RegisterMediaSource` 抛异常，宿主按插件加载失败处理。
+- `Poll` 由宿主在**后台线程**按需轮询（约 1 秒一次），必须快速返回：宿主 **2 秒超时**，超时或抛异常都按「本次没有播放内容」处理并记日志，不会崩宿主。返回 `null` = 当前没有内容。
+- 因为 `Poll` 在后台线程，**不要**在里面创建或操作 WPF 成像对象；封面请返回普通 `byte[]`（可在 `Initialize` 里预生成）。宿主在 UI 线程解码并冻结，坏图按无封面处理。
+- 插件被禁用 / 卸载 / 更新时宿主自动移除它的源，不需要在 `Shutdown` 里手动注销。
+- 安装 / 启用 / 更新与其它代码类一致：**重启生效**；官方包必须带 minisign 签名（见第 6 节）。
+
+### 用户在播放器里选数据源
+
+1. 新建一个媒体播放器（律动条或唱片机）；
+2. 打开它的属性面板 →「播放与显示」→「数据源」；
+3. 下拉第一项是「系统媒体会话」，后面是每个已启用插件注册的源（显示 `源名 · 插件名`）；
+4. 选中插件源后，播放器用快照渲染标题 / 艺术家 / 专辑 / 封面与播放状态，不再跟随系统会话；
+5. 「数据源」与「跟随的应用」互斥：选一个会清空另一个；
+6. 插件源找不到（插件被禁用 / 卸载）或这一轮没有内容（`Poll` 返回 `null`）时，播放器自动回退系统媒体会话；
+7. **只读数据源**：选中插件源时，播放 / 暂停 / 上一首 / 下一首仍作用于系统媒体会话，插件不参与控制。
+
+### 限制
+
+- 只能提供媒体数据，**不能画 UI**（要界面用 `widget`），也不能改播放器 / 面板 / 分区等宿主的内部状态；
+- 当前只有「媒体源」一种数据源，天气 / 日历 / 股票等类型留待后续版本；
+- `Poll` 会被周期调用，不要在里面对外做重活或长时间阻塞；需要联网请声明 `network` 权限；
+- 示例：`samples/integration-demo`（`demo` 演示播放器 + `static` 固定示例，带生成封面）。
+
 ## 4. 外观包（P1）
 
 ```
@@ -337,7 +464,7 @@ ja-1.0.0.dopkg
 ├─ icon.png
 ├─ preview-1.png        （可选）
 ├─ README.md            （可选）
-└─ i18n/ja.json         扁平 { "Key": "译文" }
+└─ i18n/ja.json         扁平 { "Key": "译文" }，可另带 `_plural` 段
 ```
 
 ```json
@@ -347,13 +474,25 @@ ja-1.0.0.dopkg
 "payload": { "file": "i18n/ja.json" }
 ```
 
+复数形态写在 payload 顶层的 `_plural` 段（可选，见下）：
+
+```json
+{
+  "Plugin.Count": "コミュニティ {0} 件 · インストール済み {1} 件",
+  "_plural": {
+    "PluginWidget.Count": { "other": "{0} 個" },
+    "ZoneBay.Count": { "other": "{0} 個のゾーンベイ" }
+  }
+}
+```
+
 规则：
 
 - key 必须在宿主的 i18n 词条里（`tools/host-keys.json` 快照）；未知 key 直接拒绝。
 - 允许只翻一部分；缺的词条回退 `base → en → zh → key`。
 - **占位符集合必须与源词条一致**（如 `{0}`）。不一致拒绝安装。
 - 值 ≤ 4000 字；**空串 = 未翻译**（允许，不计入覆盖率）。
-- 覆盖率 = 非空译文 key 数 / 宿主 key 总数；用下面的命令算，manifest 里的 `coverage` 与实际值相差 > 2% 会在 CI 报错：
+- 覆盖率 = 非空译文 key 数 / 宿主 key 总数（**`_plural` 不计入**）；用下面的命令算，manifest 里的 `coverage` 与实际值相差 > 2% 会在 CI 报错：
 
   ```powershell
   # 开发工作区（有 DeskOrder 源码）
@@ -366,8 +505,32 @@ ja-1.0.0.dopkg
   ```
 
 - 宿主每次启动按实际 key 重算覆盖率（不信任 manifest），并以「上次选择 → 官方 → 版本高 → 安装早」处理同 code 多包。
-- P1 不支持 RTL 与复数规则；阿拉伯语/希伯来语请等 P2。
-- 示例：`samples/lang-ja`（可安装）、`samples/lang-bad-placeholder`（占位符错误）、`samples/lang-unknown-key`（未知 key）。
+
+### RTL（从右到左）语言
+
+- `ar` / `he` / `fa` / `ur` 等 RTL 语言**可以安装**（按 BCP-47 主语言段判断，如 `ar-EG` → `ar`）。
+- 切到 RTL 语言时：**管理窗口、属性面板与所有对话框**应用 `FlowDirection=RightToLeft`（布局镜像，语言切换时即时刷新）；
+- **桌面层窗口有意保持 LTR**：分区、分区坞、面板、快捷栏、时钟 / 日历 / 播放器等桌面组件、插件组件。它们用绝对坐标与拖拽命中区布局，整体镜像会把吸附边、芯片顺序和拖动落点全反过来；
+- payload 与普通语言包完全一样，只是文本是 RTL 文字。
+
+### 复数规则（`_plural`，可选）
+
+- payload 顶层可选 `_plural` 段：`{ "<宿主词条 key>": { "<类别>": "文本" } }`。
+- 类别只允许 ICU 的六类：`zero` / `one` / `two` / `few` / `many` / `other`（小写，大小写不敏感）。
+- 校验规则（安装时与 CI 同一套）：
+  - 嵌套 key 必须在宿主词条里，未知 key 拒绝；
+  - 类别必须在允许集合内，重复 / 未知类别拒绝；
+  - 文本必须非空、≤ 4000 字，**占位符集合必须与源词条一致**（源词条有 `{0}`，每个复数形态都必须带 `{0}`）；
+  - 覆盖率只算普通词条，`_plural` 不计入。
+- 宿主 API：`LocalizationService.Plural(key, count, params extra)`，模板里 `{0}` = `count`，`extra` 从 `{1}` 起；当前语言包没有对应 `_plural` 数据时退回普通词条模板。
+- 查表顺序：当前语言的 `_plural`（先按类别，缺类别回退 `other`）→ 回退链上其它语言包的 `_plural` → 内置 `source.<lang>.json` 的 `_plural` → 普通词条模板。
+- 首批内置复数语言（宿主 `PluralRules`，ICU-lite）：
+  - 只有 `other`：`zh` / `ja` / `ko` / `vi` / `th` / `id`；
+  - `one` / `other`：`en` / `de` / `nl` / `sv` / `da` / `no` / `fi` / `it` / `es` / `pt` / `el` / `bg` / `tr`（`fr`：0 和 1 都算 `one`）；
+  - `ru` / `uk`、`pl`、`cs` / `sk`、`ar`、`he` 按各自规则；未收录语言一律回退 `other`（只写 `other` 也能正常工作）。
+- 宿主词条 `i18n/source.zh.json` / `source.en.json` 也带 `_plural`（en 有 `one` / `other`，zh 只有 `other`），首批转换了 10 个单计数词条（侧栏各计数、`PluginWidget.Count`、`PluginTool.Count`、`Plugin.WidgetCount`、`ZoneBay.Count`）。
+
+- 示例：`samples/lang-ja`（日语部分翻译）、`samples/lang-ar`（RTL + `_plural` 六类形态）、`samples/lang-bad-placeholder`（占位符错误）、`samples/lang-unknown-key`（未知 key）。
 
 ---
 
@@ -476,7 +639,7 @@ Move-Item .\hello.zip .\hello-widget-1.0.0.dopkg
 # 4. 应用内「插件市场 → 从本地导入…」验证安装、启用、重启、卸载
 ```
 
-示例：`samples/hello-widget`（可运行）、`samples/zone-bay`（分区插件）、`samples/crash-widget`（崩溃兜底）、`samples/bad-ref`（引用审计）、`samples/lang-ja`（语言包）、`samples/appearance-aurora`（外观包）。
+示例：`samples/hello-widget`（可运行）、`samples/zone-bay`（分区插件）、`samples/tool-demo`（工具插件）、`samples/integration-demo`（数据源插件）、`samples/crash-widget`（崩溃兜底）、`samples/bad-ref`（引用审计）、`samples/lang-ja`（语言包）、`samples/lang-ar`（RTL + 复数语言包）、`samples/appearance-aurora`（外观包）。
 
 ---
 

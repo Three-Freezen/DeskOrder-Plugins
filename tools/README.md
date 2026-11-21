@@ -9,11 +9,11 @@ CI 和本地发布用的脚本。除 `jsonschema`（仅 `validate_schema.py` 用
 | `lab-key/` | 自测台用的**测试密钥**（私钥公开，只用于 Debug 构建的跨实现校验，签不出可用发布物） |
 | `validate_registry.py` | 校验 `registry.json`：结构、`blocked`、签名声明；`--check-assets` 校验哈希，`--check-signatures` 真正验签 |
 | `validate_schema.py` | 用 JSON Schema 校验 `plugin.json` |
-| `validate_language.py` | 校验语言包：key 白名单、占位符、覆盖率 |
+| `validate_language.py` | 校验语言包：key 白名单、占位符、`_plural` 复数段（类别/占位符/非空）、覆盖率；RTL 语言（`ar`/`he`/`fa`/`ur`…）允许 |
 | `validate_appearance.py` | 校验外观包：材质范围、预设类型 |
 | `export-host-keys.py` | 从 `i18n/source.zh.json` 导出 `host-keys.json`（语言包的 key 白名单） |
-| `host-keys.json` | 宿主当前全部词条（CI 用） |
-| `build-labs.ps1` | 构建示例 `.dopkg`（含 `tool-demo` / `integration-demo`）并回写 `registry.example.json` 的 size/sha；`-PluginApiDir` 指定 SDK 目录、`-SkipHostBuild` 跳过宿主构建 |
+| `host-keys.json` | 宿主当前全部词条（996 条，CI 用） |
+| `build-labs.ps1` | 构建示例 `.dopkg`（含 `tool-demo` / `integration-demo` / `lang-ar`）并回写 `registry.example.json` 的 size/sha；`-PluginApiDir` 指定 SDK 目录、`-SkipHostBuild` 跳过宿主构建 |
 | `run-plugin-lab.ps1` | 跑宿主自测台（`--plugin-lab`） |
 | `coverage.ps1` | 语言包覆盖率统计 |
 
@@ -24,6 +24,10 @@ CI 和本地发布用的脚本。除 `jsonschema`（仅 `validate_schema.py` 用
 工具插件示例（`stamp` / `counter` 两条命令），产物为 `dist\tool-demo-1.0.0.dopkg`；
 `integration-demo` 是 API v4 数据源插件示例（`demo` / `static` 两个媒体源），产物为
 `dist\integration-demo-1.0.0.dopkg`，size/sha 回写 registry 的 integration 条目。
+
+声明式示例里，`lang-ja` / `lang-ar` 只打包、不入 registry：`lang-ar` 是 **RTL + `_plural`**
+语言包示例（阿拉伯语约 30 条词条 + 两个计数词条的六类复数形态），产物为
+`dist\lang-ar-1.0.0.dopkg`，用于本地导入和宿主自测。
 
 ```powershell
 # 常规：先构建仓库内宿主（生成 DeskOrder.PluginApi.dll），再构建示例并打包

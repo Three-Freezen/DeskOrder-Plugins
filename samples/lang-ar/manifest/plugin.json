@@ -1,0 +1,19 @@
+{
+  "schemaVersion": 1,
+  "id": "layla-dev.ar",
+  "name": { "zh": "阿拉伯语语言包（示例）", "en": "Arabic language pack (sample)" },
+  "summary": {
+    "zh": "RTL 语言包示例：部分翻译，缺词条回退英文，并演示 _plural 复数形态。",
+    "en": "RTL sample: partial Arabic translation with English fallback, plus _plural forms."
+  },
+  "version": "1.0.0",
+  "author": { "name": "Layla", "github": "layla-dev" },
+  "repo": "layla-dev/DeskOrder-ar",
+  "license": "CC-BY-4.0",
+  "kind": "language",
+  "apiVersion": 0,
+  "minAppVersion": "1.2.0",
+  "language": { "code": "ar", "nativeName": "العربية", "base": "en", "coverage": 0.03 },
+  "payload": { "file": "i18n/ar.json" },
+  "icon": "icon.png"
+}
