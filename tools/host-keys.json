@@ -751,6 +751,27 @@
   "Plugin.WidgetCount": [
     0
   ],
+  "PluginTool.Count": [
+    0
+  ],
+  "PluginTool.Empty": [],
+  "PluginTool.EmptyHint": [],
+  "PluginTool.Hotkey.Clear": [],
+  "PluginTool.Hotkey.Hint": [],
+  "PluginTool.Hotkey.None": [],
+  "PluginTool.Hotkey.Recording": [],
+  "PluginTool.Hotkey.Set": [],
+  "PluginTool.Menu": [],
+  "PluginTool.Nav": [],
+  "PluginTool.PageTitle": [],
+  "PluginTool.RestartHint": [],
+  "PluginTool.RunFailed": [
+    0
+  ],
+  "PluginTool.Surface.HotkeyOnly": [],
+  "PluginTool.Surface.Panel": [],
+  "PluginTool.Surface.Tray": [],
+  "PluginTool.Surface.Zone": [],
   "PluginWidget.Count": [
     0
   ],
