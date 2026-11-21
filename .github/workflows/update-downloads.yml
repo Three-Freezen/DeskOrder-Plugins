@@ -1,0 +1,48 @@
+name: update-downloads
+
+on:
+  # 每日 03:17 UTC（北京时间 11:17）错峰跑一次。GitHub 的 schedule 在整点前后很挤，
+  # 用非整点分钟数减少排队延迟；具体触发时间可能晚几分钟，属于正常现象。
+  schedule:
+    - cron: "17 3 * * *"
+  # 手动触发：维护者发完 Release 可以立刻刷一次，不用等次日。
+  workflow_dispatch:
+
+permissions:
+  contents: write # 需要把更新后的 registry.json 提交回仓库
+
+# 同一时间只允许一个实例：两个 run 同时改 registry.json 会互相覆盖 / 产生重复提交。
+concurrency:
+  group: update-downloads
+  cancel-in-progress: false
+
+jobs:
+  update:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+
+      - name: Setup Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+
+      - name: Update download counts
+        env:
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: python tools/update_downloads.py
+
+      - name: Commit if changed
+        run: |
+          # 下载量没变时脚本不写文件，这里也就没有 diff：直接退出，不产生空提交。
+          if git diff --quiet -- registry.json; then
+            echo "no changes, skip commit"
+            exit 0
+          fi
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add registry.json
+          git commit -m "chore(registry): 自动更新插件下载量"
+          git push

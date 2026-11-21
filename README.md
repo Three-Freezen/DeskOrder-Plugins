@@ -24,6 +24,7 @@ tools/
   validate_schema.py   ← manifest / registry 的 JSON Schema 校验
   validate_language.py ← 语言包校验（key / 占位符 / `_plural` / 覆盖率）
   validate_appearance.py← 外观包校验（材质参数 / 预设类型）
+  update_downloads.py  ← 从 GitHub Release 统计并回写 downloads（CI 每日跑）
   coverage.ps1         ← 语言包覆盖率 + manifest 声明值对比
   export-host-keys.py  ← 重新导出宿主词条快照（host-keys.json）
   build-labs.ps1       ← 构建示例包并生成 registry.example.json
@@ -50,12 +51,14 @@ samples/
 |---|---|---|---|
 | `three-freezen.ja` | language | [DeskOrder-Plugin-Japanese](https://github.com/Three-Freezen/DeskOrder-Plugin-Japanese) | 日语全量翻译（967/967 = 100%，官方签名） |
 
+> `downloads` 由 CI 每日从 GitHub Release 自动回写（`tools/update_downloads.py`），作者和 PR 不要手填。
 
 ## 本地校验
 
 ```powershell
 python tools/validate_registry.py registry.json
 python tools/validate_registry.py --check-assets registry.json   # 需要联网
+python tools/update_downloads.py --dry-run                       # 需要联网，只打印下载量变化
 
 # 语言包：覆盖率 + 占位符（有宿主源码时）
 powershell -NoProfile -ExecutionPolicy Bypass -File tools\coverage.ps1 `
