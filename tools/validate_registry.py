@@ -28,8 +28,9 @@ SHA_RE = re.compile(r"^[0-9a-f]{64}$")
 LANG_RE = re.compile(r"^[a-z]{2,3}(-[A-Za-z0-9]{2,8})*$")
 KINDS = {"widget", "zonebar", "appearance", "language", "tool", "integration"}
 CODE_KINDS = {"widget", "zonebar", "tool", "integration"}
-# 代码类的 apiVersion 按类型固定；声明式包固定 0。
-# widget=1 / zonebar=2 / tool=3 / integration（数据源）=4。
+# 各类型开放的「最低」插件 API 版本：widget=1 / zonebar=2 / tool=3 / integration（数据源）=4。
+# v1.2.2 起 apiVersion 不再要求精确等于最低版本：单类型插件的 v5 能力（插件设置页、本地化名）
+# 可以声明 5；多类型包取各能力最低要求里最大的一个。声明式包仍固定 0。
 API_VERSION_BY_KIND = {
     "widget": 1,
     "zonebar": 2,
@@ -38,6 +39,8 @@ API_VERSION_BY_KIND = {
     "appearance": 0,
     "language": 0,
 }
+# 宿主当前插件 API 版本（plugin.schema.json 的 maximum 与它保持一致）。
+CURRENT_API_VERSION = 5
 MAX_SIZE = 50 * 1024 * 1024
 OFFICIAL_OWNER = "three-freezen"
 
@@ -193,18 +196,34 @@ def validate(entry: dict, seen: set[str]) -> list[str]:
     parsed_kinds, kinds_errors = validate_kinds(kind, entry.get("kinds"))
     errors.extend(kinds_errors)
     api = entry.get("apiVersion", -1)
+    # apiVersion 语义：代码类「≥ 该能力最低版本、≤ 宿主当前版本」，不是精确等于 ——
+    # v1.2.2 起单类型插件也能用 v5 能力（插件设置页 / 命令与数据源本地化名），
+    # 多类型包取各能力最低要求的最大值。声明式包仍固定 0。
+    api_is_int = isinstance(api, int) and not isinstance(api, bool)
     if parsed_kinds is None:
-        # 单类型：apiVersion 按类型固定（widget=1 / zonebar=2 / tool=3 / integration=4 / 声明式=0）。
-        expected_api = API_VERSION_BY_KIND.get(kind)
-        if expected_api is not None and api != expected_api:
-            errors.append(f"apiVersion must be {expected_api} for {kind} plugins")
+        minimum = API_VERSION_BY_KIND.get(kind)
+        if minimum is not None:
+            if kind in CODE_KINDS:
+                if not api_is_int or api < minimum:
+                    errors.append(f"apiVersion must be at least {minimum} for {kind} plugins")
+                elif api > CURRENT_API_VERSION:
+                    errors.append(
+                        f"apiVersion must be <= {CURRENT_API_VERSION} for {kind} plugins"
+                    )
+            elif api != minimum:
+                errors.append(f"apiVersion must be {minimum} for {kind} plugins")
     else:
         # 多类型：apiVersion 取各能力最低要求的最大值（一个包同时用两类能力，
         # 宿主 API 至少要满足要求最高的那一类）。
         required_api = max(API_VERSION_BY_KIND[value] for value in parsed_kinds)
-        if not isinstance(api, int) or api < required_api:
+        if not api_is_int or api < required_api:
             errors.append(
                 f"apiVersion must be at least {required_api} for kinds "
+                f"[{', '.join(parsed_kinds)}]"
+            )
+        elif api > CURRENT_API_VERSION:
+            errors.append(
+                f"apiVersion must be <= {CURRENT_API_VERSION} for kinds "
                 f"[{', '.join(parsed_kinds)}]"
             )
     effective_kinds = parsed_kinds or ([kind] if kind in KINDS else [])

@@ -146,7 +146,7 @@
       },
       "then": {
         "required": ["widgets"],
-        "properties": { "apiVersion": { "const": 1 } }
+        "properties": { "apiVersion": { "minimum": 1 } }
       }
     },
     {
@@ -156,7 +156,7 @@
       },
       "then": {
         "required": ["zoneBar"],
-        "properties": { "apiVersion": { "const": 2 } }
+        "properties": { "apiVersion": { "minimum": 2 } }
       }
     },
     {
@@ -165,7 +165,7 @@
         "properties": { "kind": { "const": "tool" } }
       },
       "then": {
-        "properties": { "apiVersion": { "enum": [3, 4, 5] } }
+        "properties": { "apiVersion": { "minimum": 3 } }
       }
     },
     {
@@ -174,7 +174,7 @@
         "properties": { "kind": { "const": "integration" } }
       },
       "then": {
-        "properties": { "apiVersion": { "enum": [4, 5] } }
+        "properties": { "apiVersion": { "minimum": 4 } }
       }
     },
     {
@@ -231,6 +231,15 @@
       "then": {
         "required": ["zoneBar"],
         "properties": { "apiVersion": { "minimum": 2 } }
+      }
+    },
+    {
+      "if": {
+        "required": ["kinds"],
+        "properties": { "kinds": { "contains": { "const": "tool" } } }
+      },
+      "then": {
+        "properties": { "apiVersion": { "minimum": 3 } }
       }
     },
     {

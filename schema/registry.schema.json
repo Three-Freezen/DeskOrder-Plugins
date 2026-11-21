@@ -87,7 +87,7 @@
         "author": { "$ref": "#/definitions/author" },
         "repo": { "type": "string", "pattern": "^[A-Za-z0-9][A-Za-z0-9-]*/[A-Za-z0-9._-]+$" },
         "version": { "type": "string", "pattern": "^\\d+\\.\\d+\\.\\d+([-+][0-9A-Za-z.-]+)?$" },
-        "apiVersion": { "type": "integer", "minimum": 0 },
+        "apiVersion": { "type": "integer", "minimum": 0, "maximum": 5 },
         "minAppVersion": { "type": "string", "pattern": "^\\d+\\.\\d+\\.\\d+$" },
         "license": { "type": "string", "minLength": 1 },
         "tags": { "type": "array", "items": { "type": "string" } },
