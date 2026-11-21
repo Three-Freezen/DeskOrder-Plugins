@@ -575,10 +575,23 @@
     0,
     1
   ],
+  "Plugin.Contents.Capabilities": [],
   "Plugin.Contents.Language": [
     0,
     1,
     2
+  ],
+  "Plugin.Contents.MediaSources": [
+    0
+  ],
+  "Plugin.Contents.ToolCommands": [
+    0
+  ],
+  "Plugin.Contents.WidgetTypes": [
+    0
+  ],
+  "Plugin.Contents.ZoneBars": [
+    0
   ],
   "Plugin.Count": [
     0,
@@ -621,6 +634,37 @@
   "Plugin.Filter.Tool": [],
   "Plugin.Filter.Widget": [],
   "Plugin.Filter.ZoneBar": [],
+  "Plugin.GitHub.Button": [],
+  "Plugin.GitHub.Error.BadHost": [
+    0
+  ],
+  "Plugin.GitHub.Error.Download": [
+    0
+  ],
+  "Plugin.GitHub.Error.Forbidden": [],
+  "Plugin.GitHub.Error.HashMismatch": [],
+  "Plugin.GitHub.Error.InvalidInput": [],
+  "Plugin.GitHub.Error.MultipleAssets": [
+    0
+  ],
+  "Plugin.GitHub.Error.Network": [],
+  "Plugin.GitHub.Error.NoAsset": [],
+  "Plugin.GitHub.Error.NotFound": [],
+  "Plugin.GitHub.Error.OfficialUnsigned": [],
+  "Plugin.GitHub.Error.RateLimit": [
+    0
+  ],
+  "Plugin.GitHub.Error.TooLarge": [],
+  "Plugin.GitHub.Find": [],
+  "Plugin.GitHub.Hint": [],
+  "Plugin.GitHub.Signature.Unsigned": [],
+  "Plugin.GitHub.Source": [],
+  "Plugin.GitHub.Status.Downloading": [
+    0
+  ],
+  "Plugin.GitHub.Status.Finding": [],
+  "Plugin.GitHub.Status.Installing": [],
+  "Plugin.GitHub.Title": [],
   "Plugin.Hash": [],
   "Plugin.ImportInvalid": [
     0
@@ -705,6 +749,40 @@
   "Plugin.Retry": [],
   "Plugin.SafeMode": [],
   "Plugin.Search": [],
+  "Plugin.Settings.Cancel": [],
+  "Plugin.Settings.Empty": [],
+  "Plugin.Settings.Hint": [],
+  "Plugin.Settings.IntAboveMax": [
+    0,
+    1
+  ],
+  "Plugin.Settings.IntBelowMin": [
+    0,
+    1
+  ],
+  "Plugin.Settings.InvalidChoice": [
+    0
+  ],
+  "Plugin.Settings.InvalidInt": [
+    0
+  ],
+  "Plugin.Settings.InvalidToggle": [
+    0
+  ],
+  "Plugin.Settings.Kind.Choice": [],
+  "Plugin.Settings.Kind.Int": [],
+  "Plugin.Settings.Kind.Text": [],
+  "Plugin.Settings.Kind.Toggle": [],
+  "Plugin.Settings.Save": [],
+  "Plugin.Settings.SaveFailed": [
+    0
+  ],
+  "Plugin.Settings.Saved": [],
+  "Plugin.Settings.TextTooLong": [
+    0,
+    1
+  ],
+  "Plugin.Settings.Title": [],
   "Plugin.Signature.DeclarativeOptional": [],
   "Plugin.Signature.Invalid": [],
   "Plugin.Signature.Missing": [],
@@ -722,6 +800,10 @@
   "Plugin.Type.Hint": [],
   "Plugin.Type.Integration": [],
   "Plugin.Type.Language": [],
+  "Plugin.Type.Many": [
+    0,
+    1
+  ],
   "Plugin.Type.Tool": [],
   "Plugin.Type.Widget": [],
   "Plugin.Type.ZoneBar": [],
@@ -741,6 +823,9 @@
   "Plugin.Update.From": [
     0,
     1
+  ],
+  "Plugin.Update.Kinds.Added": [
+    0
   ],
   "Plugin.Update.NetworkConsent": [],
   "Plugin.Update.NoChangelog": [],
@@ -925,6 +1010,12 @@
   "Settings.Plugins.Mirror.Invalid": [],
   "Settings.Plugins.Mirror.Reset": [],
   "Settings.Plugins.Mirror.Saved": [],
+  "Settings.Plugins.Settings": [],
+  "Settings.Plugins.Settings.EmptyHint": [],
+  "Settings.Plugins.Settings.Hint": [
+    0
+  ],
+  "Settings.Plugins.Settings.Open": [],
   "Settings.ReadyRestart": [],
   "Settings.ReadyRestart.Msix": [],
   "Settings.Renderer": [],

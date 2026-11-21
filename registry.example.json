@@ -35,8 +35,8 @@
       "previewUrls": [],
       "downloadUrl": "https://github.com/Three-Freezen/DeskOrder-Plugin-Hello/releases/download/v1.0.0/hello-widget-1.0.0.dopkg",
       "signatureUrl": "https://github.com/Three-Freezen/DeskOrder-Plugin-Hello/releases/download/v1.0.0/hello-widget-1.0.0.dopkg.minisig",
-      "size": 12017,
-      "sha256": "d45ad0a3b1993b2b2845e23faee083572bd9fc13b6fc82559d5a372f762b408f",
+      "size": 12022,
+      "sha256": "1c947414031c11d26bcb70b3b15666ecfddb1f44c0f56ad45133b809ed27e55f",
       "downloads": 0,
       "publishedAt": "2026-11-07T00:00:00Z",
       "permissions": []
@@ -74,8 +74,8 @@
       "previewUrls": [],
       "downloadUrl": "https://github.com/Three-Freezen/DeskOrder-Plugin-ToolDemo/releases/download/v1.0.0/tool-demo-1.0.0.dopkg",
       "signatureUrl": "https://github.com/Three-Freezen/DeskOrder-Plugin-ToolDemo/releases/download/v1.0.0/tool-demo-1.0.0.dopkg.minisig",
-      "size": 10906,
-      "sha256": "d1414926beecbc73f6acd9de5559e56ea6e741c6708f53610cc13090ad7b4328",
+      "size": 10917,
+      "sha256": "b137ab768c54499b3f102adf2725b34218bdcc956ab147d87da9c7cf9e37f6a6",
       "downloads": 0,
       "publishedAt": "2026-11-21T00:00:00Z",
       "permissions": []
@@ -113,8 +113,8 @@
       "previewUrls": [],
       "downloadUrl": "https://github.com/Three-Freezen/DeskOrder-Plugin-ToolSettingsDemo/releases/download/v1.0.0/tool-settings-demo-1.0.0.dopkg",
       "signatureUrl": "https://github.com/Three-Freezen/DeskOrder-Plugin-ToolSettingsDemo/releases/download/v1.0.0/tool-settings-demo-1.0.0.dopkg.minisig",
-      "size": 12350,
-      "sha256": "490f8e0b9aa59fd77156fd7eedfb56bdf6c8987dbe6a196da682069a59fd522b",
+      "size": 12373,
+      "sha256": "41e647ad59a3e99048d79fae9f7025d1b6f2606790fcc4e7fe8dd163c05ff493",
       "downloads": 0,
       "publishedAt": "2026-11-21T00:00:00Z",
       "permissions": []
@@ -152,8 +152,51 @@
       "previewUrls": [],
       "downloadUrl": "https://github.com/Three-Freezen/DeskOrder-Plugin-IntegrationDemo/releases/download/v1.0.0/integration-demo-1.0.0.dopkg",
       "signatureUrl": "https://github.com/Three-Freezen/DeskOrder-Plugin-IntegrationDemo/releases/download/v1.0.0/integration-demo-1.0.0.dopkg.minisig",
-      "size": 12105,
-      "sha256": "a49316e00ea88e453583d3ac7ec79c6134adcc58552ee283a8dac1af35abd6af",
+      "size": 12118,
+      "sha256": "5efef3aa99ec83118d2d5f6125c7d090ad52bc1ad2ef296d5d0783b7601371f3",
+      "downloads": 0,
+      "publishedAt": "2026-11-21T00:00:00Z",
+      "permissions": []
+    },
+    {
+      "id": "lab.multikind-demo",
+      "kind": "widget",
+      "kinds": [
+        "widget",
+        "tool"
+      ],
+      "name": {
+        "zh": "多类型示例",
+        "en": "Multikind demo"
+      },
+      "summary": {
+        "zh": "一个包两类能力：桌面组件 + 工具命令，演示 kinds 声明与两类注册表。",
+        "en": "One package, two capabilities: a desktop widget plus a tool command, showing kinds and both registries."
+      },
+      "changelog": {
+        "zh": "首个版本：widget + tool 一个包两类能力。",
+        "en": "First release: widget + tool in one package."
+      },
+      "author": {
+        "name": "DeskOrder Lab",
+        "github": "three-freezen-lab"
+      },
+      "repo": "three-freezen-lab/DeskOrder-MultikindDemo",
+      "version": "1.0.0",
+      "apiVersion": 4,
+      "minAppVersion": "1.2.0",
+      "license": "Apache-2.0",
+      "tags": [
+        "sample",
+        "multikind",
+        "widget",
+        "tool"
+      ],
+      "iconUrl": "https://raw.githubusercontent.com/Three-Freezen/DeskOrder-Plugins/main/assets/icon.png",
+      "previewUrls": [],
+      "downloadUrl": "https://github.com/Three-Freezen/DeskOrder-Plugins/releases/download/samples/multikind-demo-1.0.0.dopkg",
+      "size": 11652,
+      "sha256": "1012aca28c92ca2d1c150f2e956e1792af557f8bbcac692465a112d700a5337a",
       "downloads": 0,
       "publishedAt": "2026-11-21T00:00:00Z",
       "permissions": []
@@ -186,13 +229,13 @@
         "code": "ja",
         "nativeName": "日本語",
         "base": "en",
-        "coverage": 0.044
+        "coverage": 0.042
       },
       "iconUrl": "https://raw.githubusercontent.com/haru-dev/DeskOrder-ja/v1.0.0/icon.png",
       "previewUrls": [],
       "downloadUrl": "https://github.com/haru-dev/DeskOrder-ja/releases/download/v1.0.0/ja-1.0.0.dopkg",
-      "size": 8817,
-      "sha256": "43a9fe99878ffcd41ef85c7524dd2e1cf69ad73466ae98c33dd07bbb77a021fe",
+      "size": 8806,
+      "sha256": "c78a2638d02ce96d1338e330f26840da3ecff3697664a3efed9b0c420e9628b9",
       "downloads": 860,
       "publishedAt": "2026-11-06T00:00:00Z",
       "permissions": []
@@ -224,8 +267,8 @@
       "iconUrl": "https://raw.githubusercontent.com/three-freezen-lab/DeskOrder-Aurora/v1.0.0/icon.png",
       "previewUrls": [],
       "downloadUrl": "https://github.com/three-freezen-lab/DeskOrder-Aurora/releases/download/v1.0.0/aurora-1.0.0.dopkg",
-      "size": 8653,
-      "sha256": "18b418d94b2885a04df739e0824699c09747cf3b404914cbc0e3f8d0f62b7500",
+      "size": 8642,
+      "sha256": "b9a1d666b05d8660dc8b5c37efcc5386cdc62b01e8b9a9df71b118a233ab1e46",
       "downloads": 0,
       "publishedAt": "2026-11-08T00:00:00Z",
       "permissions": []
