@@ -1,0 +1,26 @@
+{
+  "schemaVersion": 1,
+  "id": "three-freezen.integration-demo",
+  "name": { "zh": "数据源示例", "en": "Integration demo" },
+  "summary": {
+    "zh": "两个媒体数据源：每 10 秒切歌的演示播放器、固定一帧的静态示例。",
+    "en": "Two media sources: a demo player that switches tracks every 10 seconds and a fixed static frame."
+  },
+  "description": {
+    "zh": "数据源插件（kind=integration，API v4）的最小可运行示例：在 Initialize 里通过 host.Integrations 注册两个媒体源，播放器属性面板的「数据源」下拉里就能选中它们，播放器改用插件提供的标题 / 歌手 / 专辑 / 封面 / 播放状态渲染，不再跟随系统媒体会话。",
+    "en": "The smallest runnable example of a DeskOrder data source plugin (kind=integration, API v4): it registers two media sources through host.Integrations in Initialize. Pick one in the media player property panel's \"data source\" dropdown and the player renders the title, artist, album, artwork and playback state from the plugin instead of following the system media session."
+  },
+  "version": "1.0.0",
+  "author": { "name": "Three-Freezen", "github": "Three-Freezen", "url": "https://github.com/Three-Freezen" },
+  "repo": "Three-Freezen/DeskOrder-Plugin-IntegrationDemo",
+  "license": "Apache-2.0",
+  "homepage": "https://github.com/Three-Freezen/DeskOrder-Plugin-IntegrationDemo",
+  "kind": "integration",
+  "apiVersion": 4,
+  "minAppVersion": "1.2.0",
+  "entry": { "assembly": "lib/IntegrationDemo.dll", "type": "IntegrationDemo.IntegrationDemoPlugin" },
+  "permissions": [],
+  "icon": "icon.png",
+  "previews": [],
+  "changelog": { "zh": "首个版本。", "en": "First release." }
+}

@@ -35,8 +35,8 @@
       "previewUrls": [],
       "downloadUrl": "https://github.com/Three-Freezen/DeskOrder-Plugin-Hello/releases/download/v1.0.0/hello-widget-1.0.0.dopkg",
       "signatureUrl": "https://github.com/Three-Freezen/DeskOrder-Plugin-Hello/releases/download/v1.0.0/hello-widget-1.0.0.dopkg.minisig",
-      "size": 12004,
-      "sha256": "ac3fbcd4147fee4b1cee1dfe13bba9908b4cefff41b935e69c8dc5840de1ea15",
+      "size": 12005,
+      "sha256": "d80c04d33925859435b1c309a4ff915194c8b2873aee927531cd44946a60dd4e",
       "downloads": 0,
       "publishedAt": "2026-11-07T00:00:00Z",
       "permissions": []
@@ -74,8 +74,47 @@
       "previewUrls": [],
       "downloadUrl": "https://github.com/Three-Freezen/DeskOrder-Plugin-ToolDemo/releases/download/v1.0.0/tool-demo-1.0.0.dopkg",
       "signatureUrl": "https://github.com/Three-Freezen/DeskOrder-Plugin-ToolDemo/releases/download/v1.0.0/tool-demo-1.0.0.dopkg.minisig",
-      "size": 10902,
-      "sha256": "fb03db8255aaa4eb78780ac3113857fca7ddcb5bbab67b191871035fb911ac77",
+      "size": 10897,
+      "sha256": "4391d30a66cfc1d157722fc705cc74ae3a97f4759001c5abc8bd157493649fc0",
+      "downloads": 0,
+      "publishedAt": "2026-11-21T00:00:00Z",
+      "permissions": []
+    },
+    {
+      "id": "three-freezen.integration-demo",
+      "kind": "integration",
+      "name": {
+        "zh": "数据源示例",
+        "en": "Integration demo"
+      },
+      "summary": {
+        "zh": "两个媒体数据源：每 10 秒切歌的演示播放器、固定一帧的静态示例。",
+        "en": "Two media sources: a demo player that switches tracks every 10 seconds and a fixed static frame."
+      },
+      "changelog": {
+        "zh": "首个版本。",
+        "en": "First release."
+      },
+      "author": {
+        "name": "Three-Freezen",
+        "github": "Three-Freezen"
+      },
+      "repo": "Three-Freezen/DeskOrder-Plugin-IntegrationDemo",
+      "version": "1.0.0",
+      "apiVersion": 4,
+      "minAppVersion": "1.2.0",
+      "license": "Apache-2.0",
+      "tags": [
+        "sample",
+        "integration",
+        "media"
+      ],
+      "iconUrl": "https://raw.githubusercontent.com/Three-Freezen/DeskOrder-Plugin-IntegrationDemo/v1.0.0/icon.png",
+      "previewUrls": [],
+      "downloadUrl": "https://github.com/Three-Freezen/DeskOrder-Plugin-IntegrationDemo/releases/download/v1.0.0/integration-demo-1.0.0.dopkg",
+      "signatureUrl": "https://github.com/Three-Freezen/DeskOrder-Plugin-IntegrationDemo/releases/download/v1.0.0/integration-demo-1.0.0.dopkg.minisig",
+      "size": 12091,
+      "sha256": "04e0e94a4ff678240a834475e82c2310afe5eb4081121e0e2770ae6b3bdd4737",
       "downloads": 0,
       "publishedAt": "2026-11-21T00:00:00Z",
       "permissions": []
@@ -108,7 +147,7 @@
         "code": "ja",
         "nativeName": "日本語",
         "base": "en",
-        "coverage": 0.046
+        "coverage": 0.045
       },
       "iconUrl": "https://raw.githubusercontent.com/haru-dev/DeskOrder-ja/v1.0.0/icon.png",
       "previewUrls": [],

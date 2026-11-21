@@ -154,7 +154,7 @@
     {
       "if": { "properties": { "kind": { "const": "integration" } } },
       "then": {
-        "properties": { "apiVersion": { "minimum": 1 } }
+        "properties": { "apiVersion": { "const": 4 } }
       }
     },
     {

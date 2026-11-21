@@ -81,6 +81,45 @@
       "permissions": []
     },
     {
+      "id": "three-freezen.integration-demo",
+      "kind": "integration",
+      "name": {
+        "zh": "数据源示例",
+        "en": "Integration demo"
+      },
+      "summary": {
+        "zh": "两个媒体数据源：每 10 秒切歌的演示播放器、固定一帧的静态示例。",
+        "en": "Two media sources: a demo player that switches tracks every 10 seconds and a fixed static frame."
+      },
+      "changelog": {
+        "zh": "首个版本。",
+        "en": "First release."
+      },
+      "author": {
+        "name": "Three-Freezen",
+        "github": "Three-Freezen"
+      },
+      "repo": "Three-Freezen/DeskOrder-Plugin-IntegrationDemo",
+      "version": "1.0.0",
+      "apiVersion": 4,
+      "minAppVersion": "1.2.0",
+      "license": "Apache-2.0",
+      "tags": [
+        "sample",
+        "integration",
+        "media"
+      ],
+      "iconUrl": "https://raw.githubusercontent.com/Three-Freezen/DeskOrder-Plugin-IntegrationDemo/v1.0.0/icon.png",
+      "previewUrls": [],
+      "downloadUrl": "https://github.com/Three-Freezen/DeskOrder-Plugin-IntegrationDemo/releases/download/v1.0.0/integration-demo-1.0.0.dopkg",
+      "signatureUrl": "https://github.com/Three-Freezen/DeskOrder-Plugin-IntegrationDemo/releases/download/v1.0.0/integration-demo-1.0.0.dopkg.minisig",
+      "size": __INTEG_SIZE__,
+      "sha256": "__INTEG_SHA__",
+      "downloads": 0,
+      "publishedAt": "2026-11-21T00:00:00Z",
+      "permissions": []
+    },
+    {
       "id": "community.ja",
       "kind": "language",
       "name": {

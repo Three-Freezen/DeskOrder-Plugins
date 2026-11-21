@@ -29,8 +29,15 @@ LANG_RE = re.compile(r"^[a-z]{2,3}(-[A-Za-z0-9]{2,8})*$")
 KINDS = {"widget", "zonebar", "appearance", "language", "tool", "integration"}
 CODE_KINDS = {"widget", "zonebar", "tool", "integration"}
 # 代码类的 apiVersion 按类型固定；声明式包固定 0。
-# integration（数据源）尚未开放，API 版本后续再定：先只要求是正数。
-API_VERSION_BY_KIND = {"widget": 1, "zonebar": 2, "tool": 3, "appearance": 0, "language": 0}
+# widget=1 / zonebar=2 / tool=3 / integration（数据源）=4。
+API_VERSION_BY_KIND = {
+    "widget": 1,
+    "zonebar": 2,
+    "tool": 3,
+    "integration": 4,
+    "appearance": 0,
+    "language": 0,
+}
 MAX_SIZE = 50 * 1024 * 1024
 OFFICIAL_OWNER = "three-freezen"
 
@@ -152,8 +159,6 @@ def validate(entry: dict, seen: set[str]) -> list[str]:
     expected_api = API_VERSION_BY_KIND.get(kind)
     if expected_api is not None and api != expected_api:
         errors.append(f"apiVersion must be {expected_api} for {kind} plugins")
-    if kind == "integration" and (not isinstance(api, int) or api < 1):
-        errors.append("apiVersion must be a positive integer for integration plugins")
 
     url = entry.get("downloadUrl", "")
     if not str(url).startswith("https://"):

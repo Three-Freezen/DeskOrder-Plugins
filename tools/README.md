@@ -13,15 +13,17 @@ CI 和本地发布用的脚本。除 `jsonschema`（仅 `validate_schema.py` 用
 | `validate_appearance.py` | 校验外观包：材质范围、预设类型 |
 | `export-host-keys.py` | 从 `i18n/source.zh.json` 导出 `host-keys.json`（语言包的 key 白名单） |
 | `host-keys.json` | 宿主当前全部词条（CI 用） |
-| `build-labs.ps1` | 构建示例 `.dopkg`（含 `tool-demo`）并回写 `registry.example.json` 的 size/sha；`-PluginApiDir` 指定 SDK 目录、`-SkipHostBuild` 跳过宿主构建 |
+| `build-labs.ps1` | 构建示例 `.dopkg`（含 `tool-demo` / `integration-demo`）并回写 `registry.example.json` 的 size/sha；`-PluginApiDir` 指定 SDK 目录、`-SkipHostBuild` 跳过宿主构建 |
 | `run-plugin-lab.ps1` | 跑宿主自测台（`--plugin-lab`） |
 | `coverage.ps1` | 语言包覆盖率统计 |
 
 ## build-labs.ps1
 
-构建 `hello-widget` / `crash-widget` / `bad-ref` / `tool-demo` 等示例到 `dist\`，再把 size/sha
+构建 `hello-widget` / `crash-widget` / `bad-ref` / `tool-demo` / `integration-demo` 等示例到 `dist\`，再把 size/sha
 写回 `registry.example.json`（占位符在 `registry.template.json`）。`tool-demo` 是 API v3
-工具插件示例（`stamp` / `counter` 两条命令），产物为 `dist\tool-demo-1.0.0.dopkg`。
+工具插件示例（`stamp` / `counter` 两条命令），产物为 `dist\tool-demo-1.0.0.dopkg`；
+`integration-demo` 是 API v4 数据源插件示例（`demo` / `static` 两个媒体源），产物为
+`dist\integration-demo-1.0.0.dopkg`，size/sha 回写 registry 的 integration 条目。
 
 ```powershell
 # 常规：先构建仓库内宿主（生成 DeskOrder.PluginApi.dll），再构建示例并打包
@@ -36,7 +38,7 @@ powershell -NoProfile -ExecutionPolicy Bypass -File tools\build-labs.ps1 `
 | 参数 | 说明 |
 |---|---|
 | `-SkipHostBuild` | 跳过 `dotnet build DeskOrder\DesktopZones.csproj`（worktree / CI 已构建宿主时用） |
-| `-PluginApiDir` | 给 `tool-demo` 构建传 `-p:DeskOrderPluginApiDir=<dir>`；留空则用示例 csproj 里的默认相对路径 |
+| `-PluginApiDir` | 给 `tool-demo` / `integration-demo` 构建传 `-p:DeskOrderPluginApiDir=<dir>`；留空则用示例 csproj 里的默认相对路径 |
 
 构建脚本外的示例 csproj 仍分别指向自己的 SDK 目录；插件作者发布前请把 `DeskOrderPluginApiDir`
 改成自己下载的 `DeskOrder.PluginApi.dll` 所在目录。
