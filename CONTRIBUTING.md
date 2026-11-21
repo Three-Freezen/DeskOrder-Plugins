@@ -63,7 +63,7 @@
   - SemVer、`minAppVersion` 合法、`apiVersion` 支持
   - `sha256` 64 位、`downloadUrl` 为 https、资产可达且哈希一致
   - `kind=language` 时 `language.code/nativeName/coverage` 存在
-  - `kind` 与 `apiVersion` 必须匹配：`widget` = 1、`zonebar` = 2、`tool` = 3，声明式（外观 / 语言）= 0；`apiVersion` 不得高于宿主当前版本
+  - `kind` 与 `apiVersion` 必须匹配：`widget` = 1、`zonebar` = 2、`tool` = 3、`integration` = 4，声明式（外观 / 语言）= 0；`apiVersion` 不得高于宿主当前版本
 - CI 绿了就可以合；维护者只做合并，不做代码审计。
 
 ## 5. 更新版本
