@@ -1,0 +1,35 @@
+{
+  "schemaVersion": 1,
+  "id": "lab.multikind-demo",
+  "name": { "zh": "多类型示例", "en": "Multikind demo" },
+  "summary": {
+    "zh": "一个包两类能力：桌面组件 + 工具命令，演示 kinds 声明与两类注册表。",
+    "en": "One package, two capabilities: a desktop widget plus a tool command, showing kinds and both registries."
+  },
+  "description": {
+    "zh": "一个包多类型（kinds）的最小可运行示例：kind 仍是主类型 widget，kinds 声明 [\"widget\",\"tool\"]，API v4。同一个 Initialize 里既注册桌面组件，又注册一条「敲图章」工具命令（把当前时间写进剪贴板）；安装启用在市场里显示为「桌面组件 + 工具插件」，两类能力都能用。",
+    "en": "The smallest runnable example of a multi-kind package: kind stays the primary widget while kinds declares [\"widget\",\"tool\"] with API v4. A single Initialize registers both a desktop widget and a stamp tool command (copies the current time to the clipboard); the market shows it as \"Widget + Tool\" and both capabilities work."
+  },
+  "version": "1.0.0",
+  "author": { "name": "DeskOrder Lab", "github": "three-freezen-lab", "url": "https://github.com/Three-Freezen" },
+  "repo": "three-freezen-lab/DeskOrder-MultikindDemo",
+  "license": "Apache-2.0",
+  "homepage": "https://github.com/Three-Freezen/DeskOrder-Plugins/tree/main/samples/multikind-demo",
+  "kind": "widget",
+  "kinds": ["widget", "tool"],
+  "apiVersion": 4,
+  "minAppVersion": "1.2.0",
+  "entry": { "assembly": "lib/MultikindDemo.dll", "type": "MultikindDemo.MultikindDemoPlugin" },
+  "widgets": [
+    {
+      "id": "mk-clock",
+      "name": { "zh": "多类型时钟", "en": "Multikind clock" },
+      "defaultWidth": 300,
+      "defaultHeight": 160
+    }
+  ],
+  "permissions": [],
+  "icon": "icon.png",
+  "previews": [],
+  "changelog": { "zh": "首个版本：widget + tool 一个包两类能力。", "en": "First release: widget + tool in one package." }
+}

@@ -34,6 +34,7 @@ samples/
   hello-widget/        ← 可运行示例
   tool-demo/           ← 工具插件示例（tool / API v3：托盘/面板/分区菜单 + 热键）
   integration-demo/    ← 数据源插件示例（integration / API v4：媒体源）
+  multikind-demo/      ← 一个包多类型示例（kinds = widget + tool / API v4）
   zone-bay/            ← 分区插件示例（zonebar / API v2）
   crash-widget/        ← 崩溃兜底测试
   bad-ref/             ← 引用宿主（应被拒）测试
