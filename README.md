@@ -31,6 +31,7 @@ tools/
   run-plugin-lab.ps1   ← 跑宿主自测台（安装/加载/重启/安全/语言包）
 samples/
   hello-widget/        ← 可运行示例
+  tool-demo/           ← 工具插件示例（tool / API v3：托盘/面板/分区菜单 + 热键）
   zone-bay/            ← 分区插件示例（zonebar / API v2）
   crash-widget/        ← 崩溃兜底测试
   bad-ref/             ← 引用宿主（应被拒）测试
