@@ -3,8 +3,8 @@
 本文是**作者向**说明。宿主侧设计见主仓库的《插件市场-初步方案.md》，这里只写“怎么做一个能装上的包”。
 
 - 插件全部由社区制作，官方**不做代码审核**。
-- 类型六种：`widget`（桌面组件）、`zonebar`（分区插件，API v2）、`appearance`（外观包）、`language`（语言包）、`tool`（工具）、`integration`（数据源）。
-- 当前版本加载 **`widget` / `zonebar`** 两类代码插件；`appearance` / `language` 是声明式包（即时生效，不加载代码）；`tool` / `integration` 尚未开放，安装会被拒绝。
+- 类型六种：`widget`（桌面组件）、`zonebar`（分区插件，API v2）、`appearance`（外观包）、`language`（语言包）、`tool`（工具插件，API v3）、`integration`（数据源，后续版本开放）。
+- 当前版本加载 **`widget` / `zonebar` / `tool`** 三类代码插件；`appearance` / `language` 是声明式包（即时生效，不加载代码）；`integration` 尚未开放，安装会被拒绝。
 
 ---
 
@@ -74,8 +74,8 @@ weather-1.2.0.dopkg
 | `author.github` | ✅ | 官方标记据此判定（见第 6 节） |
 | `repo` | ✅ | `owner/name` |
 | `license` | ✅ | SPDX |
-| `kind` | ✅ | `widget` / `zonebar` / `appearance` / `language` / `tool` / `integration` |
-| `apiVersion` | 代码类 ✅ | `widget` / `tool` / `integration` 填 `1`，`zonebar` 填 `2`；声明式填 `0` |
+| `kind` | ✅ | `widget` / `zonebar` / `appearance` / `language` / `tool` / `integration`；`zonebar` 需 `apiVersion: 2`，`tool` 需 `apiVersion: 3` |
+| `apiVersion` | 代码类 ✅ | 按类型固定：`widget` 填 `1`、`zonebar` 填 `2`、`tool` 填 `3`；`integration` 后续版本再定；声明式填 `0`。必须 ≤ 宿主当前版本（当前 3） |
 | `minAppVersion` | ✅ | 低于此版本的宿主拒绝安装 |
 | `entry` | 代码类 ✅ | 入口 DLL + 实现 `IDeskOrderPlugin` 的类型 |
 | `widgets` | `widget` ✅ | 1–8 项 |
@@ -165,6 +165,113 @@ public sealed class WeatherPlugin : IDeskOrderPlugin
 
 - `widget`：插件安装并在「插件市场 → 已安装」里启用后，到侧栏「组件 → 插件组件」点「新建组件」创建桌面组件；插件市场「已安装」行上的「新建组件」是同一入口。
 - `zonebar`：安装启用后，侧栏「分区」组出现「分区坞」入口，把最小化的分区恢复按钮收进贴边坞。
+- `tool`：安装启用并重启后，命令自动出现在托盘 / 面板 / 分区右键的「插件工具」子菜单；给命令配全局热键在侧栏「插件 → 插件工具」页（见 §3.3）。
+
+## 3.3 工具插件（`tool`，API v3）
+
+`kind: "tool"` 的工具插件不画界面，只往宿主已有的菜单里加命令：托盘菜单、面板（快捷面板）右键菜单、分区右键菜单各有一个「插件工具」子菜单，菜单项标题是「插件名 · 命令名」。命令本身不声明热键：**任意已启用的命令都可以由用户在应用里分配全局热键**，与它出现在哪些菜单无关。
+
+```jsonc
+{
+  "kind": "tool",
+  "apiVersion": 3,
+  "minAppVersion": "1.1.0",
+  "entry": { "assembly": "lib/QuickActions.dll", "type": "Vendor.QuickActions.Plugin" }
+}
+```
+
+入口类型同样实现 `IDeskOrderPlugin`；`Initialize` 里调 `host.Tools.Register(...)`，每个插件最多 **16 条**命令（API v3 新增的 `IPluginHost.Tools` / `IPluginTools`）。
+
+最小可运行示例（注册一条命令，写插件级 `Settings` 并 `Notify`）：
+
+```csharp
+using System;
+using System.Threading.Tasks;
+using DeskOrder.PluginApi;
+
+public sealed class QuickActionsPlugin : IDeskOrderPlugin
+{
+    public void Initialize(IPluginHost host)
+    {
+        host.Tools.Register(new PluginToolCommand
+        {
+            Id = "rename-by-date",
+            DisplayName = "按日期重命名",
+            Description = "把选中的文件按修改日期重命名",
+            Menus = PluginToolSurface.Tray | PluginToolSurface.Panel | PluginToolSurface.Zone,
+            Execute = ExecuteAsync
+        });
+    }
+
+    private static Task ExecuteAsync(PluginToolContext ctx)
+    {
+        // Settings 是插件级键值存储（所有命令共享，不是某个组件实例的）
+        var pattern = ctx.Settings.Get("pattern", "yyyy-MM-dd");
+        ctx.Log.Info($"执行 {ctx.CommandId}（来源 {ctx.Source}），规则 {pattern}");
+        ctx.Settings.Set("lastRun", DateTime.Now.ToString("O"));
+        ctx.Notify("按日期重命名", "已完成");
+        return Task.CompletedTask;
+    }
+
+    public void Shutdown() { }
+}
+```
+
+### 契约
+
+- `IPluginHost.Tools`：API v3 新增，`IPluginTools` 只有 `Register(PluginToolCommand)`；在 `Initialize` 里调用。
+
+```csharp
+// 除 Tools 外的已有成员略
+public interface IPluginHost
+{
+    IPluginTools Tools { get; }
+}
+
+public interface IPluginTools
+{
+    void Register(PluginToolCommand command);   // Initialize 里调用；每插件最多 16 条
+}
+```
+
+- `PluginToolCommand`：
+  - `Id`：插件内唯一，≤ 64 字符，只允许 `a-z0-9._-`；
+  - `DisplayName`：菜单显示名，宿主原样显示；菜单项标题为「插件名 · 命令名」；
+  - `Description?`：菜单项 ToolTip；
+  - `Menus`：`PluginToolSurface` 旗标，默认 `Tray`，可以组合：`Tray` / `Panel` / `Zone` 决定出现在哪些菜单；
+  - `Execute`：`Func<PluginToolContext, Task>`，宿主在 **UI 线程**调用并 try/catch；命令失败只会托盘通知「执行失败」并记日志，**不会崩宿主**。
+- `PluginToolSurface.Hotkey` **不是菜单旗标**：它只作为 `PluginToolContext.Source` 的取值，表示「这次是全局热键触发的」；写进 `Menus` 没有意义，菜单构建会忽略。热键分配见下文，与 `Menus` 无关。
+- `PluginToolContext`：
+  - `PluginId` / `CommandId`：当前插件与命令；
+  - `Source`：触发位置 `Tray` / `Panel` / `Zone` / `Hotkey`；
+  - `Settings`：插件级键值存储（与组件实例的 Settings 不同）；
+  - `Ui` / `Log`：主题刷、字体、日志；
+  - `Notify(title, body)`：托盘气泡，标题自动带插件名。
+
+违反上述规则（`Id` 非法或重复、`DisplayName` 为空、命令超过 16 条）时 `Register` 抛异常，宿主按插件加载失败处理。
+
+### 菜单出现位置
+
+`Menus` 决定命令出现在哪几处（默认 `Tray`），可组合：
+
+| 旗标 | 命令出现的位置 |
+|---|---|
+| `Tray` | 托盘菜单 →「插件工具」子菜单 |
+| `Panel` | 面板（快捷面板）右键菜单 →「插件工具」子菜单 |
+| `Zone` | 分区右键菜单 →「插件工具」子菜单 |
+
+菜单项标题统一为「插件名 · 命令名」，`Description` 作为 ToolTip。`PluginToolSurface` 里另有 `Hotkey`，它不是菜单旗标，只作为 `Source` 的取值（见下）。
+
+### 全局热键
+
+命令本身不声明热键，能不能分配也与 `Menus` 无关：任意已启用插件的命令都能被分配全局热键。应用侧栏「插件」组有「插件工具」页，列出这些命令，每条可以分配 / 清除一个全局热键；配置存在 `AppConfig.PluginToolHotkeys`，重启后恢复。热键触发时 `Source = Hotkey`。
+
+### 限制与签名
+
+- `tool` 是**代码类**：官方包必须带 minisign 签名（见第 6 节），社区包可选；
+- 包结构与其它代码类相同：`plugin.json` + `icon.png` + `lib/<assembly>.dll`，`entry` 指向实现 `IDeskOrderPlugin` 的类型；安装 / 启用 / 更新同样**重启生效**；
+- 只做「命令入口」：不能常驻桌面 UI（要常驻用 `widget`），不能修改内置组件内部状态，不能改分区 / 面板 / 播放器数据；
+- `Execute` 在 UI 线程上执行，不要在里面同步阻塞；耗时任务请自己开后台线程，碰 UI 前先回到 UI 线程。
 
 ## 4. 外观包（P1）
 
