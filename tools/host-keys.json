@@ -604,6 +604,10 @@
   ],
   "Plugin.Empty.Installed": [],
   "Plugin.Empty.Market": [],
+  "Plugin.Empty.Market.Body": [],
+  "Plugin.Empty.Offline.Body": [
+    0
+  ],
   "Plugin.Empty.Updates": [],
   "Plugin.Enable": [],
   "Plugin.Error.LoadFailed": [
@@ -654,18 +658,20 @@
     0
   ],
   "Plugin.Language.NativeName": [],
-  "Plugin.Language.RtlUnsupported": [],
   "Plugin.Local.OfficialSigned": [],
   "Plugin.LocalSource": [],
   "Plugin.MarketSource": [],
   "Plugin.Name": [],
   "Plugin.Nav": [],
-  "Plugin.NotAvailable": [],
   "Plugin.Official": [],
   "Plugin.Official.Tip": [],
   "Plugin.Offline": [
     0
   ],
+  "Plugin.Offline.Dns": [],
+  "Plugin.Offline.Network": [],
+  "Plugin.Offline.Timeout": [],
+  "Plugin.Offline.Tls": [],
   "Plugin.OrphanWidgets": [
     0
   ],
@@ -681,13 +687,22 @@
   "Plugin.Permission.ZonesCtrl": [],
   "Plugin.Permission.ZonesRead": [],
   "Plugin.Permissions": [],
+  "Plugin.Permissions.Badge": [
+    0
+  ],
   "Plugin.Permissions.None": [],
+  "Plugin.Preview.Next": [],
+  "Plugin.Preview.Prev": [],
   "Plugin.Refresh": [],
   "Plugin.Repo": [],
   "Plugin.Report": [],
   "Plugin.Report.Hint": [],
+  "Plugin.Requires.Api": [
+    0
+  ],
   "Plugin.RestartNeeded": [],
   "Plugin.RestartNow": [],
+  "Plugin.Retry": [],
   "Plugin.SafeMode": [],
   "Plugin.Search": [],
   "Plugin.Signature.DeclarativeOptional": [],
@@ -892,7 +907,24 @@
   ],
   "Settings.PageTitle": [],
   "Settings.Plugins": [],
+  "Settings.Plugins.Cache": [],
+  "Settings.Plugins.Cache.Clear": [],
+  "Settings.Plugins.Cache.Cleared": [],
+  "Settings.Plugins.Cache.Size": [
+    0,
+    1
+  ],
   "Settings.Plugins.Hint": [],
+  "Settings.Plugins.LoadAtStartup": [],
+  "Settings.Plugins.LoadAtStartup.Hint": [],
+  "Settings.Plugins.Mirror": [],
+  "Settings.Plugins.Mirror.Apply": [],
+  "Settings.Plugins.Mirror.Hint": [
+    0
+  ],
+  "Settings.Plugins.Mirror.Invalid": [],
+  "Settings.Plugins.Mirror.Reset": [],
+  "Settings.Plugins.Mirror.Saved": [],
   "Settings.ReadyRestart": [],
   "Settings.ReadyRestart.Msix": [],
   "Settings.Renderer": [],

@@ -13,7 +13,7 @@ CI 和本地发布用的脚本。除 `jsonschema`（仅 `validate_schema.py` 用
 | `validate_language.py` | 校验语言包：key 白名单、占位符、`_plural` 复数段（类别/占位符/非空）、覆盖率；RTL 语言（`ar`/`he`/`fa`/`ur`…）允许 |
 | `validate_appearance.py` | 校验外观包：材质范围、预设类型 |
 | `export-host-keys.py` | 从 `i18n/source.zh.json` 导出 `host-keys.json`（语言包的 key 白名单） |
-| `host-keys.json` | 宿主当前全部词条（996 条，CI 用） |
+| `host-keys.json` | 宿主当前全部词条（由 `export-host-keys.py` 生成，CI 用） |
 | `build-labs.ps1` | 构建示例 `.dopkg`（含 `tool-demo` / `integration-demo` / `lang-ar`）并回写 `registry.example.json` 的 size/sha；`-PluginApiDir` 指定 SDK 目录、`-SkipHostBuild` 跳过宿主构建 |
 | `run-plugin-lab.ps1` | 跑宿主自测台（`--plugin-lab`） |
 | `coverage.ps1` | 语言包覆盖率统计 |
