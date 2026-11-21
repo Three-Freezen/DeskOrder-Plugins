@@ -81,6 +81,45 @@
       "permissions": []
     },
     {
+      "id": "three-freezen.tool-settings-demo",
+      "kind": "tool",
+      "name": {
+        "zh": "插件设置示例",
+        "en": "Tool settings demo"
+      },
+      "summary": {
+        "zh": "两条工具命令 + 一个由宿主渲染的设置页，演示 API v5 的本地化命令名与插件设置。",
+        "en": "Two tool commands plus a host-rendered settings page, showing API v5 localized names and plugin settings."
+      },
+      "changelog": {
+        "zh": "首个版本。",
+        "en": "First release."
+      },
+      "author": {
+        "name": "Three-Freezen",
+        "github": "Three-Freezen"
+      },
+      "repo": "Three-Freezen/DeskOrder-Plugin-ToolSettingsDemo",
+      "version": "1.0.0",
+      "apiVersion": 5,
+      "minAppVersion": "1.2.2",
+      "license": "Apache-2.0",
+      "tags": [
+        "sample",
+        "tool",
+        "settings"
+      ],
+      "iconUrl": "https://raw.githubusercontent.com/Three-Freezen/DeskOrder-Plugin-ToolSettingsDemo/v1.0.0/icon.png",
+      "previewUrls": [],
+      "downloadUrl": "https://github.com/Three-Freezen/DeskOrder-Plugin-ToolSettingsDemo/releases/download/v1.0.0/tool-settings-demo-1.0.0.dopkg",
+      "signatureUrl": "https://github.com/Three-Freezen/DeskOrder-Plugin-ToolSettingsDemo/releases/download/v1.0.0/tool-settings-demo-1.0.0.dopkg.minisig",
+      "size": __TOOL_SETTINGS_SIZE__,
+      "sha256": "__TOOL_SETTINGS_SHA__",
+      "downloads": 0,
+      "publishedAt": "2026-11-21T00:00:00Z",
+      "permissions": []
+    },
+    {
       "id": "three-freezen.integration-demo",
       "kind": "integration",
       "name": {

@@ -100,7 +100,7 @@
     "license": { "type": "string", "minLength": 1 },
     "homepage": { "type": "string", "format": "uri" },
     "kind": { "enum": ["widget", "zonebar", "appearance", "language", "tool", "integration"] },
-    "apiVersion": { "type": "integer", "minimum": 0 },
+    "apiVersion": { "type": "integer", "minimum": 0, "maximum": 5 },
     "minAppVersion": { "type": "string", "pattern": "^\\d+\\.\\d+\\.\\d+$" },
     "entry": { "$ref": "#/definitions/entry" },
     "widgets": { "type": "array", "minItems": 1, "maxItems": 8, "items": { "$ref": "#/definitions/widget" } },
@@ -148,13 +148,13 @@
     {
       "if": { "properties": { "kind": { "const": "tool" } } },
       "then": {
-        "properties": { "apiVersion": { "const": 3 } }
+        "properties": { "apiVersion": { "enum": [3, 4, 5] } }
       }
     },
     {
       "if": { "properties": { "kind": { "const": "integration" } } },
       "then": {
-        "properties": { "apiVersion": { "const": 4 } }
+        "properties": { "apiVersion": { "enum": [4, 5] } }
       }
     },
     {

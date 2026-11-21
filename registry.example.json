@@ -35,8 +35,8 @@
       "previewUrls": [],
       "downloadUrl": "https://github.com/Three-Freezen/DeskOrder-Plugin-Hello/releases/download/v1.0.0/hello-widget-1.0.0.dopkg",
       "signatureUrl": "https://github.com/Three-Freezen/DeskOrder-Plugin-Hello/releases/download/v1.0.0/hello-widget-1.0.0.dopkg.minisig",
-      "size": 12005,
-      "sha256": "d80c04d33925859435b1c309a4ff915194c8b2873aee927531cd44946a60dd4e",
+      "size": 12017,
+      "sha256": "d45ad0a3b1993b2b2845e23faee083572bd9fc13b6fc82559d5a372f762b408f",
       "downloads": 0,
       "publishedAt": "2026-11-07T00:00:00Z",
       "permissions": []
@@ -74,8 +74,47 @@
       "previewUrls": [],
       "downloadUrl": "https://github.com/Three-Freezen/DeskOrder-Plugin-ToolDemo/releases/download/v1.0.0/tool-demo-1.0.0.dopkg",
       "signatureUrl": "https://github.com/Three-Freezen/DeskOrder-Plugin-ToolDemo/releases/download/v1.0.0/tool-demo-1.0.0.dopkg.minisig",
-      "size": 10897,
-      "sha256": "4391d30a66cfc1d157722fc705cc74ae3a97f4759001c5abc8bd157493649fc0",
+      "size": 10906,
+      "sha256": "d1414926beecbc73f6acd9de5559e56ea6e741c6708f53610cc13090ad7b4328",
+      "downloads": 0,
+      "publishedAt": "2026-11-21T00:00:00Z",
+      "permissions": []
+    },
+    {
+      "id": "three-freezen.tool-settings-demo",
+      "kind": "tool",
+      "name": {
+        "zh": "插件设置示例",
+        "en": "Tool settings demo"
+      },
+      "summary": {
+        "zh": "两条工具命令 + 一个由宿主渲染的设置页，演示 API v5 的本地化命令名与插件设置。",
+        "en": "Two tool commands plus a host-rendered settings page, showing API v5 localized names and plugin settings."
+      },
+      "changelog": {
+        "zh": "首个版本。",
+        "en": "First release."
+      },
+      "author": {
+        "name": "Three-Freezen",
+        "github": "Three-Freezen"
+      },
+      "repo": "Three-Freezen/DeskOrder-Plugin-ToolSettingsDemo",
+      "version": "1.0.0",
+      "apiVersion": 5,
+      "minAppVersion": "1.2.2",
+      "license": "Apache-2.0",
+      "tags": [
+        "sample",
+        "tool",
+        "settings"
+      ],
+      "iconUrl": "https://raw.githubusercontent.com/Three-Freezen/DeskOrder-Plugin-ToolSettingsDemo/v1.0.0/icon.png",
+      "previewUrls": [],
+      "downloadUrl": "https://github.com/Three-Freezen/DeskOrder-Plugin-ToolSettingsDemo/releases/download/v1.0.0/tool-settings-demo-1.0.0.dopkg",
+      "signatureUrl": "https://github.com/Three-Freezen/DeskOrder-Plugin-ToolSettingsDemo/releases/download/v1.0.0/tool-settings-demo-1.0.0.dopkg.minisig",
+      "size": 12350,
+      "sha256": "490f8e0b9aa59fd77156fd7eedfb56bdf6c8987dbe6a196da682069a59fd522b",
       "downloads": 0,
       "publishedAt": "2026-11-21T00:00:00Z",
       "permissions": []
@@ -113,8 +152,8 @@
       "previewUrls": [],
       "downloadUrl": "https://github.com/Three-Freezen/DeskOrder-Plugin-IntegrationDemo/releases/download/v1.0.0/integration-demo-1.0.0.dopkg",
       "signatureUrl": "https://github.com/Three-Freezen/DeskOrder-Plugin-IntegrationDemo/releases/download/v1.0.0/integration-demo-1.0.0.dopkg.minisig",
-      "size": 12091,
-      "sha256": "04e0e94a4ff678240a834475e82c2310afe5eb4081121e0e2770ae6b3bdd4737",
+      "size": 12105,
+      "sha256": "a49316e00ea88e453583d3ac7ec79c6134adcc58552ee283a8dac1af35abd6af",
       "downloads": 0,
       "publishedAt": "2026-11-21T00:00:00Z",
       "permissions": []
@@ -147,13 +186,13 @@
         "code": "ja",
         "nativeName": "日本語",
         "base": "en",
-        "coverage": 0.045
+        "coverage": 0.044
       },
       "iconUrl": "https://raw.githubusercontent.com/haru-dev/DeskOrder-ja/v1.0.0/icon.png",
       "previewUrls": [],
       "downloadUrl": "https://github.com/haru-dev/DeskOrder-ja/releases/download/v1.0.0/ja-1.0.0.dopkg",
-      "size": 8806,
-      "sha256": "c78a2638d02ce96d1338e330f26840da3ecff3697664a3efed9b0c420e9628b9",
+      "size": 8817,
+      "sha256": "43a9fe99878ffcd41ef85c7524dd2e1cf69ad73466ae98c33dd07bbb77a021fe",
       "downloads": 860,
       "publishedAt": "2026-11-06T00:00:00Z",
       "permissions": []
@@ -185,8 +224,8 @@
       "iconUrl": "https://raw.githubusercontent.com/three-freezen-lab/DeskOrder-Aurora/v1.0.0/icon.png",
       "previewUrls": [],
       "downloadUrl": "https://github.com/three-freezen-lab/DeskOrder-Aurora/releases/download/v1.0.0/aurora-1.0.0.dopkg",
-      "size": 8642,
-      "sha256": "b9a1d666b05d8660dc8b5c37efcc5386cdc62b01e8b9a9df71b118a233ab1e46",
+      "size": 8653,
+      "sha256": "18b418d94b2885a04df739e0824699c09747cf3b404914cbc0e3f8d0f62b7500",
       "downloads": 0,
       "publishedAt": "2026-11-08T00:00:00Z",
       "permissions": []

@@ -5,6 +5,7 @@
 - 插件全部由社区制作，官方**不做代码审核**。
 - 类型六种：`widget`（桌面组件）、`zonebar`（分区插件，API v2）、`appearance`（外观包）、`language`（语言包）、`tool`（工具插件，API v3）、`integration`（数据源，API v4）。
 - 当前版本加载 **`widget` / `zonebar` / `tool` / `integration`** 四类代码插件；`appearance` / `language` 是声明式包（即时生效，不加载代码）。
+- **API v5**（宿主 ≥ 1.2.2）：`tool` 命令名与 `integration` 数据源名可以填 `PluginLocalizedText`（中/英，宿主按语言解析）；插件还可以通过 `host.Settings.Register(...)` 注册**由宿主渲染的设置页**（见 §3.6）。v5 只增不改，v1–v4 的插件零改动继续可用。
 
 ---
 
@@ -74,8 +75,8 @@ weather-1.2.0.dopkg
 | `author.github` | ✅ | 官方标记据此判定（见第 6 节） |
 | `repo` | ✅ | `owner/name` |
 | `license` | ✅ | SPDX |
-| `kind` | ✅ | `widget` / `zonebar` / `appearance` / `language` / `tool` / `integration`；`zonebar` 需 `apiVersion: 2`，`tool` 需 `3`，`integration` 需 `4` |
-| `apiVersion` | 代码类 ✅ | 按类型固定：`widget` 填 `1`、`zonebar` 填 `2`、`tool` 填 `3`、`integration` 填 `4`；声明式填 `0`。必须 ≤ 宿主当前版本（当前 4） |
+| `kind` | ✅ | `widget` / `zonebar` / `appearance` / `language` / `tool` / `integration`；`zonebar` 需 `apiVersion` ≥ `2`，`tool` 需 ≥ `3`，`integration` 需 ≥ `4` |
+| `apiVersion` | 代码类 ✅ | 按类型填：`widget` 填 `1`、`zonebar` 填 `2`、`tool` 填 `3`（要本地化名 / 设置页时填 `5`）、`integration` 填 `4`（要设置页时填 `5`）；声明式填 `0`。必须 ≤ 宿主当前版本（当前 **5**） |
 | `minAppVersion` | ✅ | 低于此版本的宿主拒绝安装 |
 | `entry` | 代码类 ✅ | 入口 DLL + 实现 `IDeskOrderPlugin` 的类型 |
 | `widgets` | `widget` ✅ | 1–8 项 |
@@ -183,6 +184,8 @@ public sealed class WeatherPlugin : IDeskOrderPlugin
 
 入口类型同样实现 `IDeskOrderPlugin`；`Initialize` 里调 `host.Tools.Register(...)`，每个插件最多 **16 条**命令（API v3 新增的 `IPluginHost.Tools` / `IPluginTools`）。
 
+API v5 起命令可以填可选的 `LocalizedDisplayName`（`PluginLocalizedText`，中/英）：宿主的菜单、插件工具页、执行失败提示都按当前语言解析；不填（或只填一种语言时另一种语言）回退旧的 `DisplayName`，所以 v3/v4 的写法完全不用改。设置页见 §3.6（`host.Settings.Register(...)`）。
+
 最小可运行示例（注册一条命令，写插件级 `Settings` 并 `Notify`）：
 
 ```csharp
@@ -223,21 +226,29 @@ public sealed class QuickActionsPlugin : IDeskOrderPlugin
 - `IPluginHost.Tools`：API v3 新增，`IPluginTools` 只有 `Register(PluginToolCommand)`；在 `Initialize` 里调用。
 
 ```csharp
-// 除 Tools 外的已有成员略
+// 除 Tools / Settings 外的已有成员略（API v5 的完整接口见 §3.6）
 public interface IPluginHost
 {
-    IPluginTools Tools { get; }
+    IPluginStorage Storage { get; }                 // 插件级键值存储（设置值也用这份文件）
+    IPluginTools Tools { get; }                     // API v3
+    IPluginSettings Settings { get; }               // API v5：注册由宿主渲染的设置页
 }
 
 public interface IPluginTools
 {
     void Register(PluginToolCommand command);   // Initialize 里调用；每插件最多 16 条
 }
+
+public interface IPluginSettings
+{
+    void Register(PluginSettingsSchema schema); // Initialize 里调用；每插件最多 1 个 schema
+}
 ```
 
 - `PluginToolCommand`：
   - `Id`：插件内唯一，≤ 64 字符，只允许 `a-z0-9._-`；
   - `DisplayName`：菜单显示名，宿主原样显示；菜单项标题为「插件名 · 命令名」；
+  - `LocalizedDisplayName?`：API v5 可选，`PluginLocalizedText`（`Zh` / `En`）。填了之后宿主按当前语言解析，未知语言回退英文 → 中文；为 null / 解析为空时回退 `DisplayName`。只影响**显示**，不影响 `Id` / 热键 / `Execute`；
   - `Description?`：菜单项 ToolTip；
   - `Menus`：`PluginToolSurface` 旗标，默认 `Tray`，可以组合：`Tray` / `Panel` / `Zone` 决定出现在哪些菜单；
   - `Execute`：`Func<PluginToolContext, Task>`，宿主在 **UI 线程**调用并 try/catch；命令失败只会托盘通知「执行失败」并记日志，**不会崩宿主**。
@@ -336,6 +347,7 @@ public sealed class NowPlayingPlugin : IDeskOrderPlugin
 public interface IPluginHost
 {
     IPluginIntegrations Integrations { get; }   // API v4 新增
+    IPluginSettings Settings { get; }           // API v5 新增：注册由宿主渲染的设置页
 }
 
 public interface IPluginIntegrations
@@ -346,7 +358,8 @@ public interface IPluginIntegrations
 public sealed class PluginMediaSourceDescriptor
 {
     public required string Id { get; init; }            // 1..64 个 [a-z0-9._-]，插件内唯一
-    public required string DisplayName { get; init; }   // 「数据源」下拉里的显示名，宿主原样显示、不翻译
+    public required string DisplayName { get; init; }   // 「数据源」下拉里的显示名（回退值，宿主原样显示）
+    public PluginLocalizedText? LocalizedDisplayName { get; init; } // API v5：中/英显示名，宿主按语言解析
     public string? Description { get; init; }           // 可选说明（暂未展示）
     public required Func<PluginMediaSnapshot?> Poll { get; init; }
 }
@@ -377,6 +390,7 @@ public sealed class PluginMediaSnapshot
 ### 规则
 
 - `Id` 为 1–64 个 `[a-z0-9._-]`，插件内唯一；最终键是 `<插件 id>/<源 id>`（写进播放器配置）。
+- `DisplayName` 是属性面板「数据源」下拉里的名字（宿主原样显示，作为旧插件 / 解析为空时的回退值）；API v5 可以再填 `LocalizedDisplayName`（`PluginLocalizedText`），宿主按当前语言解析，未知语言回退英文 → 中文。
 - 每插件最多 **4** 个源；非法 id / 空 `DisplayName` / 空 `Poll` / 重名 / 超量时 `RegisterMediaSource` 抛异常，宿主按插件加载失败处理。
 - `Poll` 由宿主在**后台线程**按需轮询（约 1 秒一次），必须快速返回：宿主 **2 秒超时**，超时或抛异常都按「本次没有播放内容」处理并记日志，不会崩宿主。返回 `null` = 当前没有内容。
 - 因为 `Poll` 在后台线程，**不要**在里面创建或操作 WPF 成像对象；封面请返回普通 `byte[]`（可在 `Initialize` 里预生成）。宿主在 UI 线程解码并冻结，坏图按无封面处理。
@@ -399,6 +413,131 @@ public sealed class PluginMediaSnapshot
 - 当前只有「媒体源」一种数据源，天气 / 日历 / 股票等类型留待后续版本；
 - `Poll` 会被周期调用，不要在里面对外做重活或长时间阻塞；需要联网请声明 `network` 权限；
 - 示例：`samples/integration-demo`（`demo` 演示播放器 + `static` 固定示例，带生成封面）。
+
+## 3.6 插件设置（API v5）
+
+API v5 起，代码插件可以在 `Initialize` 里注册**一份**设置 schema，由宿主设置页统一渲染（应用「设置 → 插件 → 插件设置…」），插件自己不需要画任何界面。字段类型四种：`Toggle` / `Text` / `Int` / `Choice`。
+
+### 契约
+
+```csharp
+public interface IPluginHost
+{
+    IPluginSettings Settings { get; }               // API v5
+    IPluginStorage Storage { get; }                 // 设置值与其它插件数据同一份文件
+}
+
+public interface IPluginSettings
+{
+    void Register(PluginSettingsSchema schema);     // Initialize 里调用；每插件最多 1 个
+}
+
+public sealed class PluginSettingsSchema
+{
+    public required PluginLocalizedText Title { get; init; }
+    public List<PluginSettingField> Fields { get; } = new();     // 最多 20 个
+    public Action<string, string>? Changed { get; init; }        // key, newValue（UI 线程，保存后回调）
+}
+
+public sealed class PluginSettingField
+{
+    public required string Key { get; init; }          // ^[a-z0-9][a-z0-9._-]{0,63}$
+    public required PluginSettingKind Kind { get; init; }
+    public required PluginLocalizedText Label { get; init; }
+    public PluginLocalizedText? Hint { get; init; }
+    public string DefaultValue { get; init; } = "";
+    public int? Min { get; init; }                     // 仅 Int
+    public int? Max { get; init; }                     // 仅 Int
+    public List<PluginSettingChoice>? Choices { get; init; }     // 仅 Choice
+}
+
+public enum PluginSettingKind { Toggle, Text, Int, Choice }
+
+public sealed class PluginSettingChoice
+{
+    public required string Value { get; init; }
+    public required PluginLocalizedText Label { get; init; }
+}
+
+public sealed class PluginLocalizedText
+{
+    public string? Zh { get; init; }
+    public string? En { get; init; }
+    public bool HasAny { get; }
+    public string Get(string language);                // zh 优先中文；其它语言英文 → 中文 → 空串
+    public static PluginLocalizedText From(string? zh, string? en);
+}
+```
+
+### 规则
+
+- 每个插件最多 **1 个 schema、20 个字段**；`Key` 必须匹配 `^[a-z0-9][a-z0-9._-]{0,63}$` 且在 schema 内唯一。
+- `Title` / `Label` / `Choice.Label` 至少要一种语言有文本。以下情况 `Register` 抛异常，宿主按该插件加载失败处理（与 `host.Tools` / `host.Integrations` 的注册失败一致）：`Kind` 无效、`Choices` 为空、`Choice.Value` 重复、`Int` 的 `Min > Max`、`Toggle` 的 `DefaultValue` 不是 `"true"` / `"false"`、`DefaultValue` 不是 `Choice` 的候选值。
+- `Int` 的 `DefaultValue` 留空 = `Min`（没有 `Min` 则 0）；`Text` 的 `DefaultValue` 原样保存（空串是合法的「清空」值），宿主限制 4096 字符。
+- 宿主设置页在**数字框失焦**和**保存**时都校验范围；任何一个字段非法都会阻止保存（不会写入半套值）。
+
+### 存储与 `Changed`
+
+- 所有值写进**插件级存储**（与 `IPluginHost.Storage` / 工具命令的 `ctx.Settings` 同一份 `settings.json`），键 = `settings.<fieldKey>`：
+
+```json
+{
+  "settings.suffix": " · 实验室",
+  "settings.uppercase": "true",
+  "settings.format": "long"
+}
+```
+
+- 值为字符串：`Toggle` 是 `"true"` / `"false"`，`Int` 是十进制字符串，`Choice` 是候选的 `Value`。
+- 插件在加载时用 `host.Storage.Get("settings.xxx", 默认值)` 读初值；用户保存后宿主会 `Flush`，并在 **UI 线程**按字段回调 `Changed(key, newValue)`（只对值确实变化的字段），插件据此更新内存状态。
+- 插件的其它存储键（如 `runs` / `last_run`）与 `settings.*` 互不影响。
+- 没有注册 schema 的插件不受影响；没有任何 schema 时「插件设置…」按钮置灰。
+
+### 示例
+
+完整可运行示例见 `samples/tool-settings-demo`。最小片段：
+
+```csharp
+public void Initialize(IPluginHost host)
+{
+    var suffix = host.Storage.Get("settings.suffix", " - DeskOrder");
+
+    host.Settings.Register(new PluginSettingsSchema
+    {
+        Title = PluginLocalizedText.From("时间戳设置", "Timestamp settings"),
+        Changed = (key, value) => host.Log.Info($"{key} = {value}"),
+        Fields =
+        {
+            new PluginSettingField
+            {
+                Key = "suffix",
+                Kind = PluginSettingKind.Text,
+                Label = PluginLocalizedText.From("后缀", "Suffix"),
+                DefaultValue = " - DeskOrder"
+            },
+            new PluginSettingField
+            {
+                Key = "uppercase",
+                Kind = PluginSettingKind.Toggle,
+                Label = PluginLocalizedText.From("转大写", "Uppercase"),
+                DefaultValue = "false"
+            },
+            new PluginSettingField
+            {
+                Key = "format",
+                Kind = PluginSettingKind.Choice,
+                Label = PluginLocalizedText.From("格式", "Format"),
+                DefaultValue = "iso",
+                Choices = new List<PluginSettingChoice>
+                {
+                    new() { Value = "iso", Label = PluginLocalizedText.From("完整", "Full") },
+                    new() { Value = "short", Label = PluginLocalizedText.From("仅时分", "Time only") }
+                }
+            }
+        }
+    });
+}
+```
 
 ## 4. 外观包（P1）
 
@@ -639,7 +778,7 @@ Move-Item .\hello.zip .\hello-widget-1.0.0.dopkg
 # 4. 应用内「插件市场 → 从本地导入…」验证安装、启用、重启、卸载
 ```
 
-示例：`samples/hello-widget`（可运行）、`samples/zone-bay`（分区插件）、`samples/tool-demo`（工具插件）、`samples/integration-demo`（数据源插件）、`samples/crash-widget`（崩溃兜底）、`samples/bad-ref`（引用审计）、`samples/lang-ja`（语言包）、`samples/lang-ar`（RTL + 复数语言包）、`samples/appearance-aurora`（外观包）。
+示例：`samples/hello-widget`（可运行）、`samples/zone-bay`（分区插件）、`samples/tool-demo`（工具插件）、`samples/tool-settings-demo`（API v5 设置页 + 本地化命令名）、`samples/integration-demo`（数据源插件）、`samples/crash-widget`（崩溃兜底）、`samples/bad-ref`（引用审计）、`samples/lang-ja`（语言包）、`samples/lang-ar`（RTL + 复数语言包）、`samples/appearance-aurora`（外观包）。
 
 ---
 

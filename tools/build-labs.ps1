@@ -1,4 +1,4 @@
-﻿# 构建示例包（hello / crash / bad-ref / tool-demo / integration-demo / lang-ja / lang-ar 等）到 dist\，
+﻿# 构建示例包（hello / crash / bad-ref / tool-demo / tool-settings-demo / integration-demo / lang-ja / lang-ar 等）到 dist\，
 # 并把进 registry 的示例包 size/sha 写回 registry.example.json。
 # 用法：
 #   powershell -NoProfile -ExecutionPolicy Bypass -File plugin-community\tools\build-labs.ps1
@@ -72,7 +72,8 @@ if ($LASTEXITCODE -ne 0) { throw 'crash build failed' }
 & dotnet build (Join-Path $root 'samples\bad-ref\BadRefWidget.csproj') -c Release -v q | Out-Null
 if ($LASTEXITCODE -ne 0) { throw 'bad-ref build failed' }
 
-# 代码类示例（tool-demo = API v3 工具插件，integration-demo = API v4 数据源插件）：
+# 代码类示例（tool-demo = API v3 工具插件，tool-settings-demo = API v5 设置/本地化名示例，
+# integration-demo = API v4 数据源插件）：
 # SDK 目录优先用 -PluginApiDir，否则用各 csproj 里的默认相对路径。
 # 不用 PowerShell 数组展开，避免 Windows PowerShell 5.1 对原生参数的处理差异。
 function Build-PluginSample {
@@ -86,12 +87,14 @@ function Build-PluginSample {
     if ($LASTEXITCODE -ne 0) { throw "$Label build failed" }
 }
 Build-PluginSample 'samples\tool-demo\ToolDemo.csproj' 'tool-demo'
+Build-PluginSample 'samples\tool-settings-demo\ToolSettingsDemo.csproj' 'tool-settings-demo'
 Build-PluginSample 'samples\integration-demo\IntegrationDemo.csproj' 'integration-demo'
 
 $hello = New-Dopkg -Sample 'hello-widget' -AssemblyName 'HelloWidget' -PackageName 'hello-widget-1.0.0.dopkg'
 $null = New-Dopkg -Sample 'crash-widget' -AssemblyName 'CrashWidget' -PackageName 'crash-widget-1.0.0.dopkg'
 $null = New-Dopkg -Sample 'bad-ref' -AssemblyName 'BadRefWidget' -PackageName 'bad-ref-1.0.0.dopkg'
 $tool = New-Dopkg -Sample 'tool-demo' -AssemblyName 'ToolDemo' -PackageName 'tool-demo-1.0.0.dopkg'
+$toolSettings = New-Dopkg -Sample 'tool-settings-demo' -AssemblyName 'ToolSettingsDemo' -PackageName 'tool-settings-demo-1.0.0.dopkg'
 $integration = New-Dopkg -Sample 'integration-demo' -AssemblyName 'IntegrationDemo' -PackageName 'integration-demo-1.0.0.dopkg'
 
 # 声明式包（语言包）：不执行代码，payload 是 i18n\<code>.json。
@@ -111,6 +114,8 @@ $sha = (Get-FileHash $hello -Algorithm SHA256).Hash.ToLowerInvariant()
 $size = (Get-Item $hello).Length
 $toolSha = (Get-FileHash $tool -Algorithm SHA256).Hash.ToLowerInvariant()
 $toolSize = (Get-Item $tool).Length
+$toolSettingsSha = (Get-FileHash $toolSettings -Algorithm SHA256).Hash.ToLowerInvariant()
+$toolSettingsSize = (Get-Item $toolSettings).Length
 $integSha = (Get-FileHash $integration -Algorithm SHA256).Hash.ToLowerInvariant()
 $integSize = (Get-Item $integration).Length
 $jaSha = (Get-FileHash $ja -Algorithm SHA256).Hash.ToLowerInvariant()
@@ -132,6 +137,7 @@ $jaCoverage = [math]::Round($jaCount / $hostKeys.Count, 3)
 $template = Get-Content (Join-Path $PSScriptRoot 'registry.template.json') -Raw -Encoding UTF8
 $template = $template.Replace('__SHA__', $sha).Replace('__SIZE__', [string]$size)
 $template = $template.Replace('__TOOL_SHA__', $toolSha).Replace('__TOOL_SIZE__', [string]$toolSize)
+$template = $template.Replace('__TOOL_SETTINGS_SHA__', $toolSettingsSha).Replace('__TOOL_SETTINGS_SIZE__', [string]$toolSettingsSize)
 $template = $template.Replace('__INTEG_SHA__', $integSha).Replace('__INTEG_SIZE__', [string]$integSize)
 $template = $template.Replace('__JA_SHA__', $jaSha).Replace('__JA_SIZE__', [string]$jaSize)
 $template = $template.Replace('__AP_SHA__', $apSha).Replace('__AP_SIZE__', [string]$apSize)
@@ -141,6 +147,7 @@ $utf8NoBom = New-Object System.Text.UTF8Encoding($false)
 
 Write-Host "hello   : $hello ($size bytes, sha256 $sha)"
 Write-Host "tool    : $tool ($toolSize bytes, sha256 $toolSha)"
+Write-Host "toolset : $toolSettings ($toolSettingsSize bytes, sha256 $toolSettingsSha)"
 Write-Host "integ   : $integration ($integSize bytes, sha256 $integSha)"
 Write-Host "ja      : $ja ($jaSize bytes, sha256 $jaSha, coverage $jaCount/$($hostKeys.Count) = $jaCoverage)"
 Write-Host "ar      : $ar ($arSize bytes, RTL + _plural; 不入 registry)"

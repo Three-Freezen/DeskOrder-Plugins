@@ -1,0 +1,26 @@
+{
+  "schemaVersion": 1,
+  "id": "three-freezen.tool-settings-demo",
+  "name": { "zh": "插件设置示例", "en": "Tool settings demo" },
+  "summary": {
+    "zh": "两条工具命令 + 一个由宿主渲染的设置页，演示 API v5 的本地化命令名与插件设置。",
+    "en": "Two tool commands plus a host-rendered settings page, showing API v5 localized names and plugin settings."
+  },
+  "description": {
+    "zh": "工具插件（kind=tool，API v5）示例：第一条命令用 PluginLocalizedText 提供中英两个名字，第二条只有普通显示名（旧插件写法）；通过 host.Settings.Register(...) 声明三个设置字段（文本 / 开关 / 下拉），由宿主设置页统一渲染、校验并写进插件级存储。命令执行时读取 settings.<key> 的当前值，Changed 回调里更新内存状态。",
+    "en": "A DeskOrder tool plugin (kind=tool, API v5): the first command provides zh/en names through PluginLocalizedText while the second keeps the plain DisplayName fallback; three settings fields (text / toggle / choice) are declared through host.Settings.Register(...) and rendered, validated and persisted by the host settings window. Commands read settings.<key>, and the Changed callback keeps the in-memory state in sync."
+  },
+  "version": "1.0.0",
+  "author": { "name": "Three-Freezen", "github": "Three-Freezen", "url": "https://github.com/Three-Freezen" },
+  "repo": "Three-Freezen/DeskOrder-Plugin-ToolSettingsDemo",
+  "license": "Apache-2.0",
+  "homepage": "https://github.com/Three-Freezen/DeskOrder-Plugin-ToolSettingsDemo",
+  "kind": "tool",
+  "apiVersion": 5,
+  "minAppVersion": "1.2.2",
+  "entry": { "assembly": "lib/ToolSettingsDemo.dll", "type": "ToolSettingsDemo.ToolSettingsDemoPlugin" },
+  "permissions": [],
+  "icon": "icon.png",
+  "previews": [],
+  "changelog": { "zh": "首个版本。", "en": "First release." }
+}
