@@ -73,6 +73,14 @@
       "properties": {
         "id": { "type": "string", "pattern": "^[a-z0-9][a-z0-9.-]{2,63}$" },
         "kind": { "enum": ["widget", "zonebar", "appearance", "language", "tool", "integration"] },
+        "kinds": {
+          "type": "array",
+          "description": "Optional full capability set; kinds[0] must equal kind. Code kinds may be combined, declarative kinds may not.",
+          "minItems": 1,
+          "maxItems": 4,
+          "uniqueItems": true,
+          "items": { "enum": ["widget", "zonebar", "appearance", "language", "tool", "integration"] }
+        },
         "name": { "$ref": "#/definitions/localized" },
         "summary": { "$ref": "#/definitions/localized" },
         "description": { "$ref": "#/definitions/localized" },

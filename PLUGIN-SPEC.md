@@ -5,6 +5,7 @@
 - 插件全部由社区制作，官方**不做代码审核**。
 - 类型六种：`widget`（桌面组件）、`zonebar`（分区插件，API v2）、`appearance`（外观包）、`language`（语言包）、`tool`（工具插件，API v3）、`integration`（数据源，API v4）。
 - 当前版本加载 **`widget` / `zonebar` / `tool` / `integration`** 四类代码插件；`appearance` / `language` 是声明式包（即时生效，不加载代码）。
+- **一个包多类型**：代码类之间可以通过 `kinds` 组合（最多 4 种），一个包同时提供多种能力（见 §3.5）；声明式包保持单类型。
 
 ---
 
@@ -75,7 +76,8 @@ weather-1.2.0.dopkg
 | `repo` | ✅ | `owner/name` |
 | `license` | ✅ | SPDX |
 | `kind` | ✅ | `widget` / `zonebar` / `appearance` / `language` / `tool` / `integration`；`zonebar` 需 `apiVersion: 2`，`tool` 需 `3`，`integration` 需 `4` |
-| `apiVersion` | 代码类 ✅ | 按类型固定：`widget` 填 `1`、`zonebar` 填 `2`、`tool` 填 `3`、`integration` 填 `4`；声明式填 `0`。必须 ≤ 宿主当前版本（当前 4） |
+| `kinds` | ⬜ | 一个包多类型：完整能力集合（1–4 个，`kinds[0]` 必须等于 `kind`），见 §3.5 |
+| `apiVersion` | 代码类 ✅ | 按类型固定：`widget` 填 `1`、`zonebar` 填 `2`、`tool` 填 `3`、`integration` 填 `4`；声明式填 `0`；多类型包取各能力要求的最大值（见 §3.5）。必须 ≤ 宿主当前版本（当前 4） |
 | `minAppVersion` | ✅ | 低于此版本的宿主拒绝安装 |
 | `entry` | 代码类 ✅ | 入口 DLL + 实现 `IDeskOrderPlugin` 的类型 |
 | `widgets` | `widget` ✅ | 1–8 项 |
@@ -400,6 +402,55 @@ public sealed class PluginMediaSnapshot
 - `Poll` 会被周期调用，不要在里面对外做重活或长时间阻塞；需要联网请声明 `network` 权限；
 - 示例：`samples/integration-demo`（`demo` 演示播放器 + `static` 固定示例，带生成封面）。
 
+## 3.5 一个包多类型（`kinds`）
+
+一个代码插件可以同时提供多种能力：`widget` / `zonebar` / `tool` / `integration` 之间可以
+**任意组合**（最多 4 种），一个包、一次安装、一次重启同时提供。声明式包（`language` /
+`appearance`）保持单类型，不能与代码类混装。
+
+```jsonc
+{
+  "kind": "widget",                 // 必填的「主类型」，决定市场卡片/已安装行的主标签
+  "kinds": ["widget", "tool"],      // 可选：完整能力集合，kinds[0] 必须等于 kind
+  "apiVersion": 4,                  // 取所有能力要求的最大值（widget=1 / zonebar=2 / tool=3 / integration=4）
+  "entry": { "assembly": "lib/QuickClock.dll", "type": "Vendor.QuickClock.Plugin" },
+  "widgets": [
+    { "id": "clock", "name": { "zh": "时钟", "en": "Clock" }, "defaultWidth": 300, "defaultHeight": 160 }
+  ]
+}
+```
+
+### 规则
+
+- `kind` 仍是必填；`kinds` 一旦设置就是**完整集合**（含 `kind`），1–4 个；
+- 每个元素必须是合法类型，不允许重复（大小写不敏感），`kinds[0]` 必须等于 `kind`；
+- 代码类之间任意组合；**不允许**声明式与代码类混装；声明式包只能不写 `kinds`
+  或写 `["<kind>"]`；
+- 每种能力按自己的要求校验：含 `widget` → `widgets` 1–8 个且 id 唯一；含 `zonebar` →
+  声明 `zoneBar` 且 `apiVersion >= 2`；含 `integration` → `apiVersion >= 4`；
+- `apiVersion` 必须 ≥ 所有能力的最低要求，且 ≤ 宿主当前插件 API 版本（当前 4）；
+- registry 条目的 `kinds` 与包内 manifest 必须**完全一致**（集合相等，顺序无关），
+  否则安装器拒装；非法 `kinds` 的市场条目会被整条丢弃。
+
+### 运行时
+
+宿主对任何代码插件都会发布 `host.Widgets` / `host.ZoneBays` / `host.Tools` /
+`host.Integrations` 四个注册表，所以两类能力都在**同一个 `Initialize`** 里注册即可：
+
+```csharp
+public void Initialize(IPluginHost host)
+{
+    host.Widgets.Register(new PluginWidgetDescriptor { /* ... */ });
+    host.Tools.Register(new PluginToolCommand { /* ... */ });
+}
+```
+
+- 市场卡片 / 详情 / 已安装行显示全部类型（如「桌面组件 + 工具插件」）；
+- 类型筛选命中任一能力即显示；详情「内容与能力」区逐条列出能力（已加载时带运行时计数）；
+- 更新到新增能力的版本时，更新弹窗会提示「新版本新增能力：…」，但不额外增加勾选门槛
+  （权限变化仍按 §6.2）；
+- 示例：`samples/multikind-demo`（`widget` + `tool`，`kinds: ["widget", "tool"]`，API v4）。
+
 ## 4. 外观包（P1）
 
 ```
@@ -639,7 +690,7 @@ Move-Item .\hello.zip .\hello-widget-1.0.0.dopkg
 # 4. 应用内「插件市场 → 从本地导入…」验证安装、启用、重启、卸载
 ```
 
-示例：`samples/hello-widget`（可运行）、`samples/zone-bay`（分区插件）、`samples/tool-demo`（工具插件）、`samples/integration-demo`（数据源插件）、`samples/crash-widget`（崩溃兜底）、`samples/bad-ref`（引用审计）、`samples/lang-ja`（语言包）、`samples/lang-ar`（RTL + 复数语言包）、`samples/appearance-aurora`（外观包）。
+示例：`samples/hello-widget`（可运行）、`samples/zone-bay`（分区插件）、`samples/tool-demo`（工具插件）、`samples/integration-demo`（数据源插件）、`samples/multikind-demo`（一个包多类型：widget + tool）、`samples/crash-widget`（崩溃兜底）、`samples/bad-ref`（引用审计）、`samples/lang-ja`（语言包）、`samples/lang-ar`（RTL + 复数语言包）、`samples/appearance-aurora`（外观包）。
 
 ---
 

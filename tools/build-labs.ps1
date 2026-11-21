@@ -87,12 +87,15 @@ function Build-PluginSample {
 }
 Build-PluginSample 'samples\tool-demo\ToolDemo.csproj' 'tool-demo'
 Build-PluginSample 'samples\integration-demo\IntegrationDemo.csproj' 'integration-demo'
+Build-PluginSample 'samples\multikind-demo\MultikindDemo.csproj' 'multikind-demo'
 
 $hello = New-Dopkg -Sample 'hello-widget' -AssemblyName 'HelloWidget' -PackageName 'hello-widget-1.0.0.dopkg'
 $null = New-Dopkg -Sample 'crash-widget' -AssemblyName 'CrashWidget' -PackageName 'crash-widget-1.0.0.dopkg'
 $null = New-Dopkg -Sample 'bad-ref' -AssemblyName 'BadRefWidget' -PackageName 'bad-ref-1.0.0.dopkg'
 $tool = New-Dopkg -Sample 'tool-demo' -AssemblyName 'ToolDemo' -PackageName 'tool-demo-1.0.0.dopkg'
 $integration = New-Dopkg -Sample 'integration-demo' -AssemblyName 'IntegrationDemo' -PackageName 'integration-demo-1.0.0.dopkg'
+# 一个包多类型示例（widget + tool，kinds=[widget,tool]，API v4）。
+$multikind = New-Dopkg -Sample 'multikind-demo' -AssemblyName 'MultikindDemo' -PackageName 'multikind-demo-1.0.0.dopkg'
 
 # 声明式包（语言包）：不执行代码，payload 是 i18n\<code>.json。
 $ja = New-DeclarativeDopkg -Sample 'lang-ja' -PackageName 'lang-ja-1.0.0.dopkg'
@@ -113,6 +116,8 @@ $toolSha = (Get-FileHash $tool -Algorithm SHA256).Hash.ToLowerInvariant()
 $toolSize = (Get-Item $tool).Length
 $integSha = (Get-FileHash $integration -Algorithm SHA256).Hash.ToLowerInvariant()
 $integSize = (Get-Item $integration).Length
+$mkSha = (Get-FileHash $multikind -Algorithm SHA256).Hash.ToLowerInvariant()
+$mkSize = (Get-Item $multikind).Length
 $jaSha = (Get-FileHash $ja -Algorithm SHA256).Hash.ToLowerInvariant()
 $jaSize = (Get-Item $ja).Length
 $arSize = (Get-Item $ar).Length
@@ -133,6 +138,7 @@ $template = Get-Content (Join-Path $PSScriptRoot 'registry.template.json') -Raw 
 $template = $template.Replace('__SHA__', $sha).Replace('__SIZE__', [string]$size)
 $template = $template.Replace('__TOOL_SHA__', $toolSha).Replace('__TOOL_SIZE__', [string]$toolSize)
 $template = $template.Replace('__INTEG_SHA__', $integSha).Replace('__INTEG_SIZE__', [string]$integSize)
+$template = $template.Replace('__MK_SHA__', $mkSha).Replace('__MK_SIZE__', [string]$mkSize)
 $template = $template.Replace('__JA_SHA__', $jaSha).Replace('__JA_SIZE__', [string]$jaSize)
 $template = $template.Replace('__AP_SHA__', $apSha).Replace('__AP_SIZE__', [string]$apSize)
 $template = $template.Replace('__JA_COVERAGE__', [string]::Format([System.Globalization.CultureInfo]::InvariantCulture, '{0}', $jaCoverage))
@@ -142,6 +148,7 @@ $utf8NoBom = New-Object System.Text.UTF8Encoding($false)
 Write-Host "hello   : $hello ($size bytes, sha256 $sha)"
 Write-Host "tool    : $tool ($toolSize bytes, sha256 $toolSha)"
 Write-Host "integ   : $integration ($integSize bytes, sha256 $integSha)"
+Write-Host "multikind: $multikind ($mkSize bytes, sha256 $mkSha)"
 Write-Host "ja      : $ja ($jaSize bytes, sha256 $jaSha, coverage $jaCount/$($hostKeys.Count) = $jaCoverage)"
 Write-Host "ar      : $ar ($arSize bytes, RTL + _plural; 不入 registry)"
 Write-Host "aurora  : $aurora ($apSize bytes, sha256 $apSha)"

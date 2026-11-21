@@ -48,6 +48,41 @@ def localized_ok(value) -> bool:
     )
 
 
+def validate_kinds(kind, kinds) -> tuple[list[str] | None, list[str]]:
+    """一个包多类型：kinds 与宿主同一套规则。
+
+    返回 (解析后的完整能力集合, 错误列表)；kinds 缺省时返回 None（= 只有 kind 一种）。
+    规则：1–4 个、元素必须是合法类型、不允许重复、kinds[0] 必须等于 kind；
+    代码类之间可任意组合，不允许声明式与代码类混装；声明式包只能写 [kind]。
+    """
+    errors: list[str] = []
+    if kinds is None:
+        return None, errors
+    if not isinstance(kinds, list):
+        return None, ["kinds must be an array"]
+    if not 1 <= len(kinds) <= 4:
+        return None, ["kinds must have 1..4 entries"]
+    parsed: list[str] = []
+    for index, value in enumerate(kinds):
+        if not isinstance(value, str) or value not in KINDS:
+            errors.append(f"kinds[{index}] is invalid")
+            continue
+        if value in parsed:
+            errors.append(f"kinds[{index}] duplicates '{value}'")
+            continue
+        parsed.append(value)
+    if errors:
+        return None, errors
+    if parsed[0] != kind:
+        return None, [f"kinds[0] must equal kind ('{kind}')"]
+    code = [value for value in parsed if value in CODE_KINDS]
+    if code and len(code) != len(parsed):
+        return None, ["kinds cannot mix declarative and code plugin kinds"]
+    if not code and len(parsed) > 1:
+        return None, ["declarative packages cannot declare multiple kinds"]
+    return parsed, errors
+
+
 def is_official(entry: dict) -> bool:
     author = entry.get("author") or {}
     github = str(author.get("github", "")).strip().lower()
@@ -155,10 +190,24 @@ def validate(entry: dict, seen: set[str]) -> list[str]:
     kind = entry.get("kind")
     if kind not in KINDS:
         errors.append("kind is invalid")
+    parsed_kinds, kinds_errors = validate_kinds(kind, entry.get("kinds"))
+    errors.extend(kinds_errors)
     api = entry.get("apiVersion", -1)
-    expected_api = API_VERSION_BY_KIND.get(kind)
-    if expected_api is not None and api != expected_api:
-        errors.append(f"apiVersion must be {expected_api} for {kind} plugins")
+    if parsed_kinds is None:
+        # 单类型：apiVersion 按类型固定（widget=1 / zonebar=2 / tool=3 / integration=4 / 声明式=0）。
+        expected_api = API_VERSION_BY_KIND.get(kind)
+        if expected_api is not None and api != expected_api:
+            errors.append(f"apiVersion must be {expected_api} for {kind} plugins")
+    else:
+        # 多类型：apiVersion 取各能力最低要求的最大值（一个包同时用两类能力，
+        # 宿主 API 至少要满足要求最高的那一类）。
+        required_api = max(API_VERSION_BY_KIND[value] for value in parsed_kinds)
+        if not isinstance(api, int) or api < required_api:
+            errors.append(
+                f"apiVersion must be at least {required_api} for kinds "
+                f"[{', '.join(parsed_kinds)}]"
+            )
+    effective_kinds = parsed_kinds or ([kind] if kind in KINDS else [])
 
     url = entry.get("downloadUrl", "")
     if not str(url).startswith("https://"):
@@ -170,7 +219,7 @@ def validate(entry: dict, seen: set[str]) -> list[str]:
     if not SHA_RE.match(str(sha)):
         errors.append("sha256 must be 64 lowercase hex chars")
 
-    if kind == "widget":
+    if "widget" in effective_kinds:
         # registry 条目不必带 widgets（市场卡片用不到）；带了就顺手校验。
         widgets = entry.get("widgets")
         if widgets is not None:
