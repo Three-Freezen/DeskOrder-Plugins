@@ -42,6 +42,45 @@
       "permissions": []
     },
     {
+      "id": "three-freezen.tool-demo",
+      "kind": "tool",
+      "name": {
+        "zh": "工具命令示例",
+        "en": "Tool demo"
+      },
+      "summary": {
+        "zh": "两条工具命令：复制时间戳、记录执行次数，演示菜单/热键与插件数据。",
+        "en": "Two tool commands, copy-timestamp and run-counter, showing menus, hotkeys and plugin data."
+      },
+      "changelog": {
+        "zh": "首个版本。",
+        "en": "First release."
+      },
+      "author": {
+        "name": "Three-Freezen",
+        "github": "Three-Freezen"
+      },
+      "repo": "Three-Freezen/DeskOrder-Plugin-ToolDemo",
+      "version": "1.0.0",
+      "apiVersion": 3,
+      "minAppVersion": "1.1.0",
+      "license": "Apache-2.0",
+      "tags": [
+        "sample",
+        "tool",
+        "clipboard"
+      ],
+      "iconUrl": "https://raw.githubusercontent.com/Three-Freezen/DeskOrder-Plugin-ToolDemo/v1.0.0/icon.png",
+      "previewUrls": [],
+      "downloadUrl": "https://github.com/Three-Freezen/DeskOrder-Plugin-ToolDemo/releases/download/v1.0.0/tool-demo-1.0.0.dopkg",
+      "signatureUrl": "https://github.com/Three-Freezen/DeskOrder-Plugin-ToolDemo/releases/download/v1.0.0/tool-demo-1.0.0.dopkg.minisig",
+      "size": __TOOL_SIZE__,
+      "sha256": "__TOOL_SHA__",
+      "downloads": 0,
+      "publishedAt": "2026-11-21T00:00:00Z",
+      "permissions": []
+    },
+    {
       "id": "community.ja",
       "kind": "language",
       "name": {

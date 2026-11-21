@@ -1,0 +1,27 @@
+<Project Sdk="Microsoft.NET.Sdk">
+
+  <PropertyGroup>
+    <TargetFramework>net10.0-windows10.0.19041.0</TargetFramework>
+    <SupportedOSPlatformVersion>10.0.17763.0</SupportedOSPlatformVersion>
+    <UseWPF>true</UseWPF>
+    <Nullable>enable</Nullable>
+    <ImplicitUsings>enable</ImplicitUsings>
+    <OutputType>Library</OutputType>
+    <AssemblyName>ToolDemo</AssemblyName>
+    <RootNamespace>ToolDemo</RootNamespace>
+    <EnableDefaultApplicationDefinition>false</EnableDefaultApplicationDefinition>
+    <GenerateAssemblyInfo>false</GenerateAssemblyInfo>
+    <!-- SDK 目录：插件作者从 GitHub Release 下载 DeskOrder.PluginApi.dll 后改成自己的路径。
+         tools\build-labs.ps1 -PluginApiDir 会用 -p:DeskOrderPluginApiDir=<dir> 覆盖它，
+         所以在 worktree / CI 里不用手改 csproj。 -->
+    <DeskOrderPluginApiDir Condition="'$(DeskOrderPluginApiDir)' == ''">..\..\..\DeskOrder\bin\Debug\net10.0-windows10.0.19041.0</DeskOrderPluginApiDir>
+  </PropertyGroup>
+
+  <ItemGroup>
+    <Reference Include="DeskOrder.PluginApi">
+      <HintPath>$(DeskOrderPluginApiDir)\DeskOrder.PluginApi.dll</HintPath>
+      <Private>false</Private>
+    </Reference>
+  </ItemGroup>
+
+</Project>

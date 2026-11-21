@@ -28,6 +28,9 @@ SHA_RE = re.compile(r"^[0-9a-f]{64}$")
 LANG_RE = re.compile(r"^[a-z]{2,3}(-[A-Za-z0-9]{2,8})*$")
 KINDS = {"widget", "zonebar", "appearance", "language", "tool", "integration"}
 CODE_KINDS = {"widget", "zonebar", "tool", "integration"}
+# 代码类的 apiVersion 按类型固定；声明式包固定 0。
+# integration（数据源）尚未开放，API 版本后续再定：先只要求是正数。
+API_VERSION_BY_KIND = {"widget": 1, "zonebar": 2, "tool": 3, "appearance": 0, "language": 0}
 MAX_SIZE = 50 * 1024 * 1024
 OFFICIAL_OWNER = "three-freezen"
 
@@ -146,12 +149,11 @@ def validate(entry: dict, seen: set[str]) -> list[str]:
     if kind not in KINDS:
         errors.append("kind is invalid")
     api = entry.get("apiVersion", -1)
-    if kind in {"widget", "tool", "integration"} and api != 1:
-        errors.append("apiVersion must be 1 for code plugins")
-    if kind == "zonebar" and api != 2:
-        errors.append("apiVersion must be 2 for zonebar plugins")
-    if kind in {"appearance", "language"} and api != 0:
-        errors.append("apiVersion must be 0 for declarative plugins")
+    expected_api = API_VERSION_BY_KIND.get(kind)
+    if expected_api is not None and api != expected_api:
+        errors.append(f"apiVersion must be {expected_api} for {kind} plugins")
+    if kind == "integration" and (not isinstance(api, int) or api < 1):
+        errors.append("apiVersion must be a positive integer for integration plugins")
 
     url = entry.get("downloadUrl", "")
     if not str(url).startswith("https://"):
