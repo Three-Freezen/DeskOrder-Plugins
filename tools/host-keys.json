@@ -389,6 +389,8 @@
   "MediaProp.Amplitude": [],
   "MediaProp.AutoInterval": [],
   "MediaProp.BarsCount": [],
+  "MediaProp.BarsFps": [],
+  "MediaProp.BarsFpsHint": [],
   "MediaProp.BarsWidth": [],
   "MediaProp.Color": [],
   "MediaProp.Color2": [],
@@ -553,6 +555,12 @@
   "PanelPopupMotionOriginTopLeft": [],
   "PanelPopupMotionOriginTopRight": [],
   "Plugin.Appearance.Hint": [],
+  "Plugin.Appearance.Materials": [
+    0
+  ],
+  "Plugin.Appearance.Presets": [
+    0
+  ],
   "Plugin.Appearance.Status": [
     0,
     1
@@ -560,6 +568,48 @@
   "Plugin.AuthorBy": [
     0
   ],
+  "Plugin.Batch.AddedKinds": [
+    0
+  ],
+  "Plugin.Batch.AddedPermissions": [
+    0
+  ],
+  "Plugin.Batch.BatchedSection": [],
+  "Plugin.Batch.Button": [
+    0
+  ],
+  "Plugin.Batch.Confirm": [
+    0
+  ],
+  "Plugin.Batch.ConsentNotice": [
+    0
+  ],
+  "Plugin.Batch.ConsentSection": [],
+  "Plugin.Batch.Failed": [
+    0
+  ],
+  "Plugin.Batch.NeedsConsent": [],
+  "Plugin.Batch.NothingToApply": [],
+  "Plugin.Batch.Progress": [
+    0,
+    1,
+    2
+  ],
+  "Plugin.Batch.SkipBlocked": [],
+  "Plugin.Batch.SkipIncompatible": [],
+  "Plugin.Batch.SkippedSection": [
+    0
+  ],
+  "Plugin.Batch.Subtitle": [
+    0
+  ],
+  "Plugin.Batch.Summary": [
+    0,
+    1,
+    2,
+    3
+  ],
+  "Plugin.Batch.Title": [],
   "Plugin.Blocked.Banner": [
     0
   ],
@@ -576,6 +626,9 @@
     1
   ],
   "Plugin.Contents.Capabilities": [],
+  "Plugin.Contents.CapabilityList": [
+    0
+  ],
   "Plugin.Contents.Language": [
     0,
     1,
@@ -607,6 +660,10 @@
   "Plugin.DeleteWidgetTitle": [],
   "Plugin.Delisted": [],
   "Plugin.Detail": [],
+  "Plugin.Detail.Changelog": [],
+  "Plugin.Detail.Changelog.UpdateTitle": [
+    0
+  ],
   "Plugin.Dev.Badge": [],
   "Plugin.Disable": [],
   "Plugin.Disabled.Placeholder": [
@@ -615,6 +672,8 @@
   "Plugin.Downloads": [
     0
   ],
+  "Plugin.Drop.Hint": [],
+  "Plugin.Drop.Hint.Multi": [],
   "Plugin.Empty.Installed": [],
   "Plugin.Empty.Market": [],
   "Plugin.Empty.Market.Body": [],
@@ -634,7 +693,12 @@
   "Plugin.Filter.Tool": [],
   "Plugin.Filter.Widget": [],
   "Plugin.Filter.ZoneBar": [],
+  "Plugin.GitHub.AlreadyLatest": [
+    0
+  ],
   "Plugin.GitHub.Button": [],
+  "Plugin.GitHub.CheckUpdate": [],
+  "Plugin.GitHub.Checking": [],
   "Plugin.GitHub.Error.BadHost": [
     0
   ],
@@ -657,6 +721,9 @@
   "Plugin.GitHub.Error.TooLarge": [],
   "Plugin.GitHub.Find": [],
   "Plugin.GitHub.Hint": [],
+  "Plugin.GitHub.RollingTag": [
+    0
+  ],
   "Plugin.GitHub.Signature.Unsigned": [],
   "Plugin.GitHub.Source": [],
   "Plugin.GitHub.Status.Downloading": [
@@ -665,6 +732,16 @@
   "Plugin.GitHub.Status.Finding": [],
   "Plugin.GitHub.Status.Installing": [],
   "Plugin.GitHub.Title": [],
+  "Plugin.GitHub.UpdateConfirm": [
+    0,
+    1
+  ],
+  "Plugin.GitHub.UpdateDone": [
+    0
+  ],
+  "Plugin.GitHub.Updating": [
+    0
+  ],
   "Plugin.Hash": [],
   "Plugin.ImportInvalid": [
     0
@@ -737,6 +814,10 @@
   "Plugin.Permissions.None": [],
   "Plugin.Preview.Next": [],
   "Plugin.Preview.Prev": [],
+  "Plugin.Progress.Downloading": [
+    0,
+    1
+  ],
   "Plugin.Refresh": [],
   "Plugin.Repo": [],
   "Plugin.Report": [],
@@ -773,6 +854,11 @@
   "Plugin.Settings.Kind.Int": [],
   "Plugin.Settings.Kind.Text": [],
   "Plugin.Settings.Kind.Toggle": [],
+  "Plugin.Settings.Reset": [],
+  "Plugin.Settings.Reset.Hint": [],
+  "Plugin.Settings.ResetDone": [
+    0
+  ],
   "Plugin.Settings.Save": [],
   "Plugin.Settings.SaveFailed": [
     0
@@ -796,6 +882,10 @@
   "Plugin.Tab.Updates": [
     0
   ],
+  "Plugin.Toast.Updates.Body": [
+    0
+  ],
+  "Plugin.Toast.Updates.Title": [],
   "Plugin.Type.Appearance": [],
   "Plugin.Type.Hint": [],
   "Plugin.Type.Integration": [],
@@ -905,6 +995,8 @@
   "Preset.DeleteMenuItem": [],
   "Preset.Empty": [],
   "Preset.EmptyNameHint": [],
+  "Preset.Kind.PluginWidget": [],
+  "Preset.Kind.PluginZoneBar": [],
   "Preset.LoadButton": [],
   "Preset.LoadTitle.Calendar": [],
   "Preset.LoadTitle.Clock": [],
@@ -914,6 +1006,8 @@
   "Preset.LoadTitle.MergedGroup": [],
   "Preset.LoadTitle.Note": [],
   "Preset.LoadTitle.Panel": [],
+  "Preset.LoadTitle.PluginWidget": [],
+  "Preset.LoadTitle.PluginZoneBar": [],
   "Preset.LoadTitle.Subfolder": [],
   "Preset.LoadTitle.Zone": [],
   "Preset.NameLabel": [],
@@ -931,6 +1025,8 @@
   "Preset.SaveTitle.MergedGroup": [],
   "Preset.SaveTitle.Note": [],
   "Preset.SaveTitle.Panel": [],
+  "Preset.SaveTitle.PluginWidget": [],
+  "Preset.SaveTitle.PluginZoneBar": [],
   "Preset.SaveTitle.Subfolder": [],
   "Preset.SaveTitle.Zone": [],
   "Preset.Saved": [],
