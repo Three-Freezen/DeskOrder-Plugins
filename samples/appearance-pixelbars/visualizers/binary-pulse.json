@@ -39,8 +39,8 @@
     "opacity": 0.22
   },
   "chrome": {
-    "divider": "solid",
-    "icons": "native",
-    "trackUnderline": false
+    "divider": "blocks",
+    "icons": "pixel",
+    "trackUnderline": true
   }
 }

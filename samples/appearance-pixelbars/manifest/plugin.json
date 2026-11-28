@@ -10,8 +10,8 @@
     "en": "Turn the player's rhythm bars into pixel blocks — five appearances."
   },
   "description": {
-    "zh": "五套像素律动外观：点阵电平（LED 矩阵 + 峰值保持）、像素柱（实心积木）、抖动阶梯（四色 + 4×4 有序抖动）、二值脉冲（1-bit + 时间抖动）、荧光刻度（VFD 分段 + 辉光）。\n\n装完后在播放器属性面板「律动条样式 → 律动样式」里出现这 5 项，第一项仍是「原始律动条」。不联网、不读文件、不执行代码，纯外观数据。\n\n停用外观包 = 5 项一起从下拉消失，播放器回退内置律动条，已保存的选择不会丢，重新启用后自动恢复。",
-    "en": "Five pixel appearances for the media player's rhythm bars. Pick one under Playback settings → Bar style. Declarative data only: no network, no file access, no code."
+    "zh": "五套像素律动外观：点阵电平（LED 矩阵 + 峰值保持）、像素柱（实心积木）、抖动阶梯（四色 + 4×4 有序抖动）、二值脉冲（1-bit + 时间抖动）、荧光刻度（VFD 分段 + 辉光）。\n\n外壳也一起像素化：分割线打散成方块、控制图标换成 7×7 像素字形、曲名下加一行点阵下划线（默认全开，样式 JSON 里可逐项关掉）。\n\n装完后在播放器属性面板「律动条样式 → 律动样式」里出现这 5 项，第一项仍是「原始律动条」。不联网、不读文件、不执行代码，纯外观数据。\n\n停用外观包 = 5 项一起从下拉消失，播放器回退内置律动条，已保存的选择不会丢，重新启用后自动恢复。",
+    "en": "Five pixel appearances for the media player's rhythm bars, plus a pixel chrome (block divider, 7x7 pixel glyphs, dotted title underline) that ships enabled. Pick one under Playback settings → Bar style. Declarative data only: no network, no file access, no code."
   },
   "version": "1.0.0",
   "author": {

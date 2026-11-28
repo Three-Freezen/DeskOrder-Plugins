@@ -15,5 +15,5 @@
   "bevel": { "topPx": 2, "topMix": 0.38, "sidePx": 2, "sideOpacity": 0.15 },
   "motion": { "riseCells": 1, "fallCells": 1, "peakHoldMs": 0, "flickerHz": 0 },
   "reflect": { "rows": 2, "opacity": 0.28 },
-  "chrome": { "divider": "solid", "icons": "native", "trackUnderline": false }
+  "chrome": { "divider": "blocks", "icons": "pixel", "trackUnderline": true }
 }
