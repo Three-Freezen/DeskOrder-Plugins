@@ -28,6 +28,17 @@ MATERIAL_ID_RE = re.compile(r"^[a-z0-9][a-z0-9.-]{1,31}$")
 MAX_MATERIALS = 32
 MAX_PRESETS = 32
 MAX_FACES = 16
+MAX_VISUALIZERS = 8
+MAX_VISUALIZER_FILE = 128 * 1024
+MAX_CALENDAR_STYLES = 8
+MAX_CALENDAR_STYLE_FILE = 64 * 1024
+MAX_CALENDAR_STYLE_LIST = 3
+VISUALIZER_STYLES = {"led", "block", "dither", "binary", "vfd"}
+VISUALIZER_AXES = {"column", "height"}
+CHROME_DIVIDERS = {"solid", "blocks"}
+CHROME_ICONS = {"native", "pixel"}
+MAX_RAMP_STOPS = 6
+MAX_TICKS = 16
 MAX_FACE_LAYERS = 512
 MAX_FACE_OVERLAYS = 64
 MAX_FILE = 2 * 1024 * 1024
@@ -177,6 +188,230 @@ def validate_face_data(data, errors: list[str], where: str) -> None:
             errors.append(f"{where}: rotate second hand needs hand.data")
 
 
+def validate_visualizer_data(data, errors: list[str], where: str) -> None:
+    """像素律动样式：风格枚举 + 全体数值范围，规则与宿主 PixelVisualizerSpecValidator 一致。"""
+    if not isinstance(data, dict):
+        errors.append(f"{where}: visualizer must be an object")
+        return
+    if data.get("schemaVersion") != 1:
+        errors.append(f"{where}: schemaVersion must be 1")
+    style = str(data.get("style", "")).lower()
+    if style not in VISUALIZER_STYLES:
+        errors.append(f"{where}: style must be one of {sorted(VISUALIZER_STYLES)}")
+    grid = data.get("grid") or {}
+    if not isinstance(grid, dict):
+        errors.append(f"{where}: grid must be an object")
+        grid = {}
+    cell = grid.get("cell", 6)
+    if not isinstance(cell, (int, float)) or not (2 <= cell <= 24):
+        errors.append(f"{where}: grid.cell must be 2..24")
+    cell_y = grid.get("cellY", 0)
+    if cell_y != 0 and (not isinstance(cell_y, (int, float)) or not (1 <= cell_y <= 24)):
+        errors.append(f"{where}: grid.cellY must be 1..24")
+    for key in ("gapX", "gapY"):
+        value = grid.get(key, 0)
+        if not isinstance(value, (int, float)) or not (0 <= value <= 8):
+            errors.append(f"{where}: grid.{key} must be 0..8")
+    palette = data.get("palette") or {}
+    if not isinstance(palette, dict):
+        errors.append(f"{where}: palette must be an object")
+        palette = {}
+    axis = str(palette.get("axis", "column")).lower()
+    if axis not in VISUALIZER_AXES:
+        errors.append(f"{where}: palette.axis must be column or height")
+    if style == "dither" and axis != "height":
+        errors.append(f"{where}: dither style requires palette.axis = height")
+    ramp = palette.get("ramp") or []
+    if not isinstance(ramp, list) or not (1 <= len(ramp) <= MAX_RAMP_STOPS):
+        errors.append(f"{where}: palette.ramp must contain 1..{MAX_RAMP_STOPS} colors")
+    else:
+        for color in ramp:
+            if not COLOR_RE.match(str(color)):
+                errors.append(f"{where}: palette.ramp has an invalid color: {color!r}")
+    for key in ("peak", "unlit"):
+        value = palette.get(key)
+        if value is not None and not COLOR_RE.match(str(value)):
+            errors.append(f"{where}: palette.{key} is not a color")
+    unlit_opacity = palette.get("unlitOpacity", 0)
+    if not isinstance(unlit_opacity, (int, float)) or not (0 <= unlit_opacity <= 0.3):
+        errors.append(f"{where}: palette.unlitOpacity must be 0..0.3")
+    quant = data.get("quant") or {}
+    if isinstance(quant, dict):
+        steps = quant.get("steps", 0)
+        if not isinstance(steps, int) or (steps != 0 and not (2 <= steps <= 32)):
+            errors.append(f"{where}: quant.steps must be 0 or 2..32")
+        curve = quant.get("curve", 1.0)
+        if not isinstance(curve, (int, float)) or not (0.4 <= curve <= 2.5):
+            errors.append(f"{where}: quant.curve must be 0.4..2.5")
+        floor = quant.get("floor", 0.015)
+        if not isinstance(floor, (int, float)) or not (0 <= floor <= 0.1):
+            errors.append(f"{where}: quant.floor must be 0..0.1")
+    motion = data.get("motion") or {}
+    if isinstance(motion, dict):
+        for key in ("riseCells", "fallCells"):
+            value = motion.get(key, 2)
+            if not isinstance(value, int) or not (1 <= value <= 8):
+                errors.append(f"{where}: motion.{key} must be 1..8")
+        peak_hold = motion.get("peakHoldMs", 0)
+        if not isinstance(peak_hold, (int, float)) or not (0 <= peak_hold <= 2000):
+            errors.append(f"{where}: motion.peakHoldMs must be 0..2000")
+        flicker = motion.get("flickerHz", 0)
+        if not isinstance(flicker, (int, float)) or not (0 <= flicker <= 30):
+            errors.append(f"{where}: motion.flickerHz must be 0..30")
+    reflect = data.get("reflect") or {}
+    if isinstance(reflect, dict):
+        rows = reflect.get("rows", 3)
+        if not isinstance(rows, int) or not (0 <= rows <= 4):
+            errors.append(f"{where}: reflect.rows must be 0..4")
+        opacity = reflect.get("opacity", 0.3)
+        if not isinstance(opacity, (int, float)) or not (0 <= opacity <= 0.6):
+            errors.append(f"{where}: reflect.opacity must be 0..0.6")
+    glow = data.get("glow") or {}
+    if isinstance(glow, dict):
+        px = glow.get("px", 1)
+        if not isinstance(px, (int, float)) or not (0 <= px <= 3):
+            errors.append(f"{where}: glow.px must be 0..3")
+        opacity = glow.get("opacity", 0.16)
+        if not isinstance(opacity, (int, float)) or not (0 <= opacity <= 0.4):
+            errors.append(f"{where}: glow.opacity must be 0..0.4")
+    bevel = data.get("bevel") or {}
+    if isinstance(bevel, dict):
+        for key, limit in (("topPx", 6), ("sidePx", 6)):
+            value = bevel.get(key, 2)
+            if not isinstance(value, (int, float)) or not (0 <= value <= limit):
+                errors.append(f"{where}: bevel.{key} must be 0..{limit}")
+        for key in ("topMix", "sideOpacity"):
+            value = bevel.get(key, 0.3)
+            if not isinstance(value, (int, float)) or not (0 <= value <= 1):
+                errors.append(f"{where}: bevel.{key} must be 0..1")
+    dither = data.get("dither") or {}
+    if isinstance(dither, dict):
+        matrix = dither.get("matrix")
+        if matrix is not None and str(matrix).lower() != "bayer4":
+            errors.append(f"{where}: dither.matrix must be bayer4 (the only supported matrix)")
+        seam = dither.get("rowSeam", 0.16)
+        if not isinstance(seam, (int, float)) or not (0 <= seam <= 0.5):
+            errors.append(f"{where}: dither.rowSeam must be 0..0.5")
+        top = dither.get("topLine", 0.75)
+        if not isinstance(top, (int, float)) or not (0 <= top <= 1):
+            errors.append(f"{where}: dither.topLine must be 0..1")
+    frame = data.get("frame") or {}
+    if isinstance(frame, dict):
+        radius = frame.get("radius", 2)
+        if not isinstance(radius, (int, float)) or not (0 <= radius <= 6):
+            errors.append(f"{where}: frame.radius must be 0..6")
+        opacity = frame.get("opacity", 0.16)
+        if not isinstance(opacity, (int, float)) or not (0 <= opacity <= 0.5):
+            errors.append(f"{where}: frame.opacity must be 0..0.5")
+    ticks = data.get("ticks")
+    if ticks is not None:
+        if not isinstance(ticks, list) or len(ticks) > MAX_TICKS:
+            errors.append(f"{where}: ticks must be an array (max {MAX_TICKS})")
+        else:
+            values = [t for t in ticks if isinstance(t, (int, float)) and 0 <= t <= 1]
+            if len(values) != len(ticks):
+                errors.append(f"{where}: ticks values must be 0..1")
+            elif values != sorted(set(values)):
+                errors.append(f"{where}: ticks must be strictly ascending")
+    chrome = data.get("chrome")
+    if chrome is not None:
+        if not isinstance(chrome, dict):
+            errors.append(f"{where}: chrome must be an object")
+        else:
+            if str(chrome.get("divider", "solid")).lower() not in CHROME_DIVIDERS:
+                errors.append(f"{where}: chrome.divider must be solid or blocks")
+            if str(chrome.get("icons", "native")).lower() not in CHROME_ICONS:
+                errors.append(f"{where}: chrome.icons must be native or pixel")
+
+
+CAL_STYLE_ENUMS = {
+    "today.kind": {"underline", "ring", "none"},
+    "selection.kind": {"box", "corners", "none"},
+    "noteMark.kind": {"tickabove", "dotbelow", "dotabove", "none"},
+    "notes.panel": {"toprule", "strokebox", "prioritybar"},
+    "notes.checkbox.kind": {"square", "ring"},
+}
+CAL_STYLE_FONTS = ("month", "weekday", "date", "noteTitle", "noteRow")
+CAL_STYLE_TRIPLES = ("noteMark.lengths", "noteMark.sizes", "noteMark.alpha", "notes.priorityBars")
+
+
+def validate_calendar_style(data, errors: list[str], where: str) -> None:
+    """Calendar style JSON (schemaVersion 1): data only, enums and ranges are strict."""
+    if not isinstance(data, dict):
+        errors.append(f"{where}: must be an object")
+        return
+    if data.get("schemaVersion") != 1:
+        errors.append(f"{where}: schemaVersion must be 1")
+    sid = str(data.get("id") or "")
+    if not re.fullmatch(r"[a-z0-9][a-z0-9.-]{1,31}", sid):
+        errors.append(f"{where}: id is invalid: '{sid}'")
+    name = data.get("name") or {}
+    if not isinstance(name, dict) or not (name.get("zh") or name.get("en")):
+        errors.append(f"{where}: name.zh/en is required")
+    text = json.dumps(data, ensure_ascii=False).lower()
+    for marker in ("<script", "javascript:", "http://", "https://", "<svg", "<xaml"):
+        if marker in text:
+            errors.append(f"{where}: contains forbidden content ({marker})")
+
+    typo = data.get("typography") or {}
+    for key in CAL_STYLE_FONTS:
+        font = typo.get(key)
+        if not isinstance(font, dict):
+            errors.append(f"{where}: typography.{key} is required")
+            continue
+        size = font.get("size")
+        if not isinstance(size, (int, float)) or not (6 <= size <= 24):
+            errors.append(f"{where}: typography.{key}.size must be 6..24")
+        if font.get("weight", 400) not in (300, 400, 500, 600, 700):
+            errors.append(f"{where}: typography.{key}.weight must be 300/400/500/600/700")
+        alpha = font.get("alpha", 1)
+        if not isinstance(alpha, (int, float)) or not (0 <= alpha <= 1):
+            errors.append(f"{where}: typography.{key}.alpha must be 0..1")
+
+    for path, allowed in CAL_STYLE_ENUMS.items():
+        node = data
+        for part in path.split("."):
+            node = node.get(part) if isinstance(node, dict) else None
+        if node is None:
+            node = (data.get("notes") or {}).get("checkbox", {}).get("kind") \
+                if path.startswith("notes.checkbox") else None
+        if node is not None and str(node).strip().lower() not in allowed:
+            errors.append(f"{where}: {path} must be one of {sorted(allowed)}")
+
+    def get(path):
+        node = data
+        for part in path.split("."):
+            if not isinstance(node, dict):
+                return None
+            node = node.get(part)
+        return node
+
+    for path in CAL_STYLE_TRIPLES:
+        values = get(path)
+        if not isinstance(values, list) or len(values) != MAX_CALENDAR_STYLE_LIST:
+            errors.append(f"{where}: {path} must contain exactly {MAX_CALENDAR_STYLE_LIST} values")
+            continue
+        if any(not isinstance(v, (int, float)) for v in values):
+            errors.append(f"{where}: {path} values must be numbers")
+    for path, limit in (("today.width", 64), ("today.height", 64), ("today.size", 40),
+                        ("today.thickness", 8), ("selection.size", 64),
+                        ("selection.thickness", 8), ("grid.rowRules.count", 6),
+                        ("grid.columnEtch.count", 7), ("grid.beatStrip.count", 31),
+                        ("notes.rowHeight", 40)):
+        value = get(path)
+        if value is not None and (not isinstance(value, (int, float)) or value < 0 or value > limit):
+            errors.append(f"{where}: {path} must be 0..{limit}")
+
+    tokens = data.get("tokens")
+    if tokens is not None:
+        if not isinstance(tokens, dict):
+            errors.append(f"{where}: tokens must be an object")
+        else:
+            for key, value in tokens.items():
+                if str(value).lower() != "auto":
+                    errors.append(f"{where}: tokens.{key} only supports 'auto' in v1")
+
+
 def main() -> int:
     parser = argparse.ArgumentParser()
     parser.add_argument("manifest", help="path to manifest/plugin.json")
@@ -197,12 +432,15 @@ def main() -> int:
     materials = payload.get("materials") or []
     presets = payload.get("presets") or []
     faces = payload.get("faces") or []
-    if not materials and not presets and not faces:
-        errors.append("payload must contain materials, presets or faces")
+    visualizers = payload.get("visualizers") or []
+    calendar_styles = payload.get("calendarStyles") or []
+    if not materials and not presets and not faces and not visualizers and not calendar_styles:
+        errors.append("payload must contain materials, presets, faces, visualizers or calendarStyles")
     if len(materials) > MAX_MATERIALS:
         errors.append(f"too many material files (max {MAX_MATERIALS})")
 
     material_count = 0
+    calendar_style_count = 0
     for relative in materials:
         path = resolve(package_root, str(relative))
         if path is None:
@@ -302,13 +540,89 @@ def main() -> int:
                 errors.append(f"face '{face_id}': preview is missing or unsafe: {preview}")
         face_count += 1
 
+    visualizer_count = 0
+    if len(visualizers) > MAX_VISUALIZERS:
+        errors.append(f"too many visualizers (max {MAX_VISUALIZERS})")
+    visualizer_ids: set[str] = set()
+    for declaration in visualizers:
+        if not isinstance(declaration, dict):
+            errors.append("visualizers[] entry must be an object")
+            continue
+        visualizer_id = str(declaration.get("id", ""))
+        name = declaration.get("name") or {}
+        if not FACE_ID_RE.match(visualizer_id):
+            errors.append(f"visualizer id is invalid: {visualizer_id!r}")
+            continue
+        if visualizer_id in visualizer_ids:
+            errors.append(f"visualizer id is duplicated: {visualizer_id}")
+            continue
+        visualizer_ids.add(visualizer_id)
+        if not (isinstance(name, dict) and (str(name.get("zh") or "").strip() or str(name.get("en") or "").strip())):
+            errors.append(f"visualizer '{visualizer_id}': name.zh/en is required")
+        relative = str(declaration.get("file", ""))
+        path = resolve(package_root, relative)
+        if path is None:
+            errors.append(f"visualizer '{visualizer_id}': file is missing or unsafe: {relative}")
+            continue
+        if path.stat().st_size > MAX_VISUALIZER_FILE:
+            errors.append(f"visualizer '{visualizer_id}': file is larger than 128 KB")
+            continue
+        try:
+            data = read_json(path)
+        except Exception as exc:  # noqa: BLE001
+            errors.append(f"visualizer '{visualizer_id}': not valid JSON: {exc}")
+            continue
+        validate_visualizer_data(data, errors, f"visualizer '{visualizer_id}'")
+        preview = declaration.get("preview")
+        if preview:
+            if resolve(package_root, str(preview)) is None:
+                errors.append(f"visualizer '{visualizer_id}': preview is missing or unsafe: {preview}")
+        visualizer_count += 1
+
+    if len(calendar_styles) > MAX_CALENDAR_STYLES:
+        errors.append(f"too many calendar styles (max {MAX_CALENDAR_STYLES})")
+    for declaration in calendar_styles[:MAX_CALENDAR_STYLES]:
+        if not isinstance(declaration, dict):
+            errors.append("calendarStyles[] entry must be an object")
+            continue
+        style_id = str(declaration.get("id") or "")
+        if not re.fullmatch(r"[a-z0-9][a-z0-9.-]{1,31}", style_id):
+            errors.append(f"calendarStyle id is invalid: '{style_id}'")
+            continue
+        name = declaration.get("name") or {}
+        if not isinstance(name, dict) or not (name.get("zh") or name.get("en")):
+            errors.append(f"calendarStyle '{style_id}': name.zh/en is required")
+        relative = str(declaration.get("file") or "")
+        if not safe_relative(relative):
+            errors.append(f"calendarStyle '{style_id}': file is unsafe: {relative}")
+            continue
+        path = resolve(package_root, relative)
+        if path is None or not path.is_file():
+            errors.append(f"calendarStyle '{style_id}': file is missing: {relative}")
+            continue
+        if path.stat().st_size > MAX_CALENDAR_STYLE_FILE:
+            errors.append(f"calendarStyle '{style_id}': file is larger than "
+                          f"{MAX_CALENDAR_STYLE_FILE // 1024} KB")
+            continue
+        try:
+            data = read_json(path)
+        except Exception as exc:  # noqa: BLE001
+            errors.append(f"calendarStyle '{style_id}': not valid JSON: {exc}")
+            continue
+        validate_calendar_style(data, errors, f"calendarStyle '{style_id}'")
+        calendar_style_count += 1
+
     if errors:
         for error in errors[:40]:
             print("ERROR:", error)
-        print(f"FAILED: {len(errors)} error(s), {material_count} material(s), {preset_count} preset(s), {face_count} face(s)")
+        print(f"FAILED: {len(errors)} error(s), {material_count} material(s), "
+              f"{preset_count} preset(s), {face_count} face(s), {visualizer_count} visualizer(s)"
+              + (f", {calendar_style_count} calendar style(s)" if calendar_style_count else ""))
         return 1
 
-    print(f"OK: {material_count} material(s), {preset_count} preset(s), {face_count} face(s)")
+    print(f"OK: {material_count} material(s), {preset_count} preset(s), "
+          f"{face_count} face(s), {visualizer_count} visualizer(s)"
+          + (f", {calendar_style_count} calendar style(s)" if calendar_style_count else ""))
     return 0
 
 

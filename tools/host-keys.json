@@ -392,9 +392,16 @@
   "MediaProp.AccentHint": [],
   "MediaProp.Amplitude": [],
   "MediaProp.AutoInterval": [],
+  "MediaProp.BarsCellGap": [],
+  "MediaProp.BarsCellSize": [],
   "MediaProp.BarsCount": [],
   "MediaProp.BarsFps": [],
   "MediaProp.BarsFpsHint": [],
+  "MediaProp.BarsPixelHint": [],
+  "MediaProp.BarsVisualizer": [],
+  "MediaProp.BarsVisualizer.Builtin": [],
+  "MediaProp.BarsVisualizer.Missing": [],
+  "MediaProp.BarsVisualizerHint": [],
   "MediaProp.BarsWidth": [],
   "MediaProp.Color": [],
   "MediaProp.Color2": [],
@@ -579,6 +586,12 @@
   "Plugin.Appearance.Status.Faces": [
     0
   ],
+  "Plugin.Appearance.Status.Visualizers": [
+    0
+  ],
+  "Plugin.Appearance.Visualizers": [
+    0
+  ],
   "Plugin.AuthorBy": [
     0
   ],
@@ -640,6 +653,9 @@
     1
   ],
   "Plugin.Contents.Appearance.Faces": [
+    0
+  ],
+  "Plugin.Contents.Appearance.Visualizers": [
     0
   ],
   "Plugin.Contents.Capabilities": [],

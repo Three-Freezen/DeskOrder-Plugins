@@ -1,0 +1,21 @@
+{
+  "schemaVersion": 1,
+  "id": "vfd-gauge",
+  "name": { "zh": "荧光刻度", "en": "VFD Gauge" },
+  "style": "vfd",
+  "grid": { "cell": 6, "cellY": 3, "gapX": 3, "gapY": 4 },
+  "palette": {
+    "axis": "column",
+    "ramp": ["#FFDFF6FF", "#FF9BD9FF", "#FF5AA8E8", "#FF2C6AA0"],
+    "peak": "#FFFFFFFF",
+    "unlit": "#FF9BD9FF",
+    "unlitOpacity": 0.055
+  },
+  "glow": { "px": 1, "opacity": 0.16 },
+  "frame": { "radius": 2, "opacity": 0.16 },
+  "ticks": [0.25, 0.5, 0.75],
+  "quant": { "steps": 0, "curve": 1.0, "floor": 0.015 },
+  "motion": { "riseCells": 2, "fallCells": 1, "peakHoldMs": 0, "flickerHz": 0 },
+  "reflect": { "rows": 2, "opacity": 0.24 },
+  "chrome": { "divider": "solid", "icons": "native", "trackUnderline": false }
+}

@@ -1,0 +1,46 @@
+{
+  "schemaVersion": 1,
+  "id": "binary-pulse",
+  "name": {
+    "zh": "二值脉冲",
+    "en": "Binary Pulse"
+  },
+  "style": "binary",
+  "grid": {
+    "cell": 4,
+    "gapX": 2,
+    "gapY": 1
+  },
+  "palette": {
+    "axis": "column",
+    "ramp": [
+      "#FFF2F7FC",
+      "#FFD8E4F0",
+      "#FF93A7BC",
+      "#FF5E7185"
+    ],
+    "peak": "#FFFFFFFF",
+    "unlit": "#FFD8E4F0",
+    "unlitOpacity": 0.0
+  },
+  "quant": {
+    "steps": 22,
+    "curve": 1.0,
+    "floor": 0.03
+  },
+  "motion": {
+    "riseCells": 3,
+    "fallCells": 2,
+    "peakHoldMs": 0,
+    "flickerHz": 10
+  },
+  "reflect": {
+    "rows": 2,
+    "opacity": 0.22
+  },
+  "chrome": {
+    "divider": "solid",
+    "icons": "native",
+    "trackUnderline": false
+  }
+}

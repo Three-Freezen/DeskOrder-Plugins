@@ -1,0 +1,19 @@
+{
+  "schemaVersion": 1,
+  "id": "block-stack",
+  "name": { "zh": "像素柱", "en": "Block Stack" },
+  "style": "block",
+  "grid": { "cell": 10, "gapX": 3, "gapY": 3 },
+  "palette": {
+    "axis": "column",
+    "ramp": ["#FFFFE7B8", "#FFFFC857", "#FFF0952F", "#FFC25E12"],
+    "peak": "#FFFFF6DE",
+    "unlit": "#FFFFC857",
+    "unlitOpacity": 0.0
+  },
+  "quant": { "steps": 8, "curve": 1.0, "floor": 0.02 },
+  "bevel": { "topPx": 2, "topMix": 0.38, "sidePx": 2, "sideOpacity": 0.15 },
+  "motion": { "riseCells": 1, "fallCells": 1, "peakHoldMs": 0, "flickerHz": 0 },
+  "reflect": { "rows": 2, "opacity": 0.28 },
+  "chrome": { "divider": "solid", "icons": "native", "trackUnderline": false }
+}

@@ -1,0 +1,77 @@
+{
+  "schemaVersion": 1,
+  "id": "three-freezen.pixel-rhythm",
+  "name": {
+    "zh": "像素律动",
+    "en": "Pixel Rhythm"
+  },
+  "summary": {
+    "zh": "把播放器的律动条换成像素方块：点阵、积木、抖动、二值、荧光，共 5 套。",
+    "en": "Turn the player's rhythm bars into pixel blocks — five appearances."
+  },
+  "description": {
+    "zh": "五套像素律动外观：点阵电平（LED 矩阵 + 峰值保持）、像素柱（实心积木）、抖动阶梯（四色 + 4×4 有序抖动）、二值脉冲（1-bit + 时间抖动）、荧光刻度（VFD 分段 + 辉光）。\n\n装完后在播放器属性面板「律动条样式 → 律动样式」里出现这 5 项，第一项仍是「原始律动条」。不联网、不读文件、不执行代码，纯外观数据。\n\n停用外观包 = 5 项一起从下拉消失，播放器回退内置律动条，已保存的选择不会丢，重新启用后自动恢复。",
+    "en": "Five pixel appearances for the media player's rhythm bars. Pick one under Playback settings → Bar style. Declarative data only: no network, no file access, no code."
+  },
+  "version": "1.0.0",
+  "author": {
+    "name": "Three-Freezen",
+    "github": "Three-Freezen"
+  },
+  "repo": "Three-Freezen/DeskOrder-Plugin-PixelRhythm",
+  "license": "Apache-2.0",
+  "homepage": "https://github.com/Three-Freezen/DeskOrder-Plugin-PixelRhythm",
+  "kind": "appearance",
+  "apiVersion": 0,
+  "minAppVersion": "1.2.4",
+  "icon": "icon.png",
+  "previews": [
+    "preview-1.png",
+    "preview-2.png"
+  ],
+  "permissions": [],
+  "payload": {
+    "visualizers": [
+      {
+        "id": "led-matrix",
+        "name": {
+          "zh": "点阵电平",
+          "en": "LED Matrix"
+        },
+        "file": "visualizers/led-matrix.json"
+      },
+      {
+        "id": "block-stack",
+        "name": {
+          "zh": "像素柱",
+          "en": "Block Stack"
+        },
+        "file": "visualizers/block-stack.json"
+      },
+      {
+        "id": "dither-ramp",
+        "name": {
+          "zh": "抖动阶梯",
+          "en": "Dither Ramp"
+        },
+        "file": "visualizers/dither-ramp.json"
+      },
+      {
+        "id": "binary-pulse",
+        "name": {
+          "zh": "二值脉冲",
+          "en": "Binary Pulse"
+        },
+        "file": "visualizers/binary-pulse.json"
+      },
+      {
+        "id": "vfd-gauge",
+        "name": {
+          "zh": "荧光刻度",
+          "en": "VFD Gauge"
+        },
+        "file": "visualizers/vfd-gauge.json"
+      }
+    ]
+  }
+}

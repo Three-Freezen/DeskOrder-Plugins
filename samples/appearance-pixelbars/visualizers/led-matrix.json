@@ -1,0 +1,18 @@
+{
+  "schemaVersion": 1,
+  "id": "led-matrix",
+  "name": { "zh": "点阵电平", "en": "LED Matrix" },
+  "style": "led",
+  "grid": { "cell": 6, "gapX": 2, "gapY": 2 },
+  "palette": {
+    "axis": "column",
+    "ramp": ["#FF5FE0FF", "#FF7CF5FF", "#FFA79BFF", "#FFB58CFF"],
+    "peak": "#FFE9FFFF",
+    "unlit": "#FF7CF5FF",
+    "unlitOpacity": 0.055
+  },
+  "quant": { "steps": 0, "curve": 1.0, "floor": 0.015 },
+  "motion": { "riseCells": 2, "fallCells": 1, "peakHoldMs": 600, "flickerHz": 0 },
+  "reflect": { "rows": 3, "opacity": 0.3 },
+  "chrome": { "divider": "solid", "icons": "native", "trackUnderline": false }
+}

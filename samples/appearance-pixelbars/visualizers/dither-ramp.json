@@ -1,0 +1,52 @@
+{
+  "schemaVersion": 1,
+  "id": "dither-ramp",
+  "name": {
+    "zh": "抖动阶梯",
+    "en": "Dither Ramp"
+  },
+  "style": "dither",
+  "grid": {
+    "cell": 8,
+    "cellY": 4,
+    "gapX": 4,
+    "gapY": 0
+  },
+  "palette": {
+    "axis": "height",
+    "ramp": [
+      "#FF264914",
+      "#FF3F6B1C",
+      "#FF6E9412",
+      "#FF9BBC0F"
+    ],
+    "peak": "#FFC9E85A",
+    "unlit": "#FF8BAC0F",
+    "unlitOpacity": 0.0
+  },
+  "dither": {
+    "matrix": "bayer4",
+    "rowSeam": 0.16,
+    "topLine": 0.75
+  },
+  "quant": {
+    "steps": 0,
+    "curve": 1.0,
+    "floor": 0.02
+  },
+  "motion": {
+    "riseCells": 1,
+    "fallCells": 1,
+    "peakHoldMs": 0,
+    "flickerHz": 0
+  },
+  "reflect": {
+    "rows": 2,
+    "opacity": 0.26
+  },
+  "chrome": {
+    "divider": "solid",
+    "icons": "native",
+    "trackUnderline": false
+  }
+}

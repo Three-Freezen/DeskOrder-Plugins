@@ -49,6 +49,7 @@ jobs:
         run: |
           python tools/validate_appearance.py samples/appearance-aurora/manifest/plugin.json
           python tools/validate_appearance.py samples/appearance-clockfaces/manifest/plugin.json
+          python tools/validate_appearance.py samples/appearance-pixelbars/manifest/plugin.json
           python tools/validate_appearance.py samples/appearance-bad/manifest/plugin.json || test $? -eq 1
       - name: Validate downloadable assets (sha256 + size)
         run: python tools/validate_registry.py --check-assets registry.json

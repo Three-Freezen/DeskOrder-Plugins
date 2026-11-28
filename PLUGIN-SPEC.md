@@ -682,7 +682,104 @@ material3-1.0.0.dopkg
   面盘专属固定色可直接写十六进制。
 - 示例：`samples/appearance-clockfaces`（4 个面盘，纯数据、无签名）。
 
+### 4.2 像素律动（`payload.visualizers`）
+
+外观包可以给播放器「律动模式」带进几套像素外观。安装并启用后，播放器属性面板的
+「律动条样式 → 律动样式」里会出现这些样式；停用/卸载时播放器回退内置律动条。
+
+```json
+"payload": {
+  "visualizers": [
+    { "id": "led-matrix", "name": { "zh": "点阵电平", "en": "LED Matrix" },
+      "file": "visualizers/led-matrix.json" }
+  ]
+}
+```
+
+- `id`：小写字母/数字/`.`/`-`，2–32 字符，包内唯一；安装后 key 为
+  `pack:<插件 id>:<样式 id>`。一个包最多 **8** 个样式。
+- `file` / `preview`：包内相对路径；单个样式 JSON ≤ **128 KB**。
+- **风格是宿主实现的，包里只能调参数**（和面盘"只能画 path/circle/line/text"同一思路）：
+  `style` 从 `led` / `block` / `dither` / `binary` / `vfd` 里选一种，再调格子、调色板、量化、动效。
+- 样式只声明格子与间隙，**不写坐标**：列数/行数由宿主按播放器条区实际尺寸算，所以窗口
+  拉大拉小、100%/125%/150% DPI 下都成立。
+
+```jsonc
+{
+  "schemaVersion": 1,
+  "style": "led",
+  "grid":  { "cell": 6, "gapX": 2, "gapY": 2 },     // 2–24 / 0–8
+  "palette": {
+    "axis": "column",                                // column（按列取色）| height（按高度分档）
+    "ramp": ["#FF5FE0FF", "#FF7CF5FF", "#FFA79BFF", "#FFB58CFF"],  // 1–6 个
+    "peak": "#FFE9FFFF",
+    "unlit": "#FF7CF5FF",
+    "unlitOpacity": 0.055                            // 0–0.3，0 = 不画幽灵格
+  },
+  "quant":  { "steps": 0, "curve": 1.0, "floor": 0.015 },        // steps 0 = 按行数自动
+  "motion": { "riseCells": 2, "fallCells": 1, "peakHoldMs": 600, "flickerHz": 0 },
+  "reflect":{ "rows": 3, "opacity": 0.3 },
+  "chrome": { "divider": "blocks", "icons": "pixel", "trackUnderline": false }
+}
+```
+
+- `palette.axis`：`column` 沿 X 给每根条取色；`height` 沿 Y 分档（**`dither` 必须用 `height`**）。
+- `dither` 样式额外支持 `dither.rowSeam`（行缝 0–0.5）/ `dither.topLine`（顶线 0–1）；
+  `style: "block"` 支持 `bevel`（顶面/侧面）；`style: "vfd"` 支持 `glow` / `frame` / `ticks`。
+- `chrome` 全部可选、默认全关，是「外壳像素化」：分割线打散成方块、控制图标换成宿主内置
+  的 7×7 像素字形、曲名下加一行点阵下划线。图标位图由宿主提供，包里只负责开关。
+- 配色以**包里的 `palette.ramp` 为准**；播放器开着「封面取色」时，宿主用封面主色替换色阶
+  两端、保留中间档位（样式包的性格还在，跟专辑变色也不丢）。
+- 越界数值 / 未知 `style` / 一个包超过 8 个样式 / 单文件超过 128 KB → **整包拒装**。
+- 示例：`samples/appearance-pixelbars`（5 套样式，纯数据、无签名）。
+
 ---
+
+### 4.3 日历样式（`payload.calendarStyles`）
+
+外观包可以声明一组**日历样式**：插件只给纯数据 JSON，宿主用内置渲染器画。安装即用、
+停用回退内置外观、不执行代码（与 4.1 面盘、4.2 像素律动同一套约束）。
+
+`plugin.json`：
+
+```json
+{
+  "kind": "appearance",
+  "apiVersion": 0,
+  "payload": {
+    "calendarStyles": [
+      { "id": "typographic", "name": { "zh": "排印", "en": "Typographic" },
+        "file": "styles/typographic.json" }
+    ]
+  }
+}
+```
+
+- `id`：`[a-z0-9][a-z0-9.-]{1,31}`，包内唯一；key = `pack:<pluginId>:<styleId>`。
+- `file` / `preview`：包内安全相对路径；单 JSON ≤ **64 KB**；一个包最多 **8** 套。
+- 声明式外观包不需要签名。
+
+样式 JSON（`schemaVersion: 1`，纯数据，未知字段忽略）：
+
+| 字段 | 取值 | 含义 |
+|------|------|------|
+| `typography.{month,weekday,date,noteTitle,noteRow}` | `size 6–24` / `weight 300–700` / `mono` / `alpha 0–1` | 字阶；`auto` 颜色仍跟随现有设置 |
+| `typography.dateOutOfMonthAlpha` | 0–1 | 非本月日期透明度 |
+| `header.rule` | `thickness` / `alpha` | 标题行下的横规（01 排印） |
+| `header.progress` | `thickness` / `trackAlpha` / `endTick{width,height}` / `readout{size,mono,alpha}` | 月进度规（02 仪表） |
+| `grid.rowRules` | `count 0–6` / `thickness` / `alpha` | 横向行线 |
+| `grid.columnEtch` | `count 0–7` / `thickness` / `alpha` | 竖向蚀刻线 |
+| `grid.beatStrip` | `count 25–31` / `tickWidth` / `baselineAlpha` / `heights{normal,low,mid,high,today}` / `todaySignal{size,offsetY}` | 月内节拍条（04 节拍） |
+| `today.kind` | `underline` / `ring` / `none` | 今日标记；`underline` 用 width/height/radius/offsetY，`ring` 用 size/thickness |
+| `selection.kind` | `box` / `corners` / `none` | 选中标记；`corners` 用 size/cornerArm/thickness |
+| `noteMark.kind` | `tickAbove` / `dotBelow` / `dotAbove` / `none` | 备注标记；`lengths`/`sizes`/`alpha` 恰好 3 项（优先级 1/2/3） |
+| `notes.panel` | `topRule` / `strokeBox` / `priorityBar` | 备注面板形态 |
+| `notes.checkbox.kind` | `square` / `ring` | 勾选框形态 |
+| `tokens` | 只接受 `"auto"` | 颜色仍由用户设置决定 |
+
+限制：不出现脚本 / XAML / SVG / 网络地址；未知枚举、越界数值、非法颜色（非 `auto`）
+**拒绝整包**并给字段级错误；其他包不受影响。宿主的渲染语义见
+`UI重构/日历/DESIGN.md` §10，示例包见 `samples/appearance-calendarstyles/`。
 
 ## 5. 语言包（P1）
 

@@ -7,260 +7,716 @@
     "localized": {
       "type": "object",
       "properties": {
-        "zh": { "type": "string" },
-        "en": { "type": "string" }
+        "zh": {
+          "type": "string"
+        },
+        "en": {
+          "type": "string"
+        }
       },
       "minProperties": 1,
       "additionalProperties": false
     },
     "author": {
       "type": "object",
-      "required": ["name", "github"],
+      "required": [
+        "name",
+        "github"
+      ],
       "properties": {
-        "name": { "type": "string", "minLength": 1 },
-        "github": { "type": "string", "minLength": 1 },
-        "url": { "type": "string", "format": "uri" }
+        "name": {
+          "type": "string",
+          "minLength": 1
+        },
+        "github": {
+          "type": "string",
+          "minLength": 1
+        },
+        "url": {
+          "type": "string",
+          "format": "uri"
+        }
       },
       "additionalProperties": false
     },
     "entry": {
       "type": "object",
-      "required": ["assembly", "type"],
+      "required": [
+        "assembly",
+        "type"
+      ],
       "properties": {
-        "assembly": { "type": "string", "pattern": "^[^/\\\\][^:]*\\.dll$" },
-        "type": { "type": "string", "minLength": 1 }
+        "assembly": {
+          "type": "string",
+          "pattern": "^[^/\\\\][^:]*\\.dll$"
+        },
+        "type": {
+          "type": "string",
+          "minLength": 1
+        }
       },
       "additionalProperties": false
     },
     "widget": {
       "type": "object",
-      "required": ["id", "name"],
+      "required": [
+        "id",
+        "name"
+      ],
       "properties": {
-        "id": { "type": "string", "pattern": "^[a-z0-9][a-z0-9.-]{0,63}$" },
-        "name": { "$ref": "#/definitions/localized" },
-        "defaultWidth": { "type": "number", "minimum": 80 },
-        "defaultHeight": { "type": "number", "minimum": 40 },
-        "icon": { "type": "string" }
+        "id": {
+          "type": "string",
+          "pattern": "^[a-z0-9][a-z0-9.-]{0,63}$"
+        },
+        "name": {
+          "$ref": "#/definitions/localized"
+        },
+        "defaultWidth": {
+          "type": "number",
+          "minimum": 80
+        },
+        "defaultHeight": {
+          "type": "number",
+          "minimum": 40
+        },
+        "icon": {
+          "type": "string"
+        }
       },
       "additionalProperties": false
     },
     "zoneBar": {
       "type": "object",
-      "required": ["id", "name"],
+      "required": [
+        "id",
+        "name"
+      ],
       "properties": {
-        "id": { "type": "string", "pattern": "^[a-z0-9][a-z0-9.-]{0,63}$" },
-        "name": { "$ref": "#/definitions/localized" },
-        "icon": { "type": "string" }
+        "id": {
+          "type": "string",
+          "pattern": "^[a-z0-9][a-z0-9.-]{0,63}$"
+        },
+        "name": {
+          "$ref": "#/definitions/localized"
+        },
+        "icon": {
+          "type": "string"
+        }
       },
       "additionalProperties": false
     },
     "language": {
       "type": "object",
-      "required": ["code", "nativeName"],
+      "required": [
+        "code",
+        "nativeName"
+      ],
       "properties": {
-        "code": { "type": "string", "pattern": "^[a-z]{2,3}(-[A-Za-z0-9]{2,8})*$" },
-        "nativeName": { "type": "string", "minLength": 1 },
-        "base": { "type": "string", "default": "en" },
-        "coverage": { "type": "number", "minimum": 0, "maximum": 1 }
+        "code": {
+          "type": "string",
+          "pattern": "^[a-z]{2,3}(-[A-Za-z0-9]{2,8})*$"
+        },
+        "nativeName": {
+          "type": "string",
+          "minLength": 1
+        },
+        "base": {
+          "type": "string",
+          "default": "en"
+        },
+        "coverage": {
+          "type": "number",
+          "minimum": 0,
+          "maximum": 1
+        }
       },
       "additionalProperties": false
     },
     "preset": {
       "type": "object",
-      "required": ["kind", "file"],
+      "required": [
+        "kind",
+        "file"
+      ],
       "properties": {
-        "kind": { "enum": ["zone", "panel", "sticky", "clock", "calendar", "dock", "media"] },
-        "file": { "type": "string" }
+        "kind": {
+          "enum": [
+            "zone",
+            "panel",
+            "sticky",
+            "clock",
+            "calendar",
+            "dock",
+            "media"
+          ]
+        },
+        "file": {
+          "type": "string"
+        }
       },
       "additionalProperties": false
     },
     "face": {
       "type": "object",
-      "required": ["id", "name", "file"],
+      "required": [
+        "id",
+        "name",
+        "file"
+      ],
       "properties": {
-        "id": { "type": "string", "pattern": "^[a-z0-9][a-z0-9.-]{1,31}$" },
-        "name": { "$ref": "#/definitions/localized" },
-        "file": { "type": "string", "minLength": 1 },
-        "preview": { "type": "string", "minLength": 1 }
+        "id": {
+          "type": "string",
+          "pattern": "^[a-z0-9][a-z0-9.-]{1,31}$"
+        },
+        "name": {
+          "$ref": "#/definitions/localized"
+        },
+        "file": {
+          "type": "string",
+          "minLength": 1
+        },
+        "preview": {
+          "type": "string",
+          "minLength": 1
+        }
       },
       "additionalProperties": false
     },
     "payload": {
       "type": "object",
       "properties": {
-        "materials": { "type": "array", "items": { "type": "string" } },
-        "presets": { "type": "array", "items": { "$ref": "#/definitions/preset" } },
-        "faces": { "type": "array", "maxItems": 16, "items": { "$ref": "#/definitions/face" } },
-        "file": { "type": "string" }
+        "materials": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          }
+        },
+        "presets": {
+          "type": "array",
+          "items": {
+            "$ref": "#/definitions/preset"
+          }
+        },
+        "faces": {
+          "type": "array",
+          "maxItems": 16,
+          "items": {
+            "$ref": "#/definitions/face"
+          }
+        },
+        "file": {
+          "type": "string"
+        },
+        "visualizers": {
+          "type": "array",
+          "maxItems": 8,
+          "items": {
+            "$ref": "#/definitions/visualizer"
+          }
+        }
+      },
+      "additionalProperties": false
+    },
+    "visualizer": {
+      "type": "object",
+      "required": [
+        "id",
+        "name",
+        "file"
+      ],
+      "properties": {
+        "id": {
+          "type": "string",
+          "pattern": "^[a-z0-9][a-z0-9.-]{1,31}$"
+        },
+        "name": {
+          "$ref": "#/definitions/localized"
+        },
+        "file": {
+          "type": "string",
+          "minLength": 1
+        },
+        "preview": {
+          "type": "string",
+          "minLength": 1
+        }
       },
       "additionalProperties": false
     }
   },
   "required": [
-    "schemaVersion", "id", "name", "summary", "version", "author",
-    "repo", "license", "kind", "minAppVersion", "icon"
+    "schemaVersion",
+    "id",
+    "name",
+    "summary",
+    "version",
+    "author",
+    "repo",
+    "license",
+    "kind",
+    "minAppVersion",
+    "icon"
   ],
   "properties": {
-    "schemaVersion": { "const": 1 },
-    "id": { "type": "string", "pattern": "^[a-z0-9][a-z0-9.-]{2,63}$" },
-    "name": { "$ref": "#/definitions/localized" },
-    "summary": { "$ref": "#/definitions/localized" },
-    "description": { "$ref": "#/definitions/localized" },
-    "version": { "type": "string", "pattern": "^\\d+\\.\\d+\\.\\d+([-+][0-9A-Za-z.-]+)?$" },
-    "author": { "$ref": "#/definitions/author" },
-    "repo": { "type": "string", "pattern": "^[A-Za-z0-9][A-Za-z0-9-]*/[A-Za-z0-9._-]+$" },
-    "license": { "type": "string", "minLength": 1 },
-    "homepage": { "type": "string", "format": "uri" },
-    "kind": { "enum": ["widget", "zonebar", "appearance", "language", "tool", "integration"] },
+    "schemaVersion": {
+      "const": 1
+    },
+    "id": {
+      "type": "string",
+      "pattern": "^[a-z0-9][a-z0-9.-]{2,63}$"
+    },
+    "name": {
+      "$ref": "#/definitions/localized"
+    },
+    "summary": {
+      "$ref": "#/definitions/localized"
+    },
+    "description": {
+      "$ref": "#/definitions/localized"
+    },
+    "version": {
+      "type": "string",
+      "pattern": "^\\d+\\.\\d+\\.\\d+([-+][0-9A-Za-z.-]+)?$"
+    },
+    "author": {
+      "$ref": "#/definitions/author"
+    },
+    "repo": {
+      "type": "string",
+      "pattern": "^[A-Za-z0-9][A-Za-z0-9-]*/[A-Za-z0-9._-]+$"
+    },
+    "license": {
+      "type": "string",
+      "minLength": 1
+    },
+    "homepage": {
+      "type": "string",
+      "format": "uri"
+    },
+    "kind": {
+      "enum": [
+        "widget",
+        "zonebar",
+        "appearance",
+        "language",
+        "tool",
+        "integration"
+      ]
+    },
     "kinds": {
       "type": "array",
       "description": "Optional full capability set of a code plugin. kinds[0] must equal kind; code kinds may be combined, declarative packs may not.",
       "minItems": 1,
       "maxItems": 4,
       "uniqueItems": true,
-      "items": { "enum": ["widget", "zonebar", "appearance", "language", "tool", "integration"] }
+      "items": {
+        "enum": [
+          "widget",
+          "zonebar",
+          "appearance",
+          "language",
+          "tool",
+          "integration"
+        ]
+      }
     },
-    "apiVersion": { "type": "integer", "minimum": 0, "maximum": 5 },
-    "minAppVersion": { "type": "string", "pattern": "^\\d+\\.\\d+\\.\\d+$" },
-    "entry": { "$ref": "#/definitions/entry" },
-    "widgets": { "type": "array", "minItems": 1, "maxItems": 8, "items": { "$ref": "#/definitions/widget" } },
-    "zoneBar": { "$ref": "#/definitions/zoneBar" },
-    "language": { "$ref": "#/definitions/language" },
-    "payload": { "$ref": "#/definitions/payload" },
+    "apiVersion": {
+      "type": "integer",
+      "minimum": 0,
+      "maximum": 5
+    },
+    "minAppVersion": {
+      "type": "string",
+      "pattern": "^\\d+\\.\\d+\\.\\d+$"
+    },
+    "entry": {
+      "$ref": "#/definitions/entry"
+    },
+    "widgets": {
+      "type": "array",
+      "minItems": 1,
+      "maxItems": 8,
+      "items": {
+        "$ref": "#/definitions/widget"
+      }
+    },
+    "zoneBar": {
+      "$ref": "#/definitions/zoneBar"
+    },
+    "language": {
+      "$ref": "#/definitions/language"
+    },
+    "payload": {
+      "$ref": "#/definitions/payload"
+    },
     "permissions": {
       "type": "array",
-      "items": { "enum": ["network", "storage", "notifications", "hotkey", "files", "zones.read", "zones.control"] },
+      "items": {
+        "enum": [
+          "network",
+          "storage",
+          "notifications",
+          "hotkey",
+          "files",
+          "zones.read",
+          "zones.control"
+        ]
+      },
       "uniqueItems": true
     },
-    "icon": { "type": "string" },
-    "previews": { "type": "array", "maxItems": 4, "items": { "type": "string" } },
-    "changelog": { "$ref": "#/definitions/localized" },
-
-    "downloadUrl": { "type": "string", "format": "uri", "pattern": "^https://" },
-    "iconUrl": { "type": "string", "format": "uri", "pattern": "^https://" },
-    "previewUrls": { "type": "array", "maxItems": 4, "items": { "type": "string", "format": "uri" } },
-    "size": { "type": "integer", "minimum": 0, "maximum": 52428800 },
-    "sha256": { "type": "string", "pattern": "^[0-9a-f]{64}$" },
-    "downloads": { "type": "integer", "minimum": 0 },
-    "publishedAt": { "type": "string", "format": "date-time" },
-    "tags": { "type": "array", "items": { "type": "string" } }
+    "icon": {
+      "type": "string"
+    },
+    "previews": {
+      "type": "array",
+      "maxItems": 4,
+      "items": {
+        "type": "string"
+      }
+    },
+    "changelog": {
+      "$ref": "#/definitions/localized"
+    },
+    "downloadUrl": {
+      "type": "string",
+      "format": "uri",
+      "pattern": "^https://"
+    },
+    "iconUrl": {
+      "type": "string",
+      "format": "uri",
+      "pattern": "^https://"
+    },
+    "previewUrls": {
+      "type": "array",
+      "maxItems": 4,
+      "items": {
+        "type": "string",
+        "format": "uri"
+      }
+    },
+    "size": {
+      "type": "integer",
+      "minimum": 0,
+      "maximum": 52428800
+    },
+    "sha256": {
+      "type": "string",
+      "pattern": "^[0-9a-f]{64}$"
+    },
+    "downloads": {
+      "type": "integer",
+      "minimum": 0
+    },
+    "publishedAt": {
+      "type": "string",
+      "format": "date-time"
+    },
+    "tags": {
+      "type": "array",
+      "items": {
+        "type": "string"
+      }
+    }
   },
   "additionalProperties": false,
   "allOf": [
     {
-      "if": { "properties": { "kind": { "enum": ["widget", "zonebar", "tool", "integration"] } } },
-      "then": { "required": ["entry", "apiVersion"] }
-    },
-    {
       "if": {
-        "not": { "required": ["kinds"] },
-        "properties": { "kind": { "const": "widget" } }
-      },
-      "then": {
-        "required": ["widgets"],
-        "properties": { "apiVersion": { "minimum": 1 } }
-      }
-    },
-    {
-      "if": {
-        "not": { "required": ["kinds"] },
-        "properties": { "kind": { "const": "zonebar" } }
-      },
-      "then": {
-        "required": ["zoneBar"],
-        "properties": { "apiVersion": { "minimum": 2 } }
-      }
-    },
-    {
-      "if": {
-        "not": { "required": ["kinds"] },
-        "properties": { "kind": { "const": "tool" } }
-      },
-      "then": {
-        "properties": { "apiVersion": { "minimum": 3 } }
-      }
-    },
-    {
-      "if": {
-        "not": { "required": ["kinds"] },
-        "properties": { "kind": { "const": "integration" } }
-      },
-      "then": {
-        "properties": { "apiVersion": { "minimum": 4 } }
-      }
-    },
-    {
-      "if": { "properties": { "kind": { "enum": ["appearance", "language"] } } },
-      "then": {
-        "required": ["payload"],
-        "properties": { "apiVersion": { "const": 0 } }
-      }
-    },
-    {
-      "if": { "properties": { "kind": { "const": "language" } } },
-      "then": {
-        "required": ["language"],
-        "properties": { "payload": { "required": ["file"] } }
-      }
-    },
-    {
-      "if": {
-        "required": ["kinds"],
-        "properties": { "kind": { "enum": ["appearance", "language"] } }
-      },
-      "then": {
-        "description": "Declarative packs may not combine capabilities; only [kind] is allowed.",
-        "properties": { "kinds": { "maxItems": 1 } }
-      }
-    },
-    {
-      "if": {
-        "required": ["kinds"],
-        "properties": { "kind": { "enum": ["widget", "zonebar", "tool", "integration"] } }
-      },
-      "then": {
-        "description": "Code capabilities may be combined, but never mixed with declarative kinds.",
         "properties": {
-          "kinds": { "items": { "enum": ["widget", "zonebar", "tool", "integration"] } }
+          "kind": {
+            "enum": [
+              "widget",
+              "zonebar",
+              "tool",
+              "integration"
+            ]
+          }
+        }
+      },
+      "then": {
+        "required": [
+          "entry",
+          "apiVersion"
+        ]
+      }
+    },
+    {
+      "if": {
+        "not": {
+          "required": [
+            "kinds"
+          ]
+        },
+        "properties": {
+          "kind": {
+            "const": "widget"
+          }
+        }
+      },
+      "then": {
+        "required": [
+          "widgets"
+        ],
+        "properties": {
+          "apiVersion": {
+            "minimum": 1
+          }
         }
       }
     },
     {
       "if": {
-        "required": ["kinds"],
-        "properties": { "kinds": { "contains": { "const": "widget" } } }
+        "not": {
+          "required": [
+            "kinds"
+          ]
+        },
+        "properties": {
+          "kind": {
+            "const": "zonebar"
+          }
+        }
       },
       "then": {
-        "required": ["widgets"],
-        "properties": { "apiVersion": { "minimum": 1 } }
+        "required": [
+          "zoneBar"
+        ],
+        "properties": {
+          "apiVersion": {
+            "minimum": 2
+          }
+        }
       }
     },
     {
       "if": {
-        "required": ["kinds"],
-        "properties": { "kinds": { "contains": { "const": "zonebar" } } }
+        "not": {
+          "required": [
+            "kinds"
+          ]
+        },
+        "properties": {
+          "kind": {
+            "const": "tool"
+          }
+        }
       },
       "then": {
-        "required": ["zoneBar"],
-        "properties": { "apiVersion": { "minimum": 2 } }
+        "properties": {
+          "apiVersion": {
+            "minimum": 3
+          }
+        }
       }
     },
     {
       "if": {
-        "required": ["kinds"],
-        "properties": { "kinds": { "contains": { "const": "tool" } } }
+        "not": {
+          "required": [
+            "kinds"
+          ]
+        },
+        "properties": {
+          "kind": {
+            "const": "integration"
+          }
+        }
       },
       "then": {
-        "properties": { "apiVersion": { "minimum": 3 } }
+        "properties": {
+          "apiVersion": {
+            "minimum": 4
+          }
+        }
       }
     },
     {
       "if": {
-        "required": ["kinds"],
-        "properties": { "kinds": { "contains": { "const": "integration" } } }
+        "properties": {
+          "kind": {
+            "enum": [
+              "appearance",
+              "language"
+            ]
+          }
+        }
       },
       "then": {
-        "properties": { "apiVersion": { "minimum": 4 } }
+        "required": [
+          "payload"
+        ],
+        "properties": {
+          "apiVersion": {
+            "const": 0
+          }
+        }
+      }
+    },
+    {
+      "if": {
+        "properties": {
+          "kind": {
+            "const": "language"
+          }
+        }
+      },
+      "then": {
+        "required": [
+          "language"
+        ],
+        "properties": {
+          "payload": {
+            "required": [
+              "file"
+            ]
+          }
+        }
+      }
+    },
+    {
+      "if": {
+        "required": [
+          "kinds"
+        ],
+        "properties": {
+          "kind": {
+            "enum": [
+              "appearance",
+              "language"
+            ]
+          }
+        }
+      },
+      "then": {
+        "description": "Declarative packs may not combine capabilities; only [kind] is allowed.",
+        "properties": {
+          "kinds": {
+            "maxItems": 1
+          }
+        }
+      }
+    },
+    {
+      "if": {
+        "required": [
+          "kinds"
+        ],
+        "properties": {
+          "kind": {
+            "enum": [
+              "widget",
+              "zonebar",
+              "tool",
+              "integration"
+            ]
+          }
+        }
+      },
+      "then": {
+        "description": "Code capabilities may be combined, but never mixed with declarative kinds.",
+        "properties": {
+          "kinds": {
+            "items": {
+              "enum": [
+                "widget",
+                "zonebar",
+                "tool",
+                "integration"
+              ]
+            }
+          }
+        }
+      }
+    },
+    {
+      "if": {
+        "required": [
+          "kinds"
+        ],
+        "properties": {
+          "kinds": {
+            "contains": {
+              "const": "widget"
+            }
+          }
+        }
+      },
+      "then": {
+        "required": [
+          "widgets"
+        ],
+        "properties": {
+          "apiVersion": {
+            "minimum": 1
+          }
+        }
+      }
+    },
+    {
+      "if": {
+        "required": [
+          "kinds"
+        ],
+        "properties": {
+          "kinds": {
+            "contains": {
+              "const": "zonebar"
+            }
+          }
+        }
+      },
+      "then": {
+        "required": [
+          "zoneBar"
+        ],
+        "properties": {
+          "apiVersion": {
+            "minimum": 2
+          }
+        }
+      }
+    },
+    {
+      "if": {
+        "required": [
+          "kinds"
+        ],
+        "properties": {
+          "kinds": {
+            "contains": {
+              "const": "tool"
+            }
+          }
+        }
+      },
+      "then": {
+        "properties": {
+          "apiVersion": {
+            "minimum": 3
+          }
+        }
+      }
+    },
+    {
+      "if": {
+        "required": [
+          "kinds"
+        ],
+        "properties": {
+          "kinds": {
+            "contains": {
+              "const": "integration"
+            }
+          }
+        }
+      },
+      "then": {
+        "properties": {
+          "apiVersion": {
+            "minimum": 4
+          }
+        }
       }
     }
   ]
