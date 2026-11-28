@@ -1,6 +1,6 @@
 {
   "schemaVersion": 1,
-  "updatedAt": "2026-11-14T09:48:02Z",
+  "updatedAt": "2026-11-28T06:10:29Z",
   "blocked": [],
   "plugins": [
     {
@@ -52,6 +52,55 @@
       "sha256": "175b8d431dfc062a5c850e73d591607c71dcbdc2ab1ced7d860c42a3a0bdbd5f",
       "downloads": 9,
       "publishedAt": "2026-11-14T09:48:02Z",
+      "permissions": []
+    },
+    {
+      "id": "three-freezen.clockfaces",
+      "kind": "appearance",
+      "name": {
+        "zh": "指针面盘 · 经典四式",
+        "en": "Clock Faces · Classic Four"
+      },
+      "summary": {
+        "zh": "轨道、仪表、极光、留白四套指针面盘，安装后可在时钟「指针样式」里选择。",
+        "en": "Orbit, Instrument, Aurora and Void analog faces for the built-in clock."
+      },
+      "changelog": {
+        "zh": "首个版本：四套矢量指针面盘，支持普通窗口与圆形磁贴。",
+        "en": "First release: four vector analog faces for the normal card and circular tile."
+      },
+      "author": {
+        "name": "Three-Freezen",
+        "github": "Three-Freezen"
+      },
+      "repo": "Three-Freezen/DeskOrder-Plugin-ClockFaces",
+      "version": "1.0.0",
+      "apiVersion": 0,
+      "minAppVersion": "1.2.3",
+      "license": "Apache-2.0",
+      "tags": [
+        "appearance",
+        "clock",
+        "clockface",
+        "analog",
+        "meridian",
+        "orbit",
+        "instrument",
+        "aurora",
+        "void"
+      ],
+      "iconUrl": "https://raw.githubusercontent.com/Three-Freezen/DeskOrder-Plugin-ClockFaces/v1.0.0/icon.png",
+      "previewUrls": [
+        "https://raw.githubusercontent.com/Three-Freezen/DeskOrder-Plugin-ClockFaces/v1.0.0/previews/orbit.png",
+        "https://raw.githubusercontent.com/Three-Freezen/DeskOrder-Plugin-ClockFaces/v1.0.0/previews/instrument.png",
+        "https://raw.githubusercontent.com/Three-Freezen/DeskOrder-Plugin-ClockFaces/v1.0.0/previews/aurora.png",
+        "https://raw.githubusercontent.com/Three-Freezen/DeskOrder-Plugin-ClockFaces/v1.0.0/previews/void.png"
+      ],
+      "downloadUrl": "https://github.com/Three-Freezen/DeskOrder-Plugin-ClockFaces/releases/download/v1.0.0/appearance-clockfaces-1.0.0.dopkg",
+      "size": 1657217,
+      "sha256": "d6aa799433c74cd99d42d74f3cb87cd70a3d14eea5ccb1eacb5f4846ba1befe1",
+      "downloads": 0,
+      "publishedAt": "2026-11-28T06:00:00Z",
       "permissions": []
     }
   ]
