@@ -74,11 +74,23 @@
       },
       "additionalProperties": false
     },
+    "face": {
+      "type": "object",
+      "required": ["id", "name", "file"],
+      "properties": {
+        "id": { "type": "string", "pattern": "^[a-z0-9][a-z0-9.-]{1,31}$" },
+        "name": { "$ref": "#/definitions/localized" },
+        "file": { "type": "string", "minLength": 1 },
+        "preview": { "type": "string", "minLength": 1 }
+      },
+      "additionalProperties": false
+    },
     "payload": {
       "type": "object",
       "properties": {
         "materials": { "type": "array", "items": { "type": "string" } },
         "presets": { "type": "array", "items": { "$ref": "#/definitions/preset" } },
+        "faces": { "type": "array", "maxItems": 16, "items": { "$ref": "#/definitions/face" } },
         "file": { "type": "string" }
       },
       "additionalProperties": false
