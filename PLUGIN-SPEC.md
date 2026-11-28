@@ -667,9 +667,11 @@ material3-1.0.0.dopkg
   `120,130`）；`offsetX/offsetY` 把所有图形平移到面盘中心（240×260 设计稿通常
   `-10,-20`）。
 - `layers` / `overlays`：静态层 / 指针上方层，支持 `path`、`circle`、`line`、`text`；
-  `fill`/`stroke` 支持 `#RRGGBB`、`#AARRGGBB`、`token:ink`、`token:accent`、
+  `text` 用 `x` / `y` 指定基线位置。
+- `fill`/`stroke` 支持 `#RRGGBB`、`#AARRGGBB`、`token:ink`、`token:accent`、
   `token:signal`、`grad:<id>`、`none`。
-- `gradients`：`linear`/`radial`，2–8 个停止点；坐标是 220 坐标系绝对坐标。
+- `gradients`：`linear`/`radial`，2–8 个停止点；坐标是**设计稿坐标**（通常是
+  240×260 卡片里 220×220 面盘区域的坐标），宿主再按 `offsetX/offsetY` 平移到面盘中心。
 - `hands.hour` / `hands.minute`：`data` 为指向 12 点的 SVG path data，宿主按时间旋转。
 - `hands.second.mode`：
   - `rotate`：普通旋转秒针（`hand.data` 指向 12 点）；

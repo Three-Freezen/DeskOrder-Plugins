@@ -154,6 +154,9 @@ def validate_face_data(data, errors: list[str], where: str) -> None:
                 errors.append(f"{where}: path layer needs data")
             if kind == "text" and not str(layer.get("text") or "").strip():
                 errors.append(f"{where}: text layer needs text")
+            if kind == "text" and (not isinstance(layer.get("x"), (int, float))
+                                   or not isinstance(layer.get("y"), (int, float))):
+                errors.append(f"{where}: text layer needs numeric x/y")
             for key in ("fill", "stroke"):
                 if not paint_ok(layer.get(key), gradient_ids):
                     errors.append(f"{where}: layer {key} is invalid")
