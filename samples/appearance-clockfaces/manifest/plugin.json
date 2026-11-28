@@ -13,7 +13,7 @@
                         "zh":  "外观包不执行代码，只提供 220×220 的矢量面盘数据。安装并启用后，每个时钟实例可在属性面板的「指针样式」下拉里独立选择；停用外观包时回退内置经纬，重新启用后恢复。",
                         "en":  "A code-free appearance pack with 220×220 vector faces. After enabling, each clock can pick a face in its Properties panel. Disabling the pack falls back to the built-in Meridian face and re-enabling restores the selection."
                     },
-    "version":  "1.0.0",
+    "version":  "1.0.1",
     "author":  {
                    "name":  "Three-Freezen",
                    "github":  "Three-Freezen"
@@ -22,7 +22,7 @@
     "license":  "Apache-2.0",
     "kind":  "appearance",
     "apiVersion":  0,
-    "minAppVersion":  "1.2.3",
+    "minAppVersion":  "1.2.4",
     "payload":  {
                     "faces":  [
                                   {
