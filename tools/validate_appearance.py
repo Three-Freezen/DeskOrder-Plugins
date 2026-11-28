@@ -28,7 +28,8 @@ MATERIAL_ID_RE = re.compile(r"^[a-z0-9][a-z0-9.-]{1,31}$")
 MAX_MATERIALS = 32
 MAX_PRESETS = 32
 MAX_FACES = 16
-MAX_FACE_LAYERS = 160
+MAX_FACE_LAYERS = 512
+MAX_FACE_OVERLAYS = 64
 MAX_FILE = 2 * 1024 * 1024
 FACE_ID_RE = re.compile(r"^[a-z0-9][a-z0-9.-]{1,31}$")
 COLOR_RE = re.compile(r"^#(?:[0-9A-Fa-f]{6}|[0-9A-Fa-f]{8})$")
@@ -87,7 +88,7 @@ def validate_material(item: dict, errors: list[str]) -> None:
         errors.append(f"material '{mid}': grain must be 0..0.3")
 
 
-def paint_ok(value) -> bool:
+def paint_ok(value, gradient_ids: set[str] | None = None) -> bool:
     if value is None:
         return True
     text = str(value).strip()
@@ -98,7 +99,7 @@ def paint_ok(value) -> bool:
     if text.startswith("token:"):
         return text[6:] in ("ink", "accent", "signal")
     if text.startswith("grad:"):
-        return bool(text[5:])
+        return bool(text[5:]) and (gradient_ids is None or text[5:] in gradient_ids)
     return False
 
 
@@ -121,6 +122,7 @@ def validate_face_data(data, errors: list[str], where: str) -> None:
     if not isinstance(gradients, list) or len(gradients) > 32:
         errors.append(f"{where}: gradients must be an array (max 32)")
         gradients = []
+    gradient_ids = {str(g.get("id", "")) for g in gradients if isinstance(g, dict)}
     for gradient in gradients:
         if not isinstance(gradient, dict):
             errors.append(f"{where}: gradient must be an object")
@@ -136,9 +138,10 @@ def validate_face_data(data, errors: list[str], where: str) -> None:
                 errors.append(f"{where}: gradient stop color is invalid")
     layers = data.get("layers") or []
     overlays = data.get("overlays") or []
-    for name, values in (("layers", layers), ("overlays", overlays)):
-        if not isinstance(values, list) or len(values) > MAX_FACE_LAYERS:
-            errors.append(f"{where}: {name} must be an array (max {MAX_FACE_LAYERS})")
+    for name, values, limit in (("layers", layers, MAX_FACE_LAYERS),
+                                ("overlays", overlays, MAX_FACE_OVERLAYS)):
+        if not isinstance(values, list) or len(values) > limit:
+            errors.append(f"{where}: {name} must be an array (max {limit})")
             continue
         for layer in values:
             if not isinstance(layer, dict):
@@ -152,7 +155,7 @@ def validate_face_data(data, errors: list[str], where: str) -> None:
             if kind == "text" and not str(layer.get("text") or "").strip():
                 errors.append(f"{where}: text layer needs text")
             for key in ("fill", "stroke"):
-                if not paint_ok(layer.get(key)):
+                if not paint_ok(layer.get(key), gradient_ids):
                     errors.append(f"{where}: layer {key} is invalid")
     hands = data.get("hands") or {}
     if not isinstance(hands, dict):

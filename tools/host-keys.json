@@ -574,8 +574,10 @@
   ],
   "Plugin.Appearance.Status": [
     0,
-    1,
-    2
+    1
+  ],
+  "Plugin.Appearance.Status.Faces": [
+    0
   ],
   "Plugin.AuthorBy": [
     0
@@ -635,8 +637,10 @@
   ],
   "Plugin.Contents.Appearance": [
     0,
-    1,
-    2
+    1
+  ],
+  "Plugin.Contents.Appearance.Faces": [
+    0
   ],
   "Plugin.Contents.Capabilities": [],
   "Plugin.Contents.CapabilityList": [
