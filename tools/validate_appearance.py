@@ -1,12 +1,14 @@
 #!/usr/bin/env python3
 # -*- coding: utf-8 -*-
-"""Validate a DeskOrder appearance pack (materials + presets).
+"""Validate a DeskOrder appearance pack (materials + presets + clock faces).
 
 Mirrors the host's AppearancePackService rules:
   * materials: id regex, name, backdrop acrylic|blur, blur 0..100,
     tint 0..100, luminosity 0..200, grain 0..0.3, <= 32 entries;
   * presets: declared kind is supported, the JSON's Kind matches,
     name is non-empty, <= 32 entries;
+  * clock faces: id/name/file/preview, 220×220 vector face JSON,
+    <= 16 entries, no scripts or filters;
   * every payload path stays inside the package.
 
 Usage:
@@ -25,7 +27,12 @@ from pathlib import Path
 MATERIAL_ID_RE = re.compile(r"^[a-z0-9][a-z0-9.-]{1,31}$")
 MAX_MATERIALS = 32
 MAX_PRESETS = 32
+MAX_FACES = 16
+MAX_FACE_LAYERS = 160
 MAX_FILE = 2 * 1024 * 1024
+FACE_ID_RE = re.compile(r"^[a-z0-9][a-z0-9.-]{1,31}$")
+COLOR_RE = re.compile(r"^#(?:[0-9A-Fa-f]{6}|[0-9A-Fa-f]{8})$")
+SECOND_MODES = {"none", "rotate", "orbitarc", "dot"}
 KIND_NAMES = {
     "zone": 0,
     "clock": 1,
@@ -80,6 +87,90 @@ def validate_material(item: dict, errors: list[str]) -> None:
         errors.append(f"material '{mid}': grain must be 0..0.3")
 
 
+def paint_ok(value) -> bool:
+    if value is None:
+        return True
+    text = str(value).strip()
+    if text in ("", "none"):
+        return True
+    if COLOR_RE.match(text):
+        return True
+    if text.startswith("token:"):
+        return text[6:] in ("ink", "accent", "signal")
+    if text.startswith("grad:"):
+        return bool(text[5:])
+    return False
+
+
+def validate_face_data(data, errors: list[str], where: str) -> None:
+    if not isinstance(data, dict):
+        errors.append(f"{where}: face must be an object")
+        return
+    if data.get("schemaVersion") != 1:
+        errors.append(f"{where}: schemaVersion must be 1")
+    try:
+        if abs(float(data.get("size", 0)) - 220) > 0.01:
+            errors.append(f"{where}: size must be 220")
+        float(data.get("centerX", 110))
+        float(data.get("centerY", 110))
+        float(data.get("offsetX", 0))
+        float(data.get("offsetY", 0))
+    except (TypeError, ValueError):
+        errors.append(f"{where}: center/offset must be numeric")
+    gradients = data.get("gradients") or []
+    if not isinstance(gradients, list) or len(gradients) > 32:
+        errors.append(f"{where}: gradients must be an array (max 32)")
+        gradients = []
+    for gradient in gradients:
+        if not isinstance(gradient, dict):
+            errors.append(f"{where}: gradient must be an object")
+            continue
+        if str(gradient.get("type", "linear")).lower() not in ("linear", "radial"):
+            errors.append(f"{where}: gradient type must be linear or radial")
+        stops = gradient.get("stops") or []
+        if not isinstance(stops, list) or not 2 <= len(stops) <= 8:
+            errors.append(f"{where}: gradient needs 2..8 stops")
+            continue
+        for stop in stops:
+            if not isinstance(stop, dict) or not paint_ok(stop.get("color")):
+                errors.append(f"{where}: gradient stop color is invalid")
+    layers = data.get("layers") or []
+    overlays = data.get("overlays") or []
+    for name, values in (("layers", layers), ("overlays", overlays)):
+        if not isinstance(values, list) or len(values) > MAX_FACE_LAYERS:
+            errors.append(f"{where}: {name} must be an array (max {MAX_FACE_LAYERS})")
+            continue
+        for layer in values:
+            if not isinstance(layer, dict):
+                errors.append(f"{where}: {name} entry must be an object")
+                continue
+            kind = str(layer.get("type", "")).lower()
+            if kind not in ("path", "circle", "line", "text"):
+                errors.append(f"{where}: {name} layer type is invalid")
+            if kind == "path" and not str(layer.get("data") or "").strip():
+                errors.append(f"{where}: path layer needs data")
+            if kind == "text" and not str(layer.get("text") or "").strip():
+                errors.append(f"{where}: text layer needs text")
+            for key in ("fill", "stroke"):
+                if not paint_ok(layer.get(key)):
+                    errors.append(f"{where}: layer {key} is invalid")
+    hands = data.get("hands") or {}
+    if not isinstance(hands, dict):
+        errors.append(f"{where}: hands must be an object")
+        return
+    for hand_name in ("hour", "minute"):
+        hand = hands.get(hand_name)
+        if hand is not None and not str(hand.get("data") or "").strip():
+            errors.append(f"{where}: hands.{hand_name}.data is required")
+    second = hands.get("second") or {}
+    if isinstance(second, dict):
+        mode = str(second.get("mode", "none")).lower()
+        if mode not in SECOND_MODES:
+            errors.append(f"{where}: hands.second.mode is invalid")
+        if mode == "rotate" and not str((second.get("hand") or {}).get("data") or "").strip():
+            errors.append(f"{where}: rotate second hand needs hand.data")
+
+
 def main() -> int:
     parser = argparse.ArgumentParser()
     parser.add_argument("manifest", help="path to manifest/plugin.json")
@@ -99,8 +190,9 @@ def main() -> int:
     payload = manifest.get("payload") or {}
     materials = payload.get("materials") or []
     presets = payload.get("presets") or []
-    if not materials and not presets:
-        errors.append("payload must contain materials or presets")
+    faces = payload.get("faces") or []
+    if not materials and not presets and not faces:
+        errors.append("payload must contain materials, presets or faces")
     if len(materials) > MAX_MATERIALS:
         errors.append(f"too many material files (max {MAX_MATERIALS})")
 
@@ -165,13 +257,52 @@ def main() -> int:
             errors.append(f"presets[].kind is not supported: {declared}")
         preset_count += 1
 
+    face_count = 0
+    if len(faces) > MAX_FACES:
+        errors.append(f"too many faces (max {MAX_FACES})")
+    face_ids: set[str] = set()
+    for declaration in faces:
+        if not isinstance(declaration, dict):
+            errors.append("faces[] entry must be an object")
+            continue
+        face_id = str(declaration.get("id", ""))
+        name = declaration.get("name") or {}
+        if not FACE_ID_RE.match(face_id):
+            errors.append(f"face id is invalid: {face_id!r}")
+            continue
+        if face_id in face_ids:
+            errors.append(f"face id is duplicated: {face_id}")
+            continue
+        face_ids.add(face_id)
+        if not (isinstance(name, dict) and (str(name.get("zh") or "").strip() or str(name.get("en") or "").strip())):
+            errors.append(f"face '{face_id}': name.zh/en is required")
+        relative = str(declaration.get("file", ""))
+        path = resolve(package_root, relative)
+        if path is None:
+            errors.append(f"face '{face_id}': file is missing or unsafe: {relative}")
+            continue
+        if path.stat().st_size > MAX_FILE:
+            errors.append(f"face '{face_id}': file is larger than 2 MB")
+            continue
+        try:
+            data = read_json(path)
+        except Exception as exc:  # noqa: BLE001
+            errors.append(f"face '{face_id}': not valid JSON: {exc}")
+            continue
+        validate_face_data(data, errors, f"face '{face_id}'")
+        preview = declaration.get("preview")
+        if preview:
+            if resolve(package_root, str(preview)) is None:
+                errors.append(f"face '{face_id}': preview is missing or unsafe: {preview}")
+        face_count += 1
+
     if errors:
         for error in errors[:40]:
             print("ERROR:", error)
-        print(f"FAILED: {len(errors)} error(s), {material_count} material(s), {preset_count} preset(s)")
+        print(f"FAILED: {len(errors)} error(s), {material_count} material(s), {preset_count} preset(s), {face_count} face(s)")
         return 1
 
-    print(f"OK: {material_count} material(s), {preset_count} preset(s)")
+    print(f"OK: {material_count} material(s), {preset_count} preset(s), {face_count} face(s)")
     return 0
 
 

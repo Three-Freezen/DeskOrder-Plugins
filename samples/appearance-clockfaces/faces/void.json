@@ -1,0 +1,295 @@
+{
+  "schemaVersion": 1,
+  "size": 220,
+  "centerX": 120,
+  "centerY": 130,
+  "offsetX": -10,
+  "offsetY": -20,
+  "gradients": [
+    {
+      "id": "v05-face",
+      "type": "radial",
+      "stops": [
+        {
+          "offset": 0.0,
+          "color": "#FFFFFF",
+          "opacity": 0.05
+        },
+        {
+          "offset": 0.68,
+          "color": "#FFFFFF",
+          "opacity": 0.016
+        },
+        {
+          "offset": 1.0,
+          "color": "#4CC9F0",
+          "opacity": 0.03
+        }
+      ],
+      "cx": 110.0,
+      "cy": 92.39999999999999,
+      "radiusX": 136.4,
+      "radiusY": 136.4
+    },
+    {
+      "id": "v05-ink",
+      "type": "linear",
+      "stops": [
+        {
+          "offset": 0.0,
+          "color": "#F2F7FF",
+          "opacity": 0.98
+        },
+        {
+          "offset": 1.0,
+          "color": "#F2F7FF",
+          "opacity": 0.72
+        }
+      ],
+      "x1": 0.0,
+      "y1": 0.0,
+      "x2": 0.0,
+      "y2": 220.0
+    },
+    {
+      "id": "v05-inner",
+      "type": "radial",
+      "stops": [
+        {
+          "offset": 0.62,
+          "color": "#000000",
+          "opacity": 0.0
+        },
+        {
+          "offset": 1.0,
+          "color": "#000000",
+          "opacity": 0.22
+        }
+      ],
+      "cx": 110.0,
+      "cy": 110.0,
+      "radiusX": 110.0,
+      "radiusY": 110.0
+    }
+  ],
+  "layers": [
+    {
+      "type": "circle",
+      "cx": 120.0,
+      "cy": 130.0,
+      "r": 110.0,
+      "opacity": 1.0,
+      "fillOpacity": 1.0,
+      "strokeOpacity": 1.0,
+      "fill": "grad:v05-face"
+    },
+    {
+      "type": "circle",
+      "cx": 120.0,
+      "cy": 130.0,
+      "r": 110.0,
+      "opacity": 1.0,
+      "fillOpacity": 1.0,
+      "strokeOpacity": 0.09,
+      "stroke": "#F2F7FF",
+      "strokeWidth": 1.0
+    },
+    {
+      "type": "circle",
+      "cx": 120.0,
+      "cy": 130.0,
+      "r": 110.0,
+      "opacity": 0.55,
+      "fillOpacity": 1.0,
+      "strokeOpacity": 1.0,
+      "fill": "grad:v05-inner"
+    },
+    {
+      "type": "line",
+      "x1": 114.8,
+      "y1": 32.0,
+      "x2": 125.2,
+      "y2": 32.0,
+      "opacity": 1.0,
+      "fillOpacity": 1.0,
+      "strokeOpacity": 0.95,
+      "stroke": "#4CC9F0",
+      "strokeWidth": 2.4,
+      "lineCap": "round"
+    },
+    {
+      "type": "line",
+      "x1": 218.0,
+      "y1": 124.8,
+      "x2": 218.0,
+      "y2": 135.2,
+      "opacity": 1.0,
+      "fillOpacity": 1.0,
+      "strokeOpacity": 0.85,
+      "stroke": "#F2F7FF",
+      "strokeWidth": 2.4,
+      "lineCap": "round"
+    },
+    {
+      "type": "line",
+      "x1": 125.2,
+      "y1": 228.0,
+      "x2": 114.8,
+      "y2": 228.0,
+      "opacity": 1.0,
+      "fillOpacity": 1.0,
+      "strokeOpacity": 0.85,
+      "stroke": "#F2F7FF",
+      "strokeWidth": 2.4,
+      "lineCap": "round"
+    },
+    {
+      "type": "line",
+      "x1": 22.0,
+      "y1": 135.2,
+      "x2": 22.0,
+      "y2": 124.8,
+      "opacity": 1.0,
+      "fillOpacity": 1.0,
+      "strokeOpacity": 0.85,
+      "stroke": "#F2F7FF",
+      "strokeWidth": 2.4,
+      "lineCap": "round"
+    },
+    {
+      "type": "circle",
+      "cx": 168.3,
+      "cy": 46.34,
+      "r": 0.95,
+      "opacity": 1.0,
+      "fillOpacity": 0.32,
+      "strokeOpacity": 1.0,
+      "fill": "#F2F7FF"
+    },
+    {
+      "type": "circle",
+      "cx": 203.66,
+      "cy": 81.7,
+      "r": 0.95,
+      "opacity": 1.0,
+      "fillOpacity": 0.32,
+      "strokeOpacity": 1.0,
+      "fill": "#F2F7FF"
+    },
+    {
+      "type": "circle",
+      "cx": 203.66,
+      "cy": 178.3,
+      "r": 0.95,
+      "opacity": 1.0,
+      "fillOpacity": 0.32,
+      "strokeOpacity": 1.0,
+      "fill": "#F2F7FF"
+    },
+    {
+      "type": "circle",
+      "cx": 168.3,
+      "cy": 213.66,
+      "r": 0.95,
+      "opacity": 1.0,
+      "fillOpacity": 0.32,
+      "strokeOpacity": 1.0,
+      "fill": "#F2F7FF"
+    },
+    {
+      "type": "circle",
+      "cx": 71.7,
+      "cy": 213.66,
+      "r": 0.95,
+      "opacity": 1.0,
+      "fillOpacity": 0.32,
+      "strokeOpacity": 1.0,
+      "fill": "#F2F7FF"
+    },
+    {
+      "type": "circle",
+      "cx": 36.34,
+      "cy": 178.3,
+      "r": 0.95,
+      "opacity": 1.0,
+      "fillOpacity": 0.32,
+      "strokeOpacity": 1.0,
+      "fill": "#F2F7FF"
+    },
+    {
+      "type": "circle",
+      "cx": 36.34,
+      "cy": 81.7,
+      "r": 0.95,
+      "opacity": 1.0,
+      "fillOpacity": 0.32,
+      "strokeOpacity": 1.0,
+      "fill": "#F2F7FF"
+    },
+    {
+      "type": "circle",
+      "cx": 71.7,
+      "cy": 46.34,
+      "r": 0.95,
+      "opacity": 1.0,
+      "fillOpacity": 0.32,
+      "strokeOpacity": 1.0,
+      "fill": "#F2F7FF"
+    }
+  ],
+  "hands": {
+    "hour": {
+      "data": "M 120.000,87.999 L 122.403,130.004 L 120.548,136.996 L 119.450,137.001 L 117.597,129.996 Z",
+      "fillOpacity": 0.97,
+      "strokeOpacity": 1.0,
+      "opacity": 1.0,
+      "fill": "grad:v05-ink",
+      "stroke": "grad:v05-ink",
+      "strokeWidth": 0.35,
+      "lineCap": "round"
+    },
+    "minute": {
+      "data": "M 120.000,56.002 L 120.751,130.001 L 120.178,140.001 L 119.820,139.999 L 119.249,129.999 Z",
+      "fillOpacity": 0.95,
+      "strokeOpacity": 1.0,
+      "opacity": 1.0,
+      "fill": "grad:v05-ink",
+      "stroke": "grad:v05-ink",
+      "strokeWidth": 0.35,
+      "lineCap": "round"
+    },
+    "second": {
+      "mode": "dot",
+      "radius": 86,
+      "dotRadius": 2.35,
+      "fill": "token:signal",
+      "trailDegrees": 28,
+      "trailStroke": "token:signal",
+      "trailWidth": 1.5,
+      "trailOpacity": 0.25
+    }
+  },
+  "overlays": [
+    {
+      "type": "circle",
+      "cx": 120.0,
+      "cy": 130.0,
+      "r": 2.1,
+      "opacity": 1.0,
+      "fillOpacity": 0.9,
+      "strokeOpacity": 1.0,
+      "fill": "#F2F7FF"
+    },
+    {
+      "type": "circle",
+      "cx": 120.0,
+      "cy": 130.0,
+      "r": 5.0,
+      "opacity": 1.0,
+      "fillOpacity": 1.0,
+      "strokeOpacity": 0.12,
+      "stroke": "#F2F7FF",
+      "strokeWidth": 0.6
+    }
+  ]
+}

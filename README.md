@@ -23,7 +23,7 @@ tools/
   validate_registry.py ← CI 与本地共用的校验器
   validate_schema.py   ← manifest / registry 的 JSON Schema 校验
   validate_language.py ← 语言包校验（key / 占位符 / `_plural` / 覆盖率）
-  validate_appearance.py← 外观包校验（材质参数 / 预设类型）
+  validate_appearance.py← 外观包校验（材质参数 / 预设类型 / 指针面盘）
   update_downloads.py  ← 从 GitHub Release 统计并回写 downloads（CI 每日跑）
   coverage.ps1         ← 语言包覆盖率 + manifest 声明值对比
   export-host-keys.py  ← 重新导出宿主词条快照（host-keys.json）
@@ -43,6 +43,7 @@ samples/
   lang-bad-placeholder/← 占位符错误（应被拒）
   lang-unknown-key/    ← 未知 key（应被拒）
   appearance-aurora/   ← 外观包（3 材质 + 2 预设，可安装）
+  appearance-clockfaces/ ← 外观包（4 个指针面盘，可安装，纯数据）
   appearance-bad/      ← 材质越界 / 预设类型不符（应被拒）
 ```
 

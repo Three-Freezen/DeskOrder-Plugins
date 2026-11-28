@@ -1,0 +1,72 @@
+{
+    "schemaVersion":  1,
+    "id":  "three-freezen.clockfaces",
+    "name":  {
+                 "zh":  "指针面盘 · 经典四式",
+                 "en":  "Clock Faces · Classic Four"
+             },
+    "summary":  {
+                    "zh":  "轨道 / 仪表 / 极光 / 留白四套指针面盘，安装后在时钟设置的「指针样式」里选择。",
+                    "en":  "Orbit, Instrument, Aurora and Void analog faces for the built-in clock style picker."
+                },
+    "description":  {
+                        "zh":  "外观包不执行代码，只提供 220×220 的矢量面盘数据。安装并启用后，每个时钟实例可在属性面板的「指针样式」下拉里独立选择；停用外观包时回退内置经纬，重新启用后恢复。",
+                        "en":  "A code-free appearance pack with 220×220 vector faces. After enabling, each clock can pick a face in its Properties panel. Disabling the pack falls back to the built-in Meridian face and re-enabling restores the selection."
+                    },
+    "version":  "1.0.0",
+    "author":  {
+                   "name":  "Three-Freezen",
+                   "github":  "Three-Freezen"
+               },
+    "repo":  "Three-Freezen/DeskOrder-Plugin-ClockFaces",
+    "license":  "Apache-2.0",
+    "kind":  "appearance",
+    "apiVersion":  0,
+    "minAppVersion":  "1.2.3",
+    "payload":  {
+                    "faces":  [
+                                  {
+                                      "id":  "orbit",
+                                      "name":  {
+                                                   "zh":  "轨道",
+                                                   "en":  "Orbit"
+                                               },
+                                      "file":  "faces/orbit.json"
+                                  },
+                                  {
+                                      "id":  "instrument",
+                                      "name":  {
+                                                   "zh":  "仪表",
+                                                   "en":  "Instrument"
+                                               },
+                                      "file":  "faces/instrument.json"
+                                  },
+                                  {
+                                      "id":  "aurora",
+                                      "name":  {
+                                                   "zh":  "极光",
+                                                   "en":  "Aurora"
+                                               },
+                                      "file":  "faces/aurora.json"
+                                  },
+                                  {
+                                      "id":  "void",
+                                      "name":  {
+                                                   "zh":  "留白",
+                                                   "en":  "Void"
+                                               },
+                                      "file":  "faces/void.json"
+                                  }
+                              ]
+                },
+    "icon":  "icon.png",
+    "permissions":  [
+
+                    ],
+    "previews":  [
+                     "previews/orbit.png",
+                     "previews/instrument.png",
+                     "previews/aurora.png",
+                     "previews/void.png"
+                 ]
+}

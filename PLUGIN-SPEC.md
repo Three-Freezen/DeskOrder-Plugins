@@ -644,6 +644,42 @@ material3-1.0.0.dopkg
 - 材质与内置材质一样只在「壁纸采样」渲染方案下生效；DWM 方案下沿用模型里保存的滑块参数。
 - 示例：`samples/appearance-aurora`（3 材质 + 2 预设）、`samples/appearance-bad`（参数越界/预设类型不符，应被拒）。
 
+### 4.1 指针面盘（`payload.faces`）
+
+外观包可以只提供指针面盘，也可以与材质/预设混装。安装并启用后，每个时钟的
+「属性 → 指针样式」下拉会出现这些面盘；停用/卸载时时钟回退内置经纬，模型里的
+面盘 key 保留。
+
+```json
+"payload": {
+  "faces": [
+    { "id": "orbit", "name": { "zh": "轨道", "en": "Orbit" }, "file": "faces/orbit.json" }
+  ]
+}
+```
+
+- `id`：小写字母/数字/`.`/`-`，2–32 字符，包内唯一；安装后 key 为
+  `pack:<插件 id>:<面盘 id>`。
+- `file` / `preview`：包内相对路径；面盘 JSON ≤ 2 MB，最多 16 个面盘。
+- 面盘 JSON 是**纯数据矢量图**，宿主用 WPF `Geometry.Parse` 和基础画刷绘制；不执行
+  代码、不加载 XAML、不支持 SVG filter/脚本。
+- 坐标系固定为 220×220。`centerX/centerY` 是宿主旋转指针的中心（设计稿通常是
+  `120,130`）；`offsetX/offsetY` 把所有图形平移到面盘中心（240×260 设计稿通常
+  `-10,-20`）。
+- `layers` / `overlays`：静态层 / 指针上方层，支持 `path`、`circle`、`line`、`text`；
+  `fill`/`stroke` 支持 `#RRGGBB`、`#AARRGGBB`、`token:ink`、`token:accent`、
+  `token:signal`、`grad:<id>`、`none`。
+- `gradients`：`linear`/`radial`，2–8 个停止点；坐标是 220 坐标系绝对坐标。
+- `hands.hour` / `hands.minute`：`data` 为指向 12 点的 SVG path data，宿主按时间旋转。
+- `hands.second.mode`：
+  - `rotate`：普通旋转秒针（`hand.data` 指向 12 点）；
+  - `orbitArc`：02 轨道的秒弧（`radius` / `stroke` / `dotRadius`）；
+  - `dot`：05 留白的巡游光点（`radius` / `dotRadius` / `trailDegrees` 可选）；
+  - `none`：不画秒针。
+- 宿主有颜色 token 映射：`ink` → 主体内容颜色，`accent` → 强调色，`signal` → 秒针颜色；
+  面盘专属固定色可直接写十六进制。
+- 示例：`samples/appearance-clockfaces`（4 个面盘，纯数据、无签名）。
+
 ---
 
 ## 5. 语言包（P1）
