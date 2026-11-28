@@ -1,6 +1,6 @@
 {
   "schemaVersion": 1,
-  "updatedAt": "2026-11-28T06:10:29Z",
+  "updatedAt": "2026-11-28T07:05:36Z",
   "blocked": [],
   "plugins": [
     {
@@ -66,17 +66,17 @@
         "en": "Orbit, Instrument, Aurora and Void analog faces for the built-in clock."
       },
       "changelog": {
-        "zh": "首个版本：四套矢量指针面盘，支持普通窗口与圆形磁贴。",
-        "en": "First release: four vector analog faces for the normal card and circular tile."
+        "zh": "兼容性修正：宿主要求 1.2.4+（1.2.3 及更早版本没有 payload.faces 校验）；面盘内容与 1.0.0 相同。",
+        "en": "Compatibility fix: requires host 1.2.4+ (1.2.3 and older have no payload.faces validation); face content is unchanged from 1.0.0."
       },
       "author": {
         "name": "Three-Freezen",
         "github": "Three-Freezen"
       },
       "repo": "Three-Freezen/DeskOrder-Plugin-ClockFaces",
-      "version": "1.0.0",
+      "version": "1.0.1",
       "apiVersion": 0,
-      "minAppVersion": "1.2.3",
+      "minAppVersion": "1.2.4",
       "license": "Apache-2.0",
       "tags": [
         "appearance",
@@ -89,18 +89,18 @@
         "aurora",
         "void"
       ],
-      "iconUrl": "https://raw.githubusercontent.com/Three-Freezen/DeskOrder-Plugin-ClockFaces/v1.0.0/icon.png",
+      "iconUrl": "https://raw.githubusercontent.com/Three-Freezen/DeskOrder-Plugin-ClockFaces/v1.0.1/icon.png",
       "previewUrls": [
-        "https://raw.githubusercontent.com/Three-Freezen/DeskOrder-Plugin-ClockFaces/v1.0.0/previews/orbit.png",
-        "https://raw.githubusercontent.com/Three-Freezen/DeskOrder-Plugin-ClockFaces/v1.0.0/previews/instrument.png",
-        "https://raw.githubusercontent.com/Three-Freezen/DeskOrder-Plugin-ClockFaces/v1.0.0/previews/aurora.png",
-        "https://raw.githubusercontent.com/Three-Freezen/DeskOrder-Plugin-ClockFaces/v1.0.0/previews/void.png"
+        "https://raw.githubusercontent.com/Three-Freezen/DeskOrder-Plugin-ClockFaces/v1.0.1/previews/orbit.png",
+        "https://raw.githubusercontent.com/Three-Freezen/DeskOrder-Plugin-ClockFaces/v1.0.1/previews/instrument.png",
+        "https://raw.githubusercontent.com/Three-Freezen/DeskOrder-Plugin-ClockFaces/v1.0.1/previews/aurora.png",
+        "https://raw.githubusercontent.com/Three-Freezen/DeskOrder-Plugin-ClockFaces/v1.0.1/previews/void.png"
       ],
-      "downloadUrl": "https://github.com/Three-Freezen/DeskOrder-Plugin-ClockFaces/releases/download/v1.0.0/appearance-clockfaces-1.0.0.dopkg",
-      "size": 1657217,
-      "sha256": "d6aa799433c74cd99d42d74f3cb87cd70a3d14eea5ccb1eacb5f4846ba1befe1",
+      "downloadUrl": "https://github.com/Three-Freezen/DeskOrder-Plugin-ClockFaces/releases/download/v1.0.1/appearance-clockfaces-1.0.1.dopkg",
+      "size": 1663091,
+      "sha256": "bfcc9ef9740ec843c524a4604e9c06ab316333803409f05755c31ee34a13e16e",
       "downloads": 0,
-      "publishedAt": "2026-11-28T06:00:00Z",
+      "publishedAt": "2026-11-28T07:02:00Z",
       "permissions": []
     }
   ]
