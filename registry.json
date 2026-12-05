@@ -1,6 +1,6 @@
 {
   "schemaVersion": 1,
-  "updatedAt": "2026-11-28T07:05:36Z",
+  "updatedAt": "2026-12-05T15:25:42Z",
   "blocked": [],
   "plugins": [
     {
@@ -101,6 +101,54 @@
       "sha256": "bfcc9ef9740ec843c524a4604e9c06ab316333803409f05755c31ee34a13e16e",
       "downloads": 11,
       "publishedAt": "2026-11-28T07:02:00Z",
+      "permissions": []
+    },
+    {
+      "id": "three-freezen.pixel-rhythm",
+      "kind": "appearance",
+      "name": {
+        "zh": "像素律动",
+        "en": "Pixel Rhythm"
+      },
+      "summary": {
+        "zh": "把播放器的律动条换成像素方块：点阵电平、像素柱、抖动阶梯、二值脉冲、荧光刻度，共 5 套。",
+        "en": "Five pixel appearances for the player's rhythm bars: LED matrix, block stack, dither ramp, binary pulse and VFD gauge."
+      },
+      "changelog": {
+        "zh": "首个版本：五套律动条外观 + 外壳像素化（方块分割线 / 像素图标 / 点阵下划线）+ 可覆盖样式配色。",
+        "en": "First release: five pixel bar appearances, pixel chrome (block divider / pixel icons / dotted underline) and an overridable palette."
+      },
+      "author": {
+        "name": "Three-Freezen",
+        "github": "Three-Freezen"
+      },
+      "repo": "Three-Freezen/DeskOrder-Plugin-PixelRhythm",
+      "version": "1.0.0",
+      "apiVersion": 0,
+      "minAppVersion": "1.2.4",
+      "license": "Apache-2.0",
+      "tags": [
+        "appearance",
+        "deskorder",
+        "plugin",
+        "player",
+        "media",
+        "pixel",
+        "visualizer",
+        "led",
+        "vfd",
+        "dither"
+      ],
+      "iconUrl": "https://raw.githubusercontent.com/Three-Freezen/DeskOrder-Plugin-PixelRhythm/v1.0.0/icon.png",
+      "previewUrls": [
+        "https://raw.githubusercontent.com/Three-Freezen/DeskOrder-Plugin-PixelRhythm/v1.0.0/preview-1.png",
+        "https://raw.githubusercontent.com/Three-Freezen/DeskOrder-Plugin-PixelRhythm/v1.0.0/preview-2.png"
+      ],
+      "downloadUrl": "https://github.com/Three-Freezen/DeskOrder-Plugin-PixelRhythm/releases/download/v1.0.0/appearance-pixelbars-1.0.0.dopkg",
+      "size": 157910,
+      "sha256": "49a2f013181fa59b0651cacf8b93dc7c56436dbcd8d56b243291bd297558f3f1",
+      "downloads": 0,
+      "publishedAt": "2026-12-05T15:25:42Z",
       "permissions": []
     }
   ]
