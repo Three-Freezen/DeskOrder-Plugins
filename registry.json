@@ -99,7 +99,7 @@
       "downloadUrl": "https://github.com/Three-Freezen/DeskOrder-Plugin-ClockFaces/releases/download/v1.0.1/appearance-clockfaces-1.0.1.dopkg",
       "size": 1663091,
       "sha256": "bfcc9ef9740ec843c524a4604e9c06ab316333803409f05755c31ee34a13e16e",
-      "downloads": 11,
+      "downloads": 14,
       "publishedAt": "2026-11-28T07:02:00Z",
       "permissions": []
     },
@@ -147,7 +147,7 @@
       "downloadUrl": "https://github.com/Three-Freezen/DeskOrder-Plugin-PixelRhythm/releases/download/v1.0.0/appearance-pixelbars-1.0.0.dopkg",
       "size": 157910,
       "sha256": "49a2f013181fa59b0651cacf8b93dc7c56436dbcd8d56b243291bd297558f3f1",
-      "downloads": 0,
+      "downloads": 7,
       "publishedAt": "2026-12-05T15:25:42Z",
       "permissions": []
     }
