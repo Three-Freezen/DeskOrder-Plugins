@@ -51,7 +51,7 @@ samples/
 
 | id | 类型 | 仓库 | 说明 |
 |---|---|---|---|
-| `three-freezen.ja` | language | [DeskOrder-Plugin-Japanese](https://github.com/Three-Freezen/DeskOrder-Plugin-Japanese) | 日语全量翻译（967/967 = 100%，官方签名） |
+| `three-freezen.ja` | language | [DeskOrder-Plugin-Japanese](https://github.com/Three-Freezen/DeskOrder-Plugin-Japanese) | 日语全量翻译（1143/1143 = 100%，官方签名，需宿主 1.2.6+） |
 
 > `downloads` 由 CI 每日从 GitHub Release 自动回写（`tools/update_downloads.py`），作者和 PR 不要手填。
 
